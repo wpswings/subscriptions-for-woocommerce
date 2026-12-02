@@ -77,9 +77,12 @@ class Subscriptions_For_Woocommerce_Admin_Subscription_List extends WP_List_Tabl
 			array(
 				'wps_subscription_id'               => $subscription_id,
 				'wps_subscription_status_admin'     => $status,
+				'wps_sfw_cancel_nonce' => wp_create_nonce( $subscription_id . $status ),
+
 			)
 		);
 		$wps_link = wp_nonce_url( $wps_link, $subscription_id . $status );
+		
 		$actions = array(
 			'wps_sfw_cancel' => '<a href="' . $wps_link . '">' . __( 'Cancel', 'subscriptions-for-woocommerce' ) . '</a>',
 		);
@@ -98,6 +101,7 @@ class Subscriptions_For_Woocommerce_Admin_Subscription_List extends WP_List_Tabl
 			array(
 				'wps_subscription_id'               => $subscription_id,
 				'wps_subscription_status_admin_reactivate'     => $status,
+				'wps_sfw_pause_nonce' => wp_create_nonce( $subscription_id . $status ),
 			)
 		);
 
@@ -142,6 +146,9 @@ class Subscriptions_For_Woocommerce_Admin_Subscription_List extends WP_List_Tabl
 				return $html;
 
 			case 'status':
+				$status_key   = sanitize_html_class( strtolower( (string) $item[ $column_name ] ) );
+				$status_label = ucwords( str_replace( '-', ' ', (string) $item[ $column_name ] ) );
+				return '<mark class="order-status status-' . esc_attr( $status_key ) . '"><span>' . esc_html( $status_label ) . '</span></mark>';
 			case 'product_name':
 			case 'recurring_amount':
 			case 'payment_type':
@@ -160,11 +167,11 @@ class Subscriptions_For_Woocommerce_Admin_Subscription_List extends WP_List_Tabl
 
 		if ( 'bulk-delete' === $this->current_action() ) {
 
-			if ( isset( $_POST['susbcription_list_table'] ) ) {
-				$susbcription_list_table = sanitize_text_field( wp_unslash( $_POST['susbcription_list_table'] ) );
+			if ( isset( $_REQUEST['susbcription_list_table'] ) ) {
+				$susbcription_list_table = sanitize_text_field( wp_unslash( $_REQUEST['susbcription_list_table'] ) );
 				if ( wp_verify_nonce( $susbcription_list_table, 'susbcription_list_table' ) ) {
-					if ( isset( $_POST['wps_sfw_subscriptions_ids'] ) && ! empty( $_POST['wps_sfw_subscriptions_ids'] ) ) {
-						$all_id = map_deep( wp_unslash( $_POST['wps_sfw_subscriptions_ids'] ), 'sanitize_text_field' );
+					if ( isset( $_REQUEST['wps_sfw_subscriptions_ids'] ) && ! empty( $_REQUEST['wps_sfw_subscriptions_ids'] ) ) {
+						$all_id = map_deep( wp_unslash( $_REQUEST['wps_sfw_subscriptions_ids'] ), 'sanitize_text_field' );
 						foreach ( $all_id as $value ) {
 							if ( OrderUtil::custom_orders_table_usage_is_enabled() ) {
 								$subscription = new WPS_Subscription( $value );
@@ -180,11 +187,11 @@ class Subscriptions_For_Woocommerce_Admin_Subscription_List extends WP_List_Tabl
 				}
 			}
 		} elseif ( 'bulk-cancel' === $this->current_action() ) {
-			if ( isset( $_POST['susbcription_list_table'] ) ) {
-				$susbcription_list_table = sanitize_text_field( wp_unslash( $_POST['susbcription_list_table'] ) );
+			if ( isset( $_REQUEST['susbcription_list_table'] ) ) {
+				$susbcription_list_table = sanitize_text_field( wp_unslash( $_REQUEST['susbcription_list_table'] ) );
 				if ( wp_verify_nonce( $susbcription_list_table, 'susbcription_list_table' ) ) {
-					if ( isset( $_POST['wps_sfw_subscriptions_ids'] ) && ! empty( $_POST['wps_sfw_subscriptions_ids'] ) ) {
-						$all_id = map_deep( wp_unslash( $_POST['wps_sfw_subscriptions_ids'] ), 'sanitize_text_field' );
+					if ( isset( $_REQUEST['wps_sfw_subscriptions_ids'] ) && ! empty( $_REQUEST['wps_sfw_subscriptions_ids'] ) ) {
+						$all_id = map_deep( wp_unslash( $_REQUEST['wps_sfw_subscriptions_ids'] ), 'sanitize_text_field' );
 						foreach ( $all_id as $value ) {
 							do_action( 'wps_sfw_subscription_cancel', $value, 'Cancel' );
 							wps_sfw_update_meta_data( $value, 'wps_subscription_cancelled_by', 'by_admin_bulk_action' );
@@ -197,7 +204,7 @@ class Subscriptions_For_Woocommerce_Admin_Subscription_List extends WP_List_Tabl
 				}
 			}
 		}
-		do_action( 'wps_sfw_process_bulk_reset_option', $this->current_action(), $_POST );
+		do_action( 'wps_sfw_process_bulk_reset_option', $this->current_action(), $_REQUEST );
 	}
 
 	/**
@@ -318,6 +325,22 @@ class Subscriptions_For_Woocommerce_Admin_Subscription_List extends WP_List_Tabl
 		$id_field   = $is_hpos ? 'id' : 'ID';
 		$order_id_field = $is_hpos ? 'order_id' : 'post_id';
 
+		// Exclude subscriptions whose parent order no longer exists.
+		$valid_parent_join  = '';
+		$valid_parent_where = '';
+		if ( function_exists( 'wps_sfw_check_valid_order' ) ) {
+			$valid_parent_join .= " LEFT JOIN {$meta_table} AS meta_parent_order ON meta_parent_order.{$order_id_field} = {$table}.{$id_field} AND meta_parent_order.meta_key = 'wps_parent_order' ";
+			if ( $is_hpos ) {
+				$parent_order_table = $wpdb->prefix . 'wc_orders';
+				$valid_parent_join .= " LEFT JOIN {$parent_order_table} AS parent_order_lookup ON parent_order_lookup.id = meta_parent_order.meta_value ";
+				$valid_parent_where = " AND ( meta_parent_order.meta_value = 'manual' OR ( meta_parent_order.meta_value <> '' AND parent_order_lookup.id IS NOT NULL ) ) ";
+			} else {
+				$parent_order_table = $wpdb->posts;
+				$valid_parent_join .= " LEFT JOIN {$parent_order_table} AS parent_order_lookup ON parent_order_lookup.ID = meta_parent_order.meta_value ";
+				$valid_parent_where = " AND ( meta_parent_order.meta_value = 'manual' OR ( meta_parent_order.meta_value <> '' AND parent_order_lookup.ID IS NOT NULL AND parent_order_lookup.post_status <> 'trash' ) ) ";
+			}
+		}
+
 		$where = '1=1';
 		$search_join = '';
 
@@ -338,11 +361,13 @@ class Subscriptions_For_Woocommerce_Admin_Subscription_List extends WP_List_Tabl
 		if ( $search_term ) {
 			if ( is_numeric( $search_term ) ) {
 				$search_join .= " LEFT JOIN {$meta_table} AS meta_search ON meta_search.{$order_id_field} = {$table}.{$id_field}";
+				// phpcs:disable WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- $table/$id_field are $wpdb->prefix-based identifiers, not user input.
 				$where .= $wpdb->prepare(
 					" AND ( (meta_search.meta_key = 'wps_parent_order' AND meta_search.meta_value LIKE %s) OR {$table}.{$id_field} = %d )",
 					'%' . $wpdb->esc_like( $search_term ) . '%',
 					$search_term
 				);
+				// phpcs:enable WordPress.DB.PreparedSQL.InterpolatedNotPrepared
 			} else {
 				$user = get_user_by( 'email', $search_term );
 				if ( ! $user ) {
@@ -364,12 +389,15 @@ class Subscriptions_For_Woocommerce_Admin_Subscription_List extends WP_List_Tabl
 		SELECT DISTINCT {$table}.{$id_field}
 		FROM {$table}
 		INNER JOIN {$meta_table} AS meta ON meta.{$order_id_field} = {$table}.{$id_field}
+		$valid_parent_join
 		$search_join
 		WHERE meta.meta_key = 'wps_customer_id'
 		AND $where
+		$valid_parent_where
 		ORDER BY {$table}.{$id_field} DESC
 		LIMIT %d OFFSET %d
 	";
+		// phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Identifiers are $wpdb->prefix + hardcoded; all user input ($where/$search_join) is bound via prepare() above.
 		$wps_subscriptions = $wpdb->get_col( $wpdb->prepare( $sql, $per_page, $offset ) );
 
 		// Get total count.
@@ -377,11 +405,14 @@ class Subscriptions_For_Woocommerce_Admin_Subscription_List extends WP_List_Tabl
 		SELECT COUNT(DISTINCT {$table}.{$id_field})
 		FROM {$table}
 		INNER JOIN {$meta_table} AS meta ON meta.{$order_id_field} = {$table}.{$id_field}
+		$valid_parent_join
 		$search_join
 		WHERE meta.meta_key = 'wps_customer_id'
 		AND $where
+		$valid_parent_where
 	";
-		$total_count = $wpdb->get_var( $sql_count );
+		// phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- No data placeholders here; identifiers are safe and any user input in $where was bound via prepare() above.
+		$total_count = absint( $wpdb->get_var( $sql_count ) );
 
 		$wps_subscriptions_data = array();
 
@@ -389,10 +420,6 @@ class Subscriptions_For_Woocommerce_Admin_Subscription_List extends WP_List_Tabl
 			foreach ( $wps_subscriptions as $id ) {
 
 				$parent_order_id = wps_sfw_get_meta_data( $id, 'wps_parent_order', true );
-				if ( 'manual' != $parent_order_id && function_exists( 'wps_sfw_check_valid_order' ) && ! wps_sfw_check_valid_order( $parent_order_id ) ) {
-					$total_count = --$total_count;
-					continue;
-				}
 
 				$wps_subscription_status = wps_sfw_get_meta_data( $id, 'wps_subscription_status', true );
 				$product_name            = wps_sfw_get_meta_data( $id, 'product_name', true );
@@ -492,14 +519,14 @@ if ( isset( $_GET['wps_subscription_view_renewal_order'] ) && isset( $_GET['wps_
 } else {
 	?>
 	<div class="wps_sfw_subscription_table_inner_wrap">
-	<h3 class="wp-heading-inline" id="wps_sfw_heading"><?php esc_html_e( 'Subscriptions', 'subscriptions-for-woocommerce' ); ?></h3>
+	<!-- <h3 class="wp-heading-inline" id="wps_sfw_heading"><?php esc_html_e( 'Subscriptions', 'subscriptions-for-woocommerce' ); ?></h3> -->
 	<?php do_action( 'wps_sfw_add_button_manual_subscription' ); ?>
 	</div>
 		<!-- <form method="post"> -->
 			<!-- <form method="get"> -->
 <form method="get">
-	<input type="hidden" name="page" value="<?php echo esc_attr( $_GET['page'] ); ?>">
-	<input type="hidden" name="sfw_tab" value="<?php echo isset( $_GET['sfw_tab'] ) ? esc_attr( $_GET['sfw_tab'] ) : ''; ?>">
+	<input type="hidden" name="page" value="<?php echo esc_attr( sanitize_text_field( wp_unslash( isset( $_GET['page'] ) ? $_GET['page'] : '' ) ) ); ?>">
+	<input type="hidden" name="sfw_tab" value="<?php echo esc_attr( sanitize_text_field( wp_unslash( isset( $_GET['sfw_tab'] ) ? $_GET['sfw_tab'] : '' ) ) ); ?>">
 
 		<!-- <input type="hidden" name="page" value="susbcription_list_table"> -->
 		<?php wp_nonce_field( 'susbcription_list_table', 'susbcription_list_table' ); ?>

@@ -18,7 +18,7 @@ const useStyles = makeStyles((theme) => ({
 }));
 function App(props) {
     const [loading, setLoading] = useState(false);
-    const [state, setState] = useState({
+    const defaultFormState = {
         EnablePlugin:true,
         AddToCartText:'Add to cart',
         PlaceOrderText:'Place order',
@@ -33,6 +33,10 @@ function App(props) {
         EnableWpsPaypalTestmode:false,
         WpsPaypalClientId:'',
         WpsPaypalClientSecret:'',
+    };
+    const [state, setState] = useState({
+        ...defaultFormState,
+        ...( frontend_ajax_object.multistep_defaults || {} ),
     });
     
     const supported_payment_gateway = frontend_ajax_object.supported_gateway;
@@ -64,7 +68,12 @@ function App(props) {
             case 3:
             return <FinalStep />;
             case 4:
-                return <h1>{__( 'Thanks for your details', 'subscriptions-for-woocommerce' )}</h1>;
+                return (
+                    <>
+                        <h2 className="wps-title">{__( 'Setup complete', 'subscriptions-for-woocommerce' )}</h2>
+                        <p className="wpsFormLabel">{__( 'Your subscription setup has been saved. Redirecting you to the plugin dashboard now.', 'subscriptions-for-woocommerce' )}</p>
+                    </>
+                );
             default:
                 return __( 'Unknown stepIndex', 'subscriptions-for-woocommerce' );
         }
@@ -108,7 +117,7 @@ function App(props) {
                 setTimeout(() => {
                 window.location.href = frontend_ajax_object.redirect_url; 
                     return null;
-                }, 3000);
+                }, 1200);
             }).catch(error=>{
 
         })

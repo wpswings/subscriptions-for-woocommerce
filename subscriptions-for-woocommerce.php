@@ -1,4 +1,4 @@
-<?php
+<?php // phpcs:disable WordPress.Files.FileName.InvalidClassFileName -- Main plugin bootstrap; filename is required by WordPress plugin conventions.
 /**
  * The plugin bootstrap file
  *
@@ -15,17 +15,17 @@
  * Plugin Name:       Subscriptions For WooCommerce
  * Plugin URI:        https://wordpress.org/plugins/subscriptions-for-woocommerce/
  * Description:       <code><strong>Subscriptions for WooCommerce</strong></code> allow collecting repeated payments through subscriptions orders on the eCommerce store for both admin and users. <a target="_blank" href="https://wpswings.com/woocommerce-plugins/?utm_source=wpswings-subs-shop&utm_medium=subs-org-backend&utm_campaign=shop-page">Elevate your e-commerce store by exploring more on WP Swings</a>
- * Version:           1.8.9
+ * Version:           2.1.2
  * Author:            WP Swings
  * Author URI:        https://wpswings.com/?utm_source=wpswings-subs-official&utm_medium=subs-org-backend&utm_campaign=official
  * Text Domain:       subscriptions-for-woocommerce
  * Domain Path:       /languages
  * Requires Plugins:  woocommerce
  *
- * Requires at least:        6.7.0
- * Tested up to:             6.8.3
+ * Requires at least:        6.7
+ * Tested up to:             7.1
  * WC requires at least:     6.5.0
- * WC tested up to:          10.2.2
+ * WC tested up to:          11.1.2
  *
  * License:           GNU General Public License v3.0
  * License URI:       http://www.gnu.org/licenses/gpl-3.0.html
@@ -36,7 +36,6 @@
 if ( ! defined( 'ABSPATH' ) ) {
 	die;
 }
-
 use Automattic\WooCommerce\Utilities\OrderUtil;
 require_once ABSPATH . 'wp-admin/includes/plugin.php';
 $old_pro_exists = false;
@@ -179,7 +178,7 @@ if ( $activated ) {
 	 */
 	function define_subscriptions_for_woocommerce_constants() {
 
-		subscriptions_for_woocommerce_constants( 'SUBSCRIPTIONS_FOR_WOOCOMMERCE_VERSION', '1.8.9' );
+		subscriptions_for_woocommerce_constants( 'SUBSCRIPTIONS_FOR_WOOCOMMERCE_VERSION', '2.1.2' );
 		subscriptions_for_woocommerce_constants( 'SUBSCRIPTIONS_FOR_WOOCOMMERCE_DIR_PATH', plugin_dir_path( __FILE__ ) );
 		subscriptions_for_woocommerce_constants( 'SUBSCRIPTIONS_FOR_WOOCOMMERCE_DIR_URL', plugin_dir_url( __FILE__ ) );
 		subscriptions_for_woocommerce_constants( 'SUBSCRIPTIONS_FOR_WOOCOMMERCE_SERVER_URL', 'https://wpswings.com' );
@@ -315,6 +314,33 @@ if ( $activated ) {
 
 	if ( ! function_exists( 'wps_sfw_check_multistep' ) ) {
 		/**
+		 * Read an option value while recovering legacy keys that were saved with trailing spaces.
+		 *
+		 * @param string $option_name Canonical option name.
+		 * @param mixed  $default     Default value when neither key exists.
+		 * @return mixed
+		 */
+		function wps_sfw_get_option_with_legacy_fallback( $option_name, $default = false ) {
+			$value = get_option( $option_name, null );
+
+			if ( null !== $value ) {
+				return $value;
+			}
+
+			$legacy_option_name = $option_name . ' ';
+			$legacy_value       = get_option( $legacy_option_name, null );
+
+			if ( null === $legacy_value ) {
+				return $default;
+			}
+
+			update_option( $option_name, $legacy_value );
+			delete_option( $legacy_option_name );
+
+			return $legacy_value;
+		}
+
+		/**
 		 * This function is used to check susbcripton product in cart.
 		 *
 		 * @name wps_sfw_check_multistep
@@ -323,8 +349,7 @@ if ( $activated ) {
 		function wps_sfw_check_multistep() {
 			$bool = false;
 			$wps_sfw_check = get_option( 'wps_sfw_multistep_done', false );
-			$wps_sfw_enable_plugin = get_option( 'wps_sfw_enable_plugin', false );
-			if ( ! empty( $wps_sfw_check ) && 'on' == $wps_sfw_enable_plugin ) {
+			if ( ! empty( $wps_sfw_check ) ) {
 				$bool = true;
 			}
 
@@ -420,8 +445,25 @@ if ( $activated ) {
 		add_rewrite_endpoint( 'wps_subscriptions', EP_PAGES );
 		add_rewrite_endpoint( 'show-subscription', EP_PAGES );
 		add_rewrite_endpoint( 'wps-add-payment-method', EP_PAGES );
+		add_rewrite_endpoint( 'wps_memberships', EP_PAGES );
 		flush_rewrite_rules();
 	}
+
+	/**
+	 * One-time deferred flush so the wps_memberships endpoint is registered on
+	 * already-active installs without requiring a re-activation or manual permalink save.
+	 * The flag is deleted immediately after the flush so it only runs once.
+	 */
+	add_action(
+		'init',
+		function () {
+			if ( get_option( 'wps_sfw_flush_memberships_endpoint' ) ) {
+				delete_option( 'wps_sfw_flush_memberships_endpoint' );
+				flush_rewrite_rules();
+			}
+		},
+		99
+	);
 
 	add_action( 'init', 'wps_sfw_register_custom_order_types', 5 );
 
@@ -851,4 +893,3 @@ function wps_sfw_banner_notification_html() {
 		}
 	}
 }
-

@@ -1,40 +1,14 @@
-<style>
-.wsp-secion-pro-wrap h3 {
-	margin: 0 0 15px;
-    font-size: 20px;
-    background-color: #F2F2F1;
-    padding: 8px 15px;
-    border-radius: 12px;
-    position: relative;
-	cursor: pointer;
-}
-.wsp-secion-pro-wrap h3::before {
-    position: absolute;
-	content: "\f347";
-	top: 50%;
-	right: 15px;
-	transform: translateY(-50%);
-	font-size: 24px;
-	line-height: 20px;
-	font-family: dashicons;
-}
-.wsp-secion-pro-wrap .wps-form-group {
-    overflow: hidden;
-    transition: opacity 0.4s ease-in-out, height 0.4s ease-out, padding 0.4s ease-out, margin 0.4s ease-out;
-    padding: 0 15px;
-}
+<?php
+/**
+ * Partial view for Subscriptions Pro features.
+ *
+ * @package Subscriptions_For_Woocommerce
+ */
 
-.wsp-secion-pro-wrap .wps-form-group.wps_wsp_active_section {
-    opacity: 1;
-    height: auto;
-    padding: 10px 15px;
-    margin: 0 0 15px;
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; // Exit if accessed directly.
 }
-.wsp-secion-pro-wrap .wps-form-group__control {
-    position: relative;
-    padding-bottom: 25px;
-}
-</style>
+?>
 <div class="wsp-secion-pro-wrap">
 									
 								
@@ -80,7 +54,7 @@
         
     <div class="wps-form-group wps_pro_settings_tag">
         <div class="wps-form-group__label">
-            <label for="" class="wps-form-label">Give Ability to Edit their active subscription</label>
+            <label for="" class="wps-form-label">Give ability to edit their active subscription</label>
         </div>
         <div class="wps-form-group__control">
             <div>
@@ -98,7 +72,7 @@
         
     <div class="wps-form-group wps_pro_settings_tag">
         <div class="wps-form-group__label">
-            <label for="" class="wps-form-label">Allow the Time duration for the Subscription cancellation</label>
+            <label for="" class="wps-form-label">Allow the time duration for the subscription cancellation</label>
         </div>
         <div class="wps-form-group__control">
             <div>
@@ -192,8 +166,27 @@
             </div>
         </div>
     </div>
-                                    
-            
+                                <div class="wps-form-group wps_pro_settings_tag">
+        <div class="wps-form-group__label">
+            <label for="wsp_dunning_retry_schedule" class="wps-form-label">Smart retry schedule (days, comma separated)</label>
+        </div>
+        <div class="wps-form-group__control">
+            <label class="mdc-text-field mdc-text-field--outlined">
+                <span class="mdc-notched-outline mdc-notched-outline--no-label">
+                    <span class="mdc-notched-outline__leading"></span>
+                    <span class="mdc-notched-outline__notch">
+                                                                </span>
+                    <span class="mdc-notched-outline__trailing"></span>
+                </span>
+                <input class="mdc-text-field__input wsp-text-class" name="wsp_dunning_retry_schedule" id="wsp_dunning_retry_schedule" type="text" value="1,3,5" placeholder="e.g. 1,3,5" min="">
+            </label>
+            <div class="mdc-text-field-helper-line">
+                <div class="mdc-text-field-helper-text--persistent wps-helper-text" id="" aria-hidden="true">Number of days to wait before each retry attempt, e.g. 1,3,5 retries 1 day after the first failure, then 3 days after the second, then 5 days after the third.</div>
+            </div>
+        </div>
+    </div>
+
+
                 <h3>Email Notification</h3>
             
         
@@ -508,7 +501,7 @@
         
     <div class="wps-form-group wps_pro_settings_tag">
         <div class="wps-form-group__label">
-            <label for="" class="wps-form-label">Allow Shipping Costs for Renewals</label>
+            <label for="" class="wps-form-label">Allow shipping costs for renewals</label>
         </div>
         <div class="wps-form-group__control">
             <div>
@@ -527,7 +520,7 @@
     <h3>User Roles</h3>
     <div class="wps-form-group wps_pro_settings_tag">
             <div class="wps-form-group__label">
-                <label class="wps-form-label" for="wps_wsp_subsciber_user_role">Default Subscriber Role</label>
+                <label class="wps-form-label" for="wps_wsp_subsciber_user_role">Default subscriber role</label>
             </div>
             <div class="wps-form-group__control">
                 <div class="wps-form-select">
@@ -556,7 +549,7 @@
         </div>
     <div class="wps-form-group wps_pro_settings_tag">
         <div class="wps-form-group__label">
-            <label class="wps-form-label" for="wps_wsp_inactive_subscriber_role">Inactive Subscriber Role</label>
+            <label class="wps-form-label" for="wps_wsp_inactive_subscriber_role">Inactive subscriber role</label>
         </div>
         <div class="wps-form-group__control">
             <div class="wps-form-select">
@@ -626,3 +619,4 @@
     </div>
     <div class="wps-form-group-save">   
     </div>
+</div>

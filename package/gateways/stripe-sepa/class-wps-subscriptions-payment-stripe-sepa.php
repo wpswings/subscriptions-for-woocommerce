@@ -20,7 +20,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 use Automattic\WooCommerce\Utilities\OrderUtil;
-if ( ! class_exists( 'Wps_Subscriptions_Payment_Stripe_Sepa' ) ) {
+if ( ! class_exists( 'Wps_Subscriptions_Payment_Stripe_Sepa' ) && class_exists( 'WC_Gateway_Stripe_Sepa' ) ) {
 	/**
 	 * Extending the existing stripe sepa class.
 	 */
@@ -140,7 +140,7 @@ if ( ! class_exists( 'Wps_Subscriptions_Payment_Stripe_Sepa' ) ) {
 							);
 						}
 
-						WC_Stripe_Logger::log( "Info: Begin processing subscription payment for order {$order_id} for the amount of {$amount}" );
+						
 
 						/*
 						 * If we're doing a retry and source is chargeable, we need to pass
@@ -191,7 +191,7 @@ if ( ! class_exists( 'Wps_Subscriptions_Payment_Stripe_Sepa' ) ) {
 							$this->process_response( ( ! empty( $latest_charge ) ) ? $latest_charge : $response, $renewal_order );
 						}
 					} catch ( WC_Stripe_Exception $e ) {
-						WC_Stripe_Logger::log( 'Error: ' . $e->getMessage() );
+						
 						do_action( 'wc_gateway_stripe_process_payment_error', $e, $renewal_order );
 					}
 				}

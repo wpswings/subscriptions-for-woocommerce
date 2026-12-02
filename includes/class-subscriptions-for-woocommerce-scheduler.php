@@ -94,6 +94,13 @@ if ( ! class_exists( 'Subscriptions_For_Woocommerce_Scheduler' ) ) {
 					$subscription_id = $value->ID;
 
 					if ( wps_sfw_check_valid_subscription( $subscription_id ) ) {
+						// Prevent concurrent Action Scheduler workers from processing the same
+						// subscription simultaneously, which would cause two separate Stripe
+						// charges for one renewal cycle with one having no visible WooCommerce order.
+						if ( ! $this->wps_sfw_acquire_renewal_lock( $subscription_id ) ) {
+							continue;
+						}
+						try {
 
 						if ( apply_filters( 'wps_sfw_recurring_allow_on_scheduler', false, $subscription_id ) ) {
 							return;
@@ -315,10 +322,20 @@ if ( ! class_exists( 'Subscriptions_For_Woocommerce_Scheduler' ) ) {
 								$wps_new_order->update_status( 'completed' );
 							}
 						}
+
 						do_action( 'wps_sfw_after_renewal_payment', $wps_new_order, $subscription_id, $payment_method );
 
 						// hook for par plugin compatible .
 						do_action( 'wps_sfw_compatible_points_and_rewards', $order_id );
+
+						// Check if reminder email has been sent, so mark is blank for future reminder .
+                        $wps_wsp_is_send = wps_sfw_get_meta_data( $subscription_id, 'wps_sfw_is_recurring_reminder_sent', true );
+                        if( 'sent' == $wps_wsp_is_send ) {
+                            wps_sfw_update_meta_data( $subscription_id, 'wps_sfw_is_recurring_reminder_sent', '' );
+                        }
+						} finally {
+							$this->wps_sfw_release_renewal_lock( $subscription_id );
+						}
 					}
 				}
 			}
@@ -658,6 +675,13 @@ if ( ! class_exists( 'Subscriptions_For_Woocommerce_Scheduler' ) ) {
 					$subscription_id = $value;
 
 					if ( wps_sfw_check_valid_subscription( $subscription_id ) ) {
+						// Prevent concurrent Action Scheduler workers from processing the same
+						// subscription simultaneously, which would cause two separate Stripe
+						// charges for one renewal cycle with one having no visible WooCommerce order.
+						if ( ! $this->wps_sfw_acquire_renewal_lock( $subscription_id ) ) {
+							continue;
+						}
+						try {
 
 						if ( apply_filters( 'wps_sfw_recurring_allow_on_scheduler', false, $subscription_id ) ) {
 							return;
@@ -871,7 +895,7 @@ if ( ! class_exists( 'Subscriptions_For_Woocommerce_Scheduler' ) ) {
 							$virtual_order = false;
 							foreach ( $wps_new_order->get_items() as $item ) {
 								$product = $item->get_product();
-								if ( $product->is_virtual() || $product->is_downloadable() ) {
+								if ( $product && ( $product->is_virtual() || $product->is_downloadable() ) ) {
 									if ( 'mwb_booking' === $product->get_type() ) {
 										$virtual_order = false;
 										break;
@@ -887,13 +911,65 @@ if ( ! class_exists( 'Subscriptions_For_Woocommerce_Scheduler' ) ) {
 								$wps_new_order->update_status( 'completed' );
 							}
 						}
+						
 						do_action( 'wps_sfw_after_renewal_payment', $wps_new_order, $subscription_id, $payment_method );
 
 						// hook for par plugin compatible .
 						do_action( 'wps_sfw_compatible_points_and_rewards', $order_id );
+
+						// Check if reminder email has been sent, so mark is blank for future reminder .
+                        $wps_wsp_is_send = wps_sfw_get_meta_data( $subscription_id, 'wps_sfw_is_recurring_reminder_sent', true );
+                        if( 'sent' == $wps_wsp_is_send ) {
+                            wps_sfw_update_meta_data( $subscription_id, 'wps_sfw_is_recurring_reminder_sent', '' );
+                        }
+ 
+						} finally {
+							$this->wps_sfw_release_renewal_lock( $subscription_id );
+						}
 					}
 				}
 			}
+		}
+
+		/**
+		 * Acquire a per-subscription processing lock to prevent concurrent Action Scheduler
+		 * workers from charging a customer twice for the same renewal cycle.
+		 *
+		 * Uses add_option() which maps to an atomic MySQL INSERT — it returns false
+		 * without modifying the row if the option already exists, making it safe for
+		 * concurrent PHP processes to race on without external locking infrastructure.
+		 *
+		 * @param int $subscription_id Subscription ID.
+		 * @return bool True if this process acquired the lock, false if another holds it.
+		 */
+		private function wps_sfw_acquire_renewal_lock( $subscription_id ) {
+			$lock_option = 'wps_sfw_renewal_lock_' . absint( $subscription_id );
+			$now         = current_time( 'timestamp' );
+
+			// add_option() issues an atomic INSERT — returns false when the row exists.
+			if ( add_option( $lock_option, $now, '', 'no' ) ) {
+				return true;
+			}
+
+			// Lock exists. Allow takeover only when it is stale (older than 10 minutes),
+			// which guards against a lock left behind by a crashed worker.
+			$lock_time = (int) get_option( $lock_option, 0 );
+			if ( ( $now - $lock_time ) < 600 ) {
+				return false;
+			}
+
+			// Stale lock — overwrite and claim it.
+			update_option( $lock_option, $now, 'no' );
+			return true;
+		}
+
+		/**
+		 * Release the per-subscription renewal lock.
+		 *
+		 * @param int $subscription_id Subscription ID.
+		 */
+		private function wps_sfw_release_renewal_lock( $subscription_id ) {
+			delete_option( 'wps_sfw_renewal_lock_' . absint( $subscription_id ) );
 		}
 
 		/**

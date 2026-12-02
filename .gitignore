@@ -3,6 +3,9 @@ node_modules/*
 vendor
 vendor/*
 .history
+.codex
+.claude
+test-results/*
 # ignore compiled files
 *.com
 *.class
@@ -20,3 +23,10 @@ vendor/*
 *.rar
 *.tar
 *.zip
+*.doc
+
+/script
+/docs
+/pull_requests
+# PHPUnit
+.phpunit.result.cache
