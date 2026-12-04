@@ -1,0 +1,17 @@
+# Rules live in the central config (wp-dev-env/quality/phpstan/wpswings.neon).
+# Existing findings are in phpstan-baseline.neon; raise the level as the baseline shrinks.
+includes:
+    - /opt/wpenv-tools/phpstan/wpswings.neon
+    - phpstan-baseline.neon
+
+parameters:
+    level: 5
+    phpVersion: 70400
+    paths:
+        - .
+    excludePaths:
+        analyse:
+            # Bundled third-party code.
+            - package/lib
+            # Errors no baseline can hold (a parent class from another plugin, e.g. Elementor, has no stubs).
+            - package/gateways/stripe/class-wps-subscriptions-payment-stripe.php

@@ -1,0 +1,14 @@
+[
+  [
+    "README.txt",
+    "invalid_tested_upto_minor"
+  ],
+  [
+    "phpstan.neon.dist",
+    "application_detected"
+  ],
+  [
+    "subscriptions-for-woocommerce.php",
+    "plugin_header_tested_up_to_not_allowed"
+  ]
+]

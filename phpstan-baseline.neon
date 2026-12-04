@@ -1,0 +1,2833 @@
+parameters:
+	ignoreErrors:
+		-
+			message: '#^Access to an undefined property WP_Term\:\:\$id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: admin/class-subscriptions-for-woocommerce-admin.php
+
+		-
+			message: '#^Constant SUBSCRIPTIONS_FOR_WOOCOMMERCE_DIR_PATH not found\.$#'
+			identifier: constant.notFound
+			count: 9
+			path: admin/class-subscriptions-for-woocommerce-admin.php
+
+		-
+			message: '#^Constant SUBSCRIPTIONS_FOR_WOOCOMMERCE_DIR_URL not found\.$#'
+			identifier: constant.notFound
+			count: 24
+			path: admin/class-subscriptions-for-woocommerce-admin.php
+
+		-
+			message: '#^Constant SUBSCRIPTIONS_FOR_WOOCOMMERCE_VERSION not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: admin/class-subscriptions-for-woocommerce-admin.php
+
+		-
+			message: '#^Function learn_press_get_course not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: admin/class-subscriptions-for-woocommerce-admin.php
+
+		-
+			message: '#^Loose comparison using \=\= between '''' and int\<1, max\> will always evaluate to false\.$#'
+			identifier: equal.alwaysFalse
+			count: 3
+			path: admin/class-subscriptions-for-woocommerce-admin.php
+
+		-
+			message: '#^PHPDoc tag @return has invalid value \(\$result \.\)\: Unexpected token "\$result", expected type at offset 119 on line 7$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: admin/class-subscriptions-for-woocommerce-admin.php
+
+		-
+			message: '#^PHPDoc tag @return has invalid value \(\$tabs \.\)\: Unexpected token "\$tabs", expected type at offset 133 on line 5$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: admin/class-subscriptions-for-woocommerce-admin.php
+
+		-
+			message: '#^Parameter \#1 \$id of function wps_sfw_get_meta_data expects int, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: admin/class-subscriptions-for-woocommerce-admin.php
+
+		-
+			message: '#^Parameter \#1 \$id of function wps_sfw_update_meta_data expects int, string given\.$#'
+			identifier: argument.type
+			count: 4
+			path: admin/class-subscriptions-for-woocommerce-admin.php
+
+		-
+			message: '#^Parameter \#1 \$wps_subscription_id of function wps_sfw_check_valid_subscription expects int, string given\.$#'
+			identifier: argument.type
+			count: 2
+			path: admin/class-subscriptions-for-woocommerce-admin.php
+
+		-
+			message: '#^Parameter \#1 \$wps_subscription_id of function wps_sfw_send_email_for_active_susbcription expects int, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: admin/class-subscriptions-for-woocommerce-admin.php
+
+		-
+			message: '#^Parameter \#3 \$v of function wps_sfw_get_meta_data expects int, true given\.$#'
+			identifier: argument.type
+			count: 26
+			path: admin/class-subscriptions-for-woocommerce-admin.php
+
+		-
+			message: '#^Parameter \#3 \$value of function wps_sfw_update_meta_data expects array\|object, int\<1, max\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: admin/class-subscriptions-for-woocommerce-admin.php
+
+		-
+			message: '#^Parameter \#3 \$value of function wps_sfw_update_meta_data expects array\|object, string given\.$#'
+			identifier: argument.type
+			count: 33
+			path: admin/class-subscriptions-for-woocommerce-admin.php
+
+		-
+			message: '#^Parameter \#5 \$media of function wp_enqueue_style expects string, false given\.$#'
+			identifier: argument.type
+			count: 1
+			path: admin/class-subscriptions-for-woocommerce-admin.php
+
+		-
+			message: '#^Property WP_Screen\:\:\$id \(string\) in isset\(\) is not nullable\.$#'
+			identifier: isset.property
+			count: 1
+			path: admin/class-subscriptions-for-woocommerce-admin.php
+
+		-
+			message: '#^Variable \$pro_group_tag might not be defined\.$#'
+			identifier: variable.undefined
+			count: 4
+			path: admin/class-subscriptions-for-woocommerce-admin.php
+
+		-
+			message: '#^Variable \$sfw_button_index in isset\(\) always exists and is not nullable\.$#'
+			identifier: isset.variable
+			count: 4
+			path: admin/class-subscriptions-for-woocommerce-admin.php
+
+		-
+			message: '#^Variable \$wsp_button_index in isset\(\) always exists and is not nullable\.$#'
+			identifier: isset.variable
+			count: 2
+			path: admin/class-subscriptions-for-woocommerce-admin.php
+
+		-
+			message: '#^Call to function method_exists\(\) with WPS_Subscription and ''get_currency'' will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: admin/class-wps-ai-health-widget.php
+
+		-
+			message: '#^Call to function method_exists\(\) with WPS_Subscription and ''get_date_created'' will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: admin/class-wps-ai-health-widget.php
+
+		-
+			message: '#^Call to function method_exists\(\) with WPS_Subscription and ''get_date_modified'' will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: admin/class-wps-ai-health-widget.php
+
+		-
+			message: '#^Call to function method_exists\(\) with WPS_Subscription and ''get_total'' will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: admin/class-wps-ai-health-widget.php
+
+		-
+			message: '#^Constant SUBSCRIPTIONS_FOR_WOOCOMMERCE_DIR_PATH not found\.$#'
+			identifier: constant.notFound
+			count: 2
+			path: admin/class-wps-ai-health-widget.php
+
+		-
+			message: '#^Constant SUBSCRIPTIONS_FOR_WOOCOMMERCE_DIR_URL not found\.$#'
+			identifier: constant.notFound
+			count: 2
+			path: admin/class-wps-ai-health-widget.php
+
+		-
+			message: '#^Parameter \#3 \$v of function wps_sfw_get_meta_data expects int, true given\.$#'
+			identifier: argument.type
+			count: 10
+			path: admin/class-wps-ai-health-widget.php
+
+		-
+			message: '#^Constant SUBSCRIPTIONS_FOR_WOOCOMMERCE_DIR_PATH not found\.$#'
+			identifier: constant.notFound
+			count: 2
+			path: admin/class-wps-ai-settings.php
+
+		-
+			message: '#^Constant SUBSCRIPTIONS_FOR_WOOCOMMERCE_DIR_URL not found\.$#'
+			identifier: constant.notFound
+			count: 2
+			path: admin/class-wps-ai-settings.php
+
+		-
+			message: '#^Constant SUBSCRIPTIONS_FOR_WOOCOMMERCE_DIR_PATH not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: admin/membership/class-wps-access-rules-admin.php
+
+		-
+			message: '#^Constant SUBSCRIPTIONS_FOR_WOOCOMMERCE_DIR_URL not found\.$#'
+			identifier: constant.notFound
+			count: 3
+			path: admin/membership/class-wps-access-rules-admin.php
+
+		-
+			message: '#^Constant SUBSCRIPTIONS_FOR_WOOCOMMERCE_VERSION not found\.$#'
+			identifier: constant.notFound
+			count: 3
+			path: admin/membership/class-wps-access-rules-admin.php
+
+		-
+			message: '#^Method WPS_Access_Rules_Admin\:\:persist_global_defaults\(\) is unused\.$#'
+			identifier: method.unused
+			count: 1
+			path: admin/membership/class-wps-access-rules-admin.php
+
+		-
+			message: '#^Unreachable statement \- code above always terminates\.$#'
+			identifier: deadCode.unreachable
+			count: 6
+			path: admin/membership/class-wps-access-rules-admin.php
+
+		-
+			message: '#^Constant SUBSCRIPTIONS_FOR_WOOCOMMERCE_DIR_PATH not found\.$#'
+			identifier: constant.notFound
+			count: 2
+			path: admin/membership/class-wps-members-admin.php
+
+		-
+			message: '#^Unreachable statement \- code above always terminates\.$#'
+			identifier: deadCode.unreachable
+			count: 10
+			path: admin/membership/class-wps-members-admin.php
+
+		-
+			message: '#^Constant SUBSCRIPTIONS_FOR_WOOCOMMERCE_DIR_PATH not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: admin/membership/class-wps-membership-plans-admin.php
+
+		-
+			message: '#^Constant SUBSCRIPTIONS_FOR_WOOCOMMERCE_DIR_URL not found\.$#'
+			identifier: constant.notFound
+			count: 2
+			path: admin/membership/class-wps-membership-plans-admin.php
+
+		-
+			message: '#^Constant SUBSCRIPTIONS_FOR_WOOCOMMERCE_VERSION not found\.$#'
+			identifier: constant.notFound
+			count: 2
+			path: admin/membership/class-wps-membership-plans-admin.php
+
+		-
+			message: '#^Binary operation "/" between array and 10 results in an error\.$#'
+			identifier: binaryOp.invalid
+			count: 1
+			path: admin/partials/class-subscriptions-for-woocommerce-admin-subscription-list.php
+
+		-
+			message: '#^Method Subscriptions_For_Woocommerce_Admin_Subscription_List\:\:column_default\(\) should return array but returns string\.$#'
+			identifier: return.type
+			count: 3
+			path: admin/partials/class-subscriptions-for-woocommerce-admin-subscription-list.php
+
+		-
+			message: '#^Method Subscriptions_For_Woocommerce_Admin_Subscription_List\:\:wps_sfw_cancel_url\(\) should return string but returns array\<string, string\>\.$#'
+			identifier: return.type
+			count: 1
+			path: admin/partials/class-subscriptions-for-woocommerce-admin-subscription-list.php
+
+		-
+			message: '#^Method Subscriptions_For_Woocommerce_Admin_Subscription_List\:\:wps_sfw_on_hold_url\(\) should return string but returns array\<string, string\>\.$#'
+			identifier: return.type
+			count: 1
+			path: admin/partials/class-subscriptions-for-woocommerce-admin-subscription-list.php
+
+		-
+			message: '#^Parameter \#1 \$args of method WP_List_Table\:\:set_pagination_args\(\) expects array\{total_items\?\: int, total_pages\?\: int, per_page\?\: int\}, array\{total_items\: array, per_page\: 10, total_pages\: \(float\|false\)\} given\.$#'
+			identifier: argument.type
+			count: 1
+			path: admin/partials/class-subscriptions-for-woocommerce-admin-subscription-list.php
+
+		-
+			message: '#^Parameter \#1 \$wps_subscription_id of function wps_sfw_check_valid_subscription expects int, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: admin/partials/class-subscriptions-for-woocommerce-admin-subscription-list.php
+
+		-
+			message: '#^Parameter \#3 \$v of function wps_sfw_get_meta_data expects int, true given\.$#'
+			identifier: argument.type
+			count: 7
+			path: admin/partials/class-subscriptions-for-woocommerce-admin-subscription-list.php
+
+		-
+			message: '#^Parameter \#3 \$value of function wps_sfw_update_meta_data expects array\|object, int\<1, max\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: admin/partials/class-subscriptions-for-woocommerce-admin-subscription-list.php
+
+		-
+			message: '#^Parameter \#3 \$value of function wps_sfw_update_meta_data expects array\|object, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: admin/partials/class-subscriptions-for-woocommerce-admin-subscription-list.php
+
+		-
+			message: '#^Property Subscriptions_For_Woocommerce_Admin_Subscription_List\:\:\$wps_total_count \(array\) does not accept int\<0, max\>\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: admin/partials/class-subscriptions-for-woocommerce-admin-subscription-list.php
+
+		-
+			message: '#^Parameter \#1 \$text of function esc_attr expects string, int given\.$#'
+			identifier: argument.type
+			count: 1
+			path: admin/partials/membership/access-rules-advanced-fields.php
+
+		-
+			message: '#^Parameter \#1 \$text of function esc_attr expects string, int given\.$#'
+			identifier: argument.type
+			count: 2
+			path: admin/partials/membership/access-rules-card.php
+
+		-
+			message: '#^Variable \$wps_all_plans might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: admin/partials/membership/access-rules-card.php
+
+		-
+			message: '#^Variable \$wps_attr_prio_title might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: admin/partials/membership/access-rules-card.php
+
+		-
+			message: '#^Variable \$wps_attr_remove might not be defined\.$#'
+			identifier: variable.undefined
+			count: 2
+			path: admin/partials/membership/access-rules-card.php
+
+		-
+			message: '#^Variable \$wps_attr_search_terms might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: admin/partials/membership/access-rules-card.php
+
+		-
+			message: '#^Variable \$wps_attr_search_title might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: admin/partials/membership/access-rules-card.php
+
+		-
+			message: '#^Variable \$wps_plans_map might not be defined\.$#'
+			identifier: variable.undefined
+			count: 2
+			path: admin/partials/membership/access-rules-card.php
+
+		-
+			message: '#^Variable \$wps_public_post_types might not be defined\.$#'
+			identifier: variable.undefined
+			count: 2
+			path: admin/partials/membership/access-rules-card.php
+
+		-
+			message: '#^Variable \$wps_public_taxonomies might not be defined\.$#'
+			identifier: variable.undefined
+			count: 3
+			path: admin/partials/membership/access-rules-card.php
+
+		-
+			message: '#^Variable \$wps_tpl_disabled might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: admin/partials/membership/access-rules-card.php
+
+		-
+			message: '#^Variable \$wps_tpl_lock_cls might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: admin/partials/membership/access-rules-card.php
+
+		-
+			message: '#^Variable \$wps_all_plans might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: admin/partials/membership/access-rules-tab.php
+
+		-
+			message: '#^Parameter \#1 \$text of function esc_attr expects string, int given\.$#'
+			identifier: argument.type
+			count: 1
+			path: admin/partials/membership/access-rules-template-fields.php
+
+		-
+			message: '#^Method WPS_Membership_Plans_List_Table\:\:column_default\(\) should return string but returns int\<0, max\>\.$#'
+			identifier: return.type
+			count: 1
+			path: admin/partials/membership/class-wps-membership-plans-list-table.php
+
+		-
+			message: '#^Parameter \#1 \$args of method WP_List_Table\:\:set_pagination_args\(\) expects array\{total_items\?\: int, total_pages\?\: int, per_page\?\: int\}, array\{total_items\: int\<0, max\>, per_page\: 20, total_pages\: float\<0\.0, max\>\} given\.$#'
+			identifier: argument.type
+			count: 1
+			path: admin/partials/membership/class-wps-membership-plans-list-table.php
+
+		-
+			message: '#^Variable \$wps_plan might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: admin/partials/membership/meta-box-plan-access.php
+
+		-
+			message: '#^Variable \$wps_plan might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: admin/partials/membership/meta-box-plan-details.php
+
+		-
+			message: '#^Variable \$post might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: admin/partials/membership/meta-box-plan-products.php
+
+		-
+			message: '#^Variable \$wps_plan might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: admin/partials/membership/meta-box-plan-products.php
+
+		-
+			message: '#^Variable \$post might not be defined\.$#'
+			identifier: variable.undefined
+			count: 2
+			path: admin/partials/membership/meta-box-plan-summary.php
+
+		-
+			message: '#^Variable \$wps_plan might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: admin/partials/membership/meta-box-plan-summary.php
+
+		-
+			message: '#^Variable \$user might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: admin/partials/membership/user-profile-memberships.php
+
+		-
+			message: '#^Constant SUBSCRIPTIONS_FOR_WOOCOMMERCE_DIR_PATH not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: admin/partials/subscriptions-for-woocommerce-admin-dashboard.php
+
+		-
+			message: '#^Constant SUBSCRIPTIONS_FOR_WOOCOMMERCE_DIR_URL not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: admin/partials/subscriptions-for-woocommerce-admin-dashboard.php
+
+		-
+			message: '#^PHPDoc tag @param has invalid value \(\[type\] \$argu of the array\.\)\: Unexpected token "\[", expected type at offset 59 on line 4$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: admin/partials/subscriptions-for-woocommerce-developer.php
+
+		-
+			message: '#^Constant SUBSCRIPTIONS_FOR_WOOCOMMERCE_DIR_URL not found\.$#'
+			identifier: constant.notFound
+			count: 2
+			path: admin/partials/subscriptions-for-woocommerce-subscriptions-free-vs-pro.php
+
+		-
+			message: '#^Constant SUBSCRIPTIONS_FOR_WOOCOMMERCE_DIR_PATH not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: admin/partials/subscriptions-for-woocommerce-subscriptions-table.php
+
+		-
+			message: '#^Call to function is_array\(\) with array\<mixed\> will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 2
+			path: admin/partials/subscriptions-for-woocommerce-system-status.php
+
+		-
+			message: '#^Variable \$wp_key in isset\(\) always exists and is not nullable\.$#'
+			identifier: isset.variable
+			count: 1
+			path: admin/partials/subscriptions-for-woocommerce-system-status.php
+
+		-
+			message: '#^Parameter \#1 \$text of function esc_html expects string, int\<0, max\> given\.$#'
+			identifier: argument.type
+			count: 7
+			path: admin/partials/wps-ai-health-widget.php
+
+		-
+			message: '#^Variable \$state might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: admin/partials/wps-ai-health-widget.php
+
+		-
+			message: '#^Constant SUBSCRIPTIONS_FOR_WOOCOMMERCE_DIR_PATH not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: admin/partials/wps-membership-access-rules.php
+
+		-
+			message: '#^Parameter \#1 \$text of function esc_attr expects string, int given\.$#'
+			identifier: argument.type
+			count: 1
+			path: admin/partials/wps-membership-analytics.php
+
+		-
+			message: '#^Parameter \#1 \$text of function esc_html expects string, int given\.$#'
+			identifier: argument.type
+			count: 1
+			path: admin/partials/wps-membership-analytics.php
+
+		-
+			message: '#^Constant SUBSCRIPTIONS_FOR_WOOCOMMERCE_DIR_PATH not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: admin/partials/wps-membership-manage.php
+
+		-
+			message: '#^Constant SUBSCRIPTIONS_FOR_WOOCOMMERCE_DIR_PATH not found\.$#'
+			identifier: constant.notFound
+			count: 2
+			path: admin/partials/wps-membership-members.php
+
+		-
+			message: '#^Constant SUBSCRIPTIONS_FOR_WOOCOMMERCE_DIR_PATH not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: admin/partials/wps-membership-plans.php
+
+		-
+			message: '#^Constant SUBSCRIPTIONS_FOR_WOOCOMMERCE_DIR_PATH not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: emails/class-subscriptions-for-woocommerce-cancel-subscription-email.php
+
+		-
+			message: '#^Parameter \#3 \$v of function wps_sfw_get_meta_data expects int, true given\.$#'
+			identifier: argument.type
+			count: 1
+			path: emails/class-subscriptions-for-woocommerce-cancel-subscription-email.php
+
+		-
+			message: '#^Property WC_Email\:\:\$object \(bool\|object\) does not accept int\<min, \-1\>\|int\<1, max\>\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: emails/class-subscriptions-for-woocommerce-cancel-subscription-email.php
+
+		-
+			message: '#^Constant SUBSCRIPTIONS_FOR_WOOCOMMERCE_DIR_PATH not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: emails/class-subscriptions-for-woocommerce-expired-subscription-email.php
+
+		-
+			message: '#^Property WC_Email\:\:\$object \(bool\|object\) does not accept int\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: emails/class-subscriptions-for-woocommerce-expired-subscription-email.php
+
+		-
+			message: '#^Constant SUBSCRIPTIONS_FOR_WOOCOMMERCE_DIR_PATH not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: emails/class-subscriptions-for-woocommerce-onhold-active-subscription-email.php
+
+		-
+			message: '#^Parameter \#3 \$v of function wps_sfw_get_meta_data expects int, true given\.$#'
+			identifier: argument.type
+			count: 1
+			path: emails/class-subscriptions-for-woocommerce-onhold-active-subscription-email.php
+
+		-
+			message: '#^Property WC_Email\:\:\$object \(bool\|object\) does not accept int\<min, \-1\>\|int\<1, max\>\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: emails/class-subscriptions-for-woocommerce-onhold-active-subscription-email.php
+
+		-
+			message: '#^Constant SUBSCRIPTIONS_FOR_WOOCOMMERCE_DIR_PATH not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: emails/class-wps-membership-activated-email.php
+
+		-
+			message: '#^Property WC_Email\:\:\$object \(bool\|object\) does not accept array\<string, array\|int\|string\|WP_User\|null\>\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: emails/class-wps-membership-activated-email.php
+
+		-
+			message: '#^Constant SUBSCRIPTIONS_FOR_WOOCOMMERCE_DIR_PATH not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: emails/class-wps-membership-cancelled-email.php
+
+		-
+			message: '#^Property WC_Email\:\:\$object \(bool\|object\) does not accept array\<string, array\|int\|string\|WP_User\|null\>\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: emails/class-wps-membership-cancelled-email.php
+
+		-
+			message: '#^Constant SUBSCRIPTIONS_FOR_WOOCOMMERCE_DIR_PATH not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: emails/class-wps-membership-expired-email.php
+
+		-
+			message: '#^Property WC_Email\:\:\$object \(bool\|object\) does not accept array\<string, array\|int\|string\|WP_User\|null\>\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: emails/class-wps-membership-expired-email.php
+
+		-
+			message: '#^Constant SUBSCRIPTIONS_FOR_WOOCOMMERCE_DIR_PATH not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: emails/class-wps-membership-onhold-email.php
+
+		-
+			message: '#^Property WC_Email\:\:\$object \(bool\|object\) does not accept array\<string, array\|int\|string\|WP_User\|null\>\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: emails/class-wps-membership-onhold-email.php
+
+		-
+			message: '#^Variable \$email might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: emails/templates/plain/wps-membership-activated-email.php
+
+		-
+			message: '#^Variable \$email_heading might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: emails/templates/plain/wps-membership-activated-email.php
+
+		-
+			message: '#^Variable \$membership_data might not be defined\.$#'
+			identifier: variable.undefined
+			count: 2
+			path: emails/templates/plain/wps-membership-activated-email.php
+
+		-
+			message: '#^Variable \$email might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: emails/templates/plain/wps-membership-cancelled-email.php
+
+		-
+			message: '#^Variable \$email_heading might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: emails/templates/plain/wps-membership-cancelled-email.php
+
+		-
+			message: '#^Variable \$membership_data might not be defined\.$#'
+			identifier: variable.undefined
+			count: 2
+			path: emails/templates/plain/wps-membership-cancelled-email.php
+
+		-
+			message: '#^Variable \$email might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: emails/templates/plain/wps-membership-expired-email.php
+
+		-
+			message: '#^Variable \$email_heading might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: emails/templates/plain/wps-membership-expired-email.php
+
+		-
+			message: '#^Variable \$membership_data might not be defined\.$#'
+			identifier: variable.undefined
+			count: 2
+			path: emails/templates/plain/wps-membership-expired-email.php
+
+		-
+			message: '#^Variable \$email might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: emails/templates/plain/wps-membership-onhold-email.php
+
+		-
+			message: '#^Variable \$email_heading might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: emails/templates/plain/wps-membership-onhold-email.php
+
+		-
+			message: '#^Variable \$membership_data might not be defined\.$#'
+			identifier: variable.undefined
+			count: 2
+			path: emails/templates/plain/wps-membership-onhold-email.php
+
+		-
+			message: '#^Parameter \#3 \$v of function wps_sfw_get_meta_data expects int, true given\.$#'
+			identifier: argument.type
+			count: 2
+			path: emails/templates/plain/wps-sfw-cancel-subscription-email-template.php
+
+		-
+			message: '#^Variable \$email_heading might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: emails/templates/plain/wps-sfw-cancel-subscription-email-template.php
+
+		-
+			message: '#^Variable \$wps_subscription might not be defined\.$#'
+			identifier: variable.undefined
+			count: 5
+			path: emails/templates/plain/wps-sfw-cancel-subscription-email-template.php
+
+		-
+			message: '#^Parameter \#3 \$v of function wps_sfw_get_meta_data expects int, true given\.$#'
+			identifier: argument.type
+			count: 2
+			path: emails/templates/plain/wps-sfw-expired-subscription-email-template.php
+
+		-
+			message: '#^Variable \$email_heading might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: emails/templates/plain/wps-sfw-expired-subscription-email-template.php
+
+		-
+			message: '#^Variable \$wps_subscription might not be defined\.$#'
+			identifier: variable.undefined
+			count: 4
+			path: emails/templates/plain/wps-sfw-expired-subscription-email-template.php
+
+		-
+			message: '#^Function wps_wsp_get_meta_data not found\.$#'
+			identifier: function.notFound
+			count: 2
+			path: emails/templates/plain/wps-sfw-onhold-active-subscription-email-template.php
+
+		-
+			message: '#^Variable \$email_heading might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: emails/templates/plain/wps-sfw-onhold-active-subscription-email-template.php
+
+		-
+			message: '#^Variable \$wps_subscription might not be defined\.$#'
+			identifier: variable.undefined
+			count: 4
+			path: emails/templates/plain/wps-sfw-onhold-active-subscription-email-template.php
+
+		-
+			message: '#^Variable \$email might not be defined\.$#'
+			identifier: variable.undefined
+			count: 3
+			path: emails/templates/wps-membership-activated-email.php
+
+		-
+			message: '#^Variable \$email_heading might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: emails/templates/wps-membership-activated-email.php
+
+		-
+			message: '#^Variable \$membership_data might not be defined\.$#'
+			identifier: variable.undefined
+			count: 2
+			path: emails/templates/wps-membership-activated-email.php
+
+		-
+			message: '#^Variable \$email might not be defined\.$#'
+			identifier: variable.undefined
+			count: 3
+			path: emails/templates/wps-membership-cancelled-email.php
+
+		-
+			message: '#^Variable \$email_heading might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: emails/templates/wps-membership-cancelled-email.php
+
+		-
+			message: '#^Variable \$membership_data might not be defined\.$#'
+			identifier: variable.undefined
+			count: 2
+			path: emails/templates/wps-membership-cancelled-email.php
+
+		-
+			message: '#^Variable \$email might not be defined\.$#'
+			identifier: variable.undefined
+			count: 3
+			path: emails/templates/wps-membership-expired-email.php
+
+		-
+			message: '#^Variable \$email_heading might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: emails/templates/wps-membership-expired-email.php
+
+		-
+			message: '#^Variable \$membership_data might not be defined\.$#'
+			identifier: variable.undefined
+			count: 2
+			path: emails/templates/wps-membership-expired-email.php
+
+		-
+			message: '#^Variable \$email might not be defined\.$#'
+			identifier: variable.undefined
+			count: 3
+			path: emails/templates/wps-membership-onhold-email.php
+
+		-
+			message: '#^Variable \$email_heading might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: emails/templates/wps-membership-onhold-email.php
+
+		-
+			message: '#^Variable \$membership_data might not be defined\.$#'
+			identifier: variable.undefined
+			count: 2
+			path: emails/templates/wps-membership-onhold-email.php
+
+		-
+			message: '#^Variable \$email might not be defined\.$#'
+			identifier: variable.undefined
+			count: 2
+			path: emails/templates/wps-sfw-cancel-subscription-email-template.php
+
+		-
+			message: '#^Variable \$email_heading might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: emails/templates/wps-sfw-cancel-subscription-email-template.php
+
+		-
+			message: '#^Variable \$wps_subscription might not be defined\.$#'
+			identifier: variable.undefined
+			count: 3
+			path: emails/templates/wps-sfw-cancel-subscription-email-template.php
+
+		-
+			message: '#^Variable \$email might not be defined\.$#'
+			identifier: variable.undefined
+			count: 2
+			path: emails/templates/wps-sfw-expired-subscription-email-template.php
+
+		-
+			message: '#^Variable \$email_heading might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: emails/templates/wps-sfw-expired-subscription-email-template.php
+
+		-
+			message: '#^Variable \$wps_subscription might not be defined\.$#'
+			identifier: variable.undefined
+			count: 2
+			path: emails/templates/wps-sfw-expired-subscription-email-template.php
+
+		-
+			message: '#^Variable \$email might not be defined\.$#'
+			identifier: variable.undefined
+			count: 2
+			path: emails/templates/wps-sfw-onhold-active-subscription-email-template.php
+
+		-
+			message: '#^Variable \$email_heading might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: emails/templates/wps-sfw-onhold-active-subscription-email-template.php
+
+		-
+			message: '#^Variable \$wps_subscription might not be defined\.$#'
+			identifier: variable.undefined
+			count: 2
+			path: emails/templates/wps-sfw-onhold-active-subscription-email-template.php
+
+		-
+			message: '#^PHPDoc tag @var has invalid value \(\$logger logger\.\)\: Unexpected token "\$logger", expected type at offset 52 on line 5$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: includes/class-subscriptions-for-woocommerce-log.php
+
+		-
+			message: '#^Call to function is_array\(\) with non\-empty\-list\<array\{name\: array\|string, value\: mixed\}\> will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: includes/class-subscriptions-for-woocommerce-onboarding-steps.php
+
+		-
+			message: '#^Cannot unset offset ''wps\-sfw\-show\-counter'' on non\-empty\-list\<array\{name\: array\<string\>\|string, value\: mixed\}\>\.$#'
+			identifier: unset.offset
+			count: 1
+			path: includes/class-subscriptions-for-woocommerce-onboarding-steps.php
+
+		-
+			message: '#^Constant SUBSCRIPTIONS_FOR_WOOCOMMERCE_DIR_PATH not found\.$#'
+			identifier: constant.notFound
+			count: 3
+			path: includes/class-subscriptions-for-woocommerce-onboarding-steps.php
+
+		-
+			message: '#^Constant SUBSCRIPTIONS_FOR_WOOCOMMERCE_DIR_URL not found\.$#'
+			identifier: constant.notFound
+			count: 11
+			path: includes/class-subscriptions-for-woocommerce-onboarding-steps.php
+
+		-
+			message: '#^Method Subscriptions_For_Woocommerce_Onboarding_Steps\:\:get_instance\(\) has invalid return type Onboarding\.$#'
+			identifier: class.notFound
+			count: 1
+			path: includes/class-subscriptions-for-woocommerce-onboarding-steps.php
+
+		-
+			message: '#^Negated boolean expression is always true\.$#'
+			identifier: booleanNot.alwaysTrue
+			count: 2
+			path: includes/class-subscriptions-for-woocommerce-onboarding-steps.php
+
+		-
+			message: '#^Offset ''name'' on array\{name\: array\|string, value\: mixed\} in isset\(\) always exists and is not nullable\.$#'
+			identifier: isset.offset
+			count: 1
+			path: includes/class-subscriptions-for-woocommerce-onboarding-steps.php
+
+		-
+			message: '#^PHPDoc tag @var has invalid value \(\$_instance object of onboarding\.\)\: Unexpected token "\$_instance", expected type at offset 74 on line 5$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: includes/class-subscriptions-for-woocommerce-onboarding-steps.php
+
+		-
+			message: '#^Parameter \#1 \$stack of function array_push expects array, bool given\.$#'
+			identifier: argument.type
+			count: 1
+			path: includes/class-subscriptions-for-woocommerce-onboarding-steps.php
+
+		-
+			message: '#^Parameter \#1 \$submission of method Subscriptions_For_Woocommerce_Onboarding_Steps\:\:wps_sfw_handle_form_submission_for_hubspot\(\) expects bool, list\<array\<string, mixed\>\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: includes/class-subscriptions-for-woocommerce-onboarding-steps.php
+
+		-
+			message: '#^Parameter \#2 \$post_params of method Subscriptions_For_Woocommerce_Onboarding_Steps\:\:wps_sfw_hic_post\(\) expects array, string\|false given\.$#'
+			identifier: argument.type
+			count: 1
+			path: includes/class-subscriptions-for-woocommerce-onboarding-steps.php
+
+		-
+			message: '#^Parameter \#3 \$headers of method Subscriptions_For_Woocommerce_Onboarding_Steps\:\:wps_sfw_hic_post\(\) expects array, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: includes/class-subscriptions-for-woocommerce-onboarding-steps.php
+
+		-
+			message: '#^Static property Subscriptions_For_Woocommerce_Onboarding_Steps\:\:\$wps_sfw_plugin_name_label is never read, only written\.$#'
+			identifier: property.onlyWritten
+			count: 1
+			path: includes/class-subscriptions-for-woocommerce-onboarding-steps.php
+
+		-
+			message: '#^Variable \$action_type in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 1
+			path: includes/class-subscriptions-for-woocommerce-onboarding-steps.php
+
+		-
+			message: '#^Variable \$current_user_email might not be defined\.$#'
+			identifier: variable.undefined
+			count: 2
+			path: includes/class-subscriptions-for-woocommerce-onboarding-steps.php
+
+		-
+			message: '#^Access to an undefined property WP_Post\:\:\$_payment_method\.$#'
+			identifier: property.notFound
+			count: 1
+			path: includes/class-subscriptions-for-woocommerce-scheduler.php
+
+		-
+			message: '#^Access to an undefined property WP_Post\:\:\$_payment_method_title\.$#'
+			identifier: property.notFound
+			count: 1
+			path: includes/class-subscriptions-for-woocommerce-scheduler.php
+
+		-
+			message: '#^Access to an undefined property WP_Post\:\:\$line_subtotal\.$#'
+			identifier: property.notFound
+			count: 1
+			path: includes/class-subscriptions-for-woocommerce-scheduler.php
+
+		-
+			message: '#^Access to an undefined property WP_Post\:\:\$line_subtotal_tax\.$#'
+			identifier: property.notFound
+			count: 5
+			path: includes/class-subscriptions-for-woocommerce-scheduler.php
+
+		-
+			message: '#^Access to an undefined property WP_Post\:\:\$line_tax\.$#'
+			identifier: property.notFound
+			count: 3
+			path: includes/class-subscriptions-for-woocommerce-scheduler.php
+
+		-
+			message: '#^Access to an undefined property WP_Post\:\:\$line_tax_data\.$#'
+			identifier: property.notFound
+			count: 3
+			path: includes/class-subscriptions-for-woocommerce-scheduler.php
+
+		-
+			message: '#^Access to an undefined property WP_Post\:\:\$line_total\.$#'
+			identifier: property.notFound
+			count: 1
+			path: includes/class-subscriptions-for-woocommerce-scheduler.php
+
+		-
+			message: '#^Access to an undefined property WP_Post\:\:\$product_id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: includes/class-subscriptions-for-woocommerce-scheduler.php
+
+		-
+			message: '#^Access to an undefined property WP_Post\:\:\$product_qty\.$#'
+			identifier: property.notFound
+			count: 1
+			path: includes/class-subscriptions-for-woocommerce-scheduler.php
+
+		-
+			message: '#^Access to an undefined property WP_Post\:\:\$wps_customer_id\.$#'
+			identifier: property.notFound
+			count: 1
+			path: includes/class-subscriptions-for-woocommerce-scheduler.php
+
+		-
+			message: '#^Access to an undefined property WP_Post\:\:\$wps_parent_order\.$#'
+			identifier: property.notFound
+			count: 1
+			path: includes/class-subscriptions-for-woocommerce-scheduler.php
+
+		-
+			message: '#^Call to an undefined method WC_Order_Item\:\:get_product\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: includes/class-subscriptions-for-woocommerce-scheduler.php
+
+		-
+			message: '#^Cannot call method get_currency\(\) on false\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: includes/class-subscriptions-for-woocommerce-scheduler.php
+
+		-
+			message: '#^Constant SUBSCRIPTIONS_FOR_WOOCOMMERCE_VERSION not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: includes/class-subscriptions-for-woocommerce-scheduler.php
+
+		-
+			message: '#^Function as_schedule_recurring_action not found\.$#'
+			identifier: function.notFound
+			count: 2
+			path: includes/class-subscriptions-for-woocommerce-scheduler.php
+
+		-
+			message: '#^Parameter \#1 \$id of function wps_sfw_get_meta_data expects int, WC_Order given\.$#'
+			identifier: argument.type
+			count: 15
+			path: includes/class-subscriptions-for-woocommerce-scheduler.php
+
+		-
+			message: '#^Parameter \#1 \$id of function wps_sfw_update_meta_data expects int, WC_Order given\.$#'
+			identifier: argument.type
+			count: 8
+			path: includes/class-subscriptions-for-woocommerce-scheduler.php
+
+		-
+			message: '#^Parameter \#1 \$subscription of class WPS_Subscription constructor expects int\|WPS_Subscription, WC_Order given\.$#'
+			identifier: argument.type
+			count: 1
+			path: includes/class-subscriptions-for-woocommerce-scheduler.php
+
+		-
+			message: '#^Parameter \#1 \$subscription_id of function wps_sfw_next_payment_date expects int, WC_Order given\.$#'
+			identifier: argument.type
+			count: 1
+			path: includes/class-subscriptions-for-woocommerce-scheduler.php
+
+		-
+			message: '#^Parameter \#1 \$subscription_id of method Subscriptions_For_Woocommerce_Scheduler\:\:wps_sfw_acquire_renewal_lock\(\) expects int, WC_Order given\.$#'
+			identifier: argument.type
+			count: 1
+			path: includes/class-subscriptions-for-woocommerce-scheduler.php
+
+		-
+			message: '#^Parameter \#1 \$subscription_id of method Subscriptions_For_Woocommerce_Scheduler\:\:wps_sfw_release_renewal_lock\(\) expects int, WC_Order given\.$#'
+			identifier: argument.type
+			count: 1
+			path: includes/class-subscriptions-for-woocommerce-scheduler.php
+
+		-
+			message: '#^Parameter \#1 \$wps_subscription_id of function wps_sfw_check_valid_subscription expects int, WC_Order given\.$#'
+			identifier: argument.type
+			count: 1
+			path: includes/class-subscriptions-for-woocommerce-scheduler.php
+
+		-
+			message: '#^Parameter \#3 \$autoload of function update_option expects bool\|null, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: includes/class-subscriptions-for-woocommerce-scheduler.php
+
+		-
+			message: '#^Parameter \#3 \$v of function wps_sfw_get_meta_data expects int, true given\.$#'
+			identifier: argument.type
+			count: 27
+			path: includes/class-subscriptions-for-woocommerce-scheduler.php
+
+		-
+			message: '#^Parameter \#3 \$value of function wps_sfw_update_meta_data expects array\|object, int given\.$#'
+			identifier: argument.type
+			count: 8
+			path: includes/class-subscriptions-for-woocommerce-scheduler.php
+
+		-
+			message: '#^Parameter \#3 \$value of function wps_sfw_update_meta_data expects array\|object, int\<0, max\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: includes/class-subscriptions-for-woocommerce-scheduler.php
+
+		-
+			message: '#^Parameter \#3 \$value of function wps_sfw_update_meta_data expects array\|object, string given\.$#'
+			identifier: argument.type
+			count: 6
+			path: includes/class-subscriptions-for-woocommerce-scheduler.php
+
+		-
+			message: '#^Parameter \#3 \$wps_susbcription_trial_end of function wps_sfw_next_payment_date expects string, int given\.$#'
+			identifier: argument.type
+			count: 2
+			path: includes/class-subscriptions-for-woocommerce-scheduler.php
+
+		-
+			message: '#^Parameter \#4 \$autoload of function add_option expects bool\|null, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: includes/class-subscriptions-for-woocommerce-scheduler.php
+
+		-
+			message: '#^Variable \$wps_old_payment_method might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: includes/class-subscriptions-for-woocommerce-scheduler.php
+
+		-
+			message: '#^Constant SUBSCRIPTIONS_FOR_WOOCOMMERCE_DIR_PATH not found\.$#'
+			identifier: constant.notFound
+			count: 11
+			path: includes/class-subscriptions-for-woocommerce.php
+
+		-
+			message: '#^Default value of the parameter \#1 \$sfw_components \(array\) of method Subscriptions_For_Woocommerce\:\:wps_sfw_plug_generate_html\(\) is incompatible with type string\.$#'
+			identifier: parameter.defaultValue
+			count: 1
+			path: includes/class-subscriptions-for-woocommerce.php
+
+		-
+			message: '#^Loose comparison using \=\= between 8 and 8 will always evaluate to true\.$#'
+			identifier: equal.alwaysTrue
+			count: 1
+			path: includes/class-subscriptions-for-woocommerce.php
+
+		-
+			message: '#^Method Subscriptions_For_Woocommerce\:\:sfw_get_onboard\(\) has invalid return type Subscriptions_For_Woocommerce_Onboard\.$#'
+			identifier: class.notFound
+			count: 1
+			path: includes/class-subscriptions-for-woocommerce.php
+
+		-
+			message: '#^Method Subscriptions_For_Woocommerce\:\:sfw_get_onboard\(\) should return Subscriptions_For_Woocommerce_Onboard but returns string\.$#'
+			identifier: return.type
+			count: 1
+			path: includes/class-subscriptions-for-woocommerce.php
+
+		-
+			message: '#^Method Subscriptions_For_Woocommerce\:\:wps_sfw_should_load_payment_integration\(\) is unused\.$#'
+			identifier: method.unused
+			count: 1
+			path: includes/class-subscriptions-for-woocommerce.php
+
+		-
+			message: '#^Parameter \#1 \$array \(list\) of array_values is already a list, call has no effect\.$#'
+			identifier: arrayValues.list
+			count: 1
+			path: includes/class-subscriptions-for-woocommerce.php
+
+		-
+			message: '#^Parameter \#1 \$subscription of class WPS_Subscription constructor expects int\|WPS_Subscription, WC_Order given\.$#'
+			identifier: argument.type
+			count: 1
+			path: includes/class-subscriptions-for-woocommerce.php
+
+		-
+			message: '#^Property Subscriptions_For_Woocommerce\:\:\$wps_sfw_payment_integration_loaded is never read, only written\.$#'
+			identifier: property.onlyWritten
+			count: 1
+			path: includes/class-subscriptions-for-woocommerce.php
+
+		-
+			message: '#^Action callback returns bool but should not return anything\.$#'
+			identifier: return.void
+			count: 1
+			path: includes/class-wc-gateway-wps-paypal-integration.php
+
+		-
+			message: '#^Binary operation "\." between ''https\://api\-m…'' and array results in an error\.$#'
+			identifier: binaryOp.invalid
+			count: 1
+			path: includes/class-wc-gateway-wps-paypal-integration.php
+
+		-
+			message: '#^Call to an undefined method WC_Gateway_Wps_Paypal_Integration\:\:init_api\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: includes/class-wc-gateway-wps-paypal-integration.php
+
+		-
+			message: '#^Call to an undefined method WC_Order_Item\:\:get_total\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: includes/class-wc-gateway-wps-paypal-integration.php
+
+		-
+			message: '#^Call to static method refund_order\(\) on an unknown class WPS_Paypal_Requests\.$#'
+			identifier: class.notFound
+			count: 1
+			path: includes/class-wc-gateway-wps-paypal-integration.php
+
+		-
+			message: '#^PHPDoc tag @param has invalid value \(\[type\] \$order \.\)\: Unexpected token "\[", expected type at offset 73 on line 5$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: includes/class-wc-gateway-wps-paypal-integration.php
+
+		-
+			message: '#^PHPDoc tag @param has invalid value \(\[type\] \$token \.\)\: Unexpected token "\[", expected type at offset 46 on line 4$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: includes/class-wc-gateway-wps-paypal-integration.php
+
+		-
+			message: '#^PHPDoc tag @return has invalid value \(\$response\)\: Unexpected token "\$response", expected type at offset 101 on line 6$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: includes/class-wc-gateway-wps-paypal-integration.php
+
+		-
+			message: '#^PHPDoc tag @return has invalid value \(\$tokens\)\: Unexpected token "\$tokens", expected type at offset 116 on line 5$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: includes/class-wc-gateway-wps-paypal-integration.php
+
+		-
+			message: '#^Parameter \#2 \$paypal_order_id of static method WC_Gateway_Wps_Paypal_Integration\:\:wps_sfw_do_capture\(\) expects int, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: includes/class-wc-gateway-wps-paypal-integration.php
+
+		-
+			message: '#^Parameter \#3 \$v of function wps_sfw_get_meta_data expects int, true given\.$#'
+			identifier: argument.type
+			count: 1
+			path: includes/class-wc-gateway-wps-paypal-integration.php
+
+		-
+			message: '#^Parameter \#3 \$value of function wps_sfw_update_meta_data expects array\|object, string given\.$#'
+			identifier: argument.type
+			count: 4
+			path: includes/class-wc-gateway-wps-paypal-integration.php
+
+		-
+			message: '#^Static property WC_Gateway_Wps_Paypal_Integration\:\:\$testmode \(bool\) does not accept string\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: includes/class-wc-gateway-wps-paypal-integration.php
+
+		-
+			message: '#^Access to an undefined property WPS_Paypal_Block_Support\:\:\$supports\.$#'
+			identifier: property.notFound
+			count: 1
+			path: includes/class-wps-paypal-block-support.php
+
+		-
+			message: '#^Call to an undefined method WPS_Paypal_Block_Support\:\:is_available\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: includes/class-wps-paypal-block-support.php
+
+		-
+			message: '#^Constant SUBSCRIPTIONS_FOR_WOOCOMMERCE_DIR_PATH not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: includes/class-wps-paypal-block-support.php
+
+		-
+			message: '#^Constant SUBSCRIPTIONS_FOR_WOOCOMMERCE_DIR_URL not found\.$#'
+			identifier: constant.notFound
+			count: 2
+			path: includes/class-wps-paypal-block-support.php
+
+		-
+			message: '#^Parameter \#2 \$callback of function array_filter expects \(callable\(mixed\)\: bool\)\|null, array\{WPS_Paypal_Block_Support, ''supports''\} given\.$#'
+			identifier: argument.type
+			count: 1
+			path: includes/class-wps-paypal-block-support.php
+
+		-
+			message: '#^Property WPS_Paypal_Block_Support\:\:\$gateway \(WPS_Paypal_Block_Support\) does not accept WC_Gateway_Wps_Paypal_Integration\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: includes/class-wps-paypal-block-support.php
+
+		-
+			message: '#^Property WPS_Subscription\:\:\$cached_payment_count is never read, only written\.$#'
+			identifier: property.onlyWritten
+			count: 1
+			path: includes/class-wps-subscription.php
+
+		-
+			message: '#^Property WPS_Subscription\:\:\$editable is unused\.$#'
+			identifier: property.unused
+			count: 1
+			path: includes/class-wps-subscription.php
+
+		-
+			message: '#^Property WPS_Subscription\:\:\$order_type \(bool\) does not accept default value of type string\.$#'
+			identifier: property.defaultValue
+			count: 1
+			path: includes/class-wps-subscription.php
+
+		-
+			message: '#^Property WPS_Subscription\:\:\$order_type \(bool\) does not accept string\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: includes/class-wps-subscription.php
+
+		-
+			message: '#^Property WPS_Subscription\:\:\$valid_date_types \(bool\) does not accept default value of type array\.$#'
+			identifier: property.defaultValue
+			count: 1
+			path: includes/class-wps-subscription.php
+
+		-
+			message: '#^Constant SUBSCRIPTIONS_FOR_WOOCOMMERCE_DIR_URL not found\.$#'
+			identifier: constant.notFound
+			count: 2
+			path: includes/membership/class-wps-membership-block-editor.php
+
+		-
+			message: '#^Constant SUBSCRIPTIONS_FOR_WOOCOMMERCE_VERSION not found\.$#'
+			identifier: constant.notFound
+			count: 2
+			path: includes/membership/class-wps-membership-block-editor.php
+
+		-
+			message: '#^Call to an undefined method WC_Order_Item\:\:get_product_id\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: includes/membership/class-wps-membership-order-grant.php
+
+		-
+			message: '#^Constant SUBSCRIPTIONS_FOR_WOOCOMMERCE_DIR_PATH not found\.$#'
+			identifier: constant.notFound
+			count: 4
+			path: includes/membership/class-wps-membership-plan-cpt.php
+
+		-
+			message: '#^Constant SUBSCRIPTIONS_FOR_WOOCOMMERCE_DIR_URL not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: includes/membership/class-wps-membership-plan-cpt.php
+
+		-
+			message: '#^Constant SUBSCRIPTIONS_FOR_WOOCOMMERCE_VERSION not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: includes/membership/class-wps-membership-plan-cpt.php
+
+		-
+			message: '#^Parameter \#1 \$attachment_id of function wp_get_attachment_image_url expects int, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: includes/membership/class-wps-membership-plan-cpt.php
+
+		-
+			message: '#^Callback expects 1 parameter, \$accepted_args is set to 2\.$#'
+			identifier: arguments.count
+			count: 2
+			path: includes/membership/class-wps-membership-sync.php
+
+		-
+			message: '#^Callback expects 2 parameters, \$accepted_args is set to 3\.$#'
+			identifier: arguments.count
+			count: 1
+			path: includes/membership/class-wps-membership-sync.php
+
+		-
+			message: '#^Parameter \#3 \$v of function wps_sfw_get_meta_data expects int, true given\.$#'
+			identifier: argument.type
+			count: 7
+			path: includes/membership/class-wps-membership-sync.php
+
+		-
+			message: '#^Constant SUBSCRIPTIONS_FOR_WOOCOMMERCE_DIR_PATH not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: includes/membership/class-wps-myaccount-memberships.php
+
+		-
+			message: '#^Constant SUBSCRIPTIONS_FOR_WOOCOMMERCE_DIR_URL not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: includes/membership/class-wps-myaccount-memberships.php
+
+		-
+			message: '#^Constant SUBSCRIPTIONS_FOR_WOOCOMMERCE_VERSION not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: includes/membership/class-wps-myaccount-memberships.php
+
+		-
+			message: '#^Constant SUBSCRIPTIONS_FOR_WOOCOMMERCE_DIR_URL not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: includes/membership/class-wps-product-badge.php
+
+		-
+			message: '#^Constant SUBSCRIPTIONS_FOR_WOOCOMMERCE_VERSION not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: includes/membership/class-wps-product-badge.php
+
+		-
+			message: '#^Constant SUBSCRIPTIONS_FOR_WOOCOMMERCE_DIR_URL not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: includes/membership/class-wps-restriction-enforcer.php
+
+		-
+			message: '#^Constant SUBSCRIPTIONS_FOR_WOOCOMMERCE_VERSION not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: includes/membership/class-wps-restriction-enforcer.php
+
+		-
+			message: '#^Parameter \#4 \$autoload of function add_option expects bool\|null, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: includes/membership/functions-membership-core.php
+
+		-
+			message: '#^Parameter \#1 \$price of function wc_price expects float, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: includes/membership/functions-membership-plan.php
+
+		-
+			message: '#^Variable \$plans in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 1
+			path: includes/membership/functions-membership-plan.php
+
+		-
+			message: '#^Parameter \#3 \$v of function wps_sfw_get_meta_data expects int, true given\.$#'
+			identifier: argument.type
+			count: 2
+			path: includes/membership/functions-user-membership.php
+
+		-
+			message: '#^Call to an undefined method WC_Email\:\:trigger\(\)\.$#'
+			identifier: method.notFound
+			count: 4
+			path: includes/subscriptions-for-woocommerce-common-function.php
+
+		-
+			message: '#^Call to an undefined method WC_Order_Item\:\:get_product\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: includes/subscriptions-for-woocommerce-common-function.php
+
+		-
+			message: '#^Call to an undefined method WC_Order_Item\:\:get_product_id\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: includes/subscriptions-for-woocommerce-common-function.php
+
+		-
+			message: '#^Call to an undefined method WC_Order_Item\:\:get_variation_id\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: includes/subscriptions-for-woocommerce-common-function.php
+
+		-
+			message: '#^Left side of && is always true\.$#'
+			identifier: booleanAnd.leftAlwaysTrue
+			count: 1
+			path: includes/subscriptions-for-woocommerce-common-function.php
+
+		-
+			message: '#^Parameter \#1 \$attachment_id of function wp_get_attachment_image_url expects int, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: includes/subscriptions-for-woocommerce-common-function.php
+
+		-
+			message: '#^Parameter \#1 \$post of function get_post_status expects int\|WP_Post\|null, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: includes/subscriptions-for-woocommerce-common-function.php
+
+		-
+			message: '#^Parameter \#1 \$subscription of class WPS_Subscription constructor expects int\|WPS_Subscription, WC_Order\|WP_Post given\.$#'
+			identifier: argument.type
+			count: 1
+			path: includes/subscriptions-for-woocommerce-common-function.php
+
+		-
+			message: '#^Parameter \#1 \$value of method WC_Order_Item_Product\:\:set_subtotal\(\) expects string, int given\.$#'
+			identifier: argument.type
+			count: 1
+			path: includes/subscriptions-for-woocommerce-common-function.php
+
+		-
+			message: '#^Parameter \#1 \$value of method WC_Order_Item_Product\:\:set_total\(\) expects string, int given\.$#'
+			identifier: argument.type
+			count: 1
+			path: includes/subscriptions-for-woocommerce-common-function.php
+
+		-
+			message: '#^Parameter \#3 \$v of function wps_sfw_get_meta_data expects int, true given\.$#'
+			identifier: argument.type
+			count: 18
+			path: includes/subscriptions-for-woocommerce-common-function.php
+
+		-
+			message: '#^Variable \$expiry_number in isset\(\) always exists and is not nullable\.$#'
+			identifier: isset.variable
+			count: 1
+			path: includes/subscriptions-for-woocommerce-common-function.php
+
+		-
+			message: '#^Variable \$trial_number in isset\(\) always exists and is not nullable\.$#'
+			identifier: isset.variable
+			count: 1
+			path: includes/subscriptions-for-woocommerce-common-function.php
+
+		-
+			message: '#^Call to function is_null\(\) with null will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: package/gateways/amazonpay/class-wps-subscriptions-payment-amazonpay-main.php
+
+		-
+			message: '#^Call to static method create_charge\(\) on an unknown class WC_Amazon_Payments_Advanced_API\.$#'
+			identifier: class.notFound
+			count: 1
+			path: package/gateways/amazonpay/class-wps-subscriptions-payment-amazonpay-main.php
+
+		-
+			message: '#^Call to static method format_amount\(\) on an unknown class WC_Amazon_Payments_Advanced\.$#'
+			identifier: class.notFound
+			count: 1
+			path: package/gateways/amazonpay/class-wps-subscriptions-payment-amazonpay-main.php
+
+		-
+			message: '#^Call to static method get_merchant_metadata\(\) on an unknown class WC_Amazon_Payments_Advanced_API\.$#'
+			identifier: class.notFound
+			count: 1
+			path: package/gateways/amazonpay/class-wps-subscriptions-payment-amazonpay-main.php
+
+		-
+			message: '#^Call to static method get_order_charge_permission\(\) on an unknown class WC_Amazon_Payments_Advanced\.$#'
+			identifier: class.notFound
+			count: 1
+			path: package/gateways/amazonpay/class-wps-subscriptions-payment-amazonpay-main.php
+
+		-
+			message: '#^Call to static method get_settings\(\) on an unknown class WC_Amazon_Payments_Advanced_API\.$#'
+			identifier: class.notFound
+			count: 2
+			path: package/gateways/amazonpay/class-wps-subscriptions-payment-amazonpay-main.php
+
+		-
+			message: '#^Call to static method get_site_name\(\) on an unknown class WC_Amazon_Payments_Advanced\.$#'
+			identifier: class.notFound
+			count: 1
+			path: package/gateways/amazonpay/class-wps-subscriptions-payment-amazonpay-main.php
+
+		-
+			message: '#^Cannot access property \$status on array\.$#'
+			identifier: property.nonObject
+			count: 1
+			path: package/gateways/amazonpay/class-wps-subscriptions-payment-amazonpay-main.php
+
+		-
+			message: '#^Cannot call method add_order_note\(\) on array\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: package/gateways/amazonpay/class-wps-subscriptions-payment-amazonpay-main.php
+
+		-
+			message: '#^Cannot call method get_id\(\) on array\.$#'
+			identifier: method.nonObject
+			count: 4
+			path: package/gateways/amazonpay/class-wps-subscriptions-payment-amazonpay-main.php
+
+		-
+			message: '#^Cannot call method get_items\(\) on array\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: package/gateways/amazonpay/class-wps-subscriptions-payment-amazonpay-main.php
+
+		-
+			message: '#^Cannot call method get_order_key\(\) on array\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: package/gateways/amazonpay/class-wps-subscriptions-payment-amazonpay-main.php
+
+		-
+			message: '#^Cannot call method get_total\(\) on array\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: package/gateways/amazonpay/class-wps-subscriptions-payment-amazonpay-main.php
+
+		-
+			message: '#^Cannot call method save\(\) on array\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: package/gateways/amazonpay/class-wps-subscriptions-payment-amazonpay-main.php
+
+		-
+			message: '#^Cannot call method set_transaction_id\(\) on array\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: package/gateways/amazonpay/class-wps-subscriptions-payment-amazonpay-main.php
+
+		-
+			message: '#^Cannot call method update_status\(\) on array\.$#'
+			identifier: method.nonObject
+			count: 2
+			path: package/gateways/amazonpay/class-wps-subscriptions-payment-amazonpay-main.php
+
+		-
+			message: '#^Function wc_apa not found\.$#'
+			identifier: function.notFound
+			count: 9
+			path: package/gateways/amazonpay/class-wps-subscriptions-payment-amazonpay-main.php
+
+		-
+			message: '#^Function wc_apa_get_order_prop not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: package/gateways/amazonpay/class-wps-subscriptions-payment-amazonpay-main.php
+
+		-
+			message: '#^Loose comparison using \=\= between 0 and \(0\|0\.0\) will always evaluate to true\.$#'
+			identifier: equal.alwaysTrue
+			count: 1
+			path: package/gateways/amazonpay/class-wps-subscriptions-payment-amazonpay-main.php
+
+		-
+			message: '#^Parameter \#1 \$haystack of function strpos expects string, array given\.$#'
+			identifier: argument.type
+			count: 1
+			path: package/gateways/amazonpay/class-wps-subscriptions-payment-amazonpay-main.php
+
+		-
+			message: '#^Parameter \#1 \$id of function wps_sfw_get_meta_data expects int, array given\.$#'
+			identifier: argument.type
+			count: 1
+			path: package/gateways/amazonpay/class-wps-subscriptions-payment-amazonpay-main.php
+
+		-
+			message: '#^Parameter \#1 \$id of function wps_sfw_update_meta_data expects int, array given\.$#'
+			identifier: argument.type
+			count: 1
+			path: package/gateways/amazonpay/class-wps-subscriptions-payment-amazonpay-main.php
+
+		-
+			message: '#^Parameter \#1 \$subscription of class WPS_Subscription constructor expects int\|WPS_Subscription, array given\.$#'
+			identifier: argument.type
+			count: 1
+			path: package/gateways/amazonpay/class-wps-subscriptions-payment-amazonpay-main.php
+
+		-
+			message: '#^Parameter \#1 \$wps_subscription_id of method Wps_Subscriptions_Payment_Amazonpay_Main\:\:wps_sfw_handle_order_propagation\(\) expects array, WC_Order\|WC_Order_Refund\|false given\.$#'
+			identifier: argument.type
+			count: 1
+			path: package/gateways/amazonpay/class-wps-subscriptions-payment-amazonpay-main.php
+
+		-
+			message: '#^Parameter \#3 \$v of function wps_sfw_get_meta_data expects int, true given\.$#'
+			identifier: argument.type
+			count: 9
+			path: package/gateways/amazonpay/class-wps-subscriptions-payment-amazonpay-main.php
+
+		-
+			message: '#^Parameter \#3 \$value of function wps_sfw_update_meta_data expects array\|object, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: package/gateways/amazonpay/class-wps-subscriptions-payment-amazonpay-main.php
+
+		-
+			message: '#^Parameter \#3 \$value of function wps_sfw_update_meta_data expects array\|object, string\|false given\.$#'
+			identifier: argument.type
+			count: 1
+			path: package/gateways/amazonpay/class-wps-subscriptions-payment-amazonpay-main.php
+
+		-
+			message: '#^Access to an undefined property WooCommerce\:\:\$payment_gateways\.$#'
+			identifier: property.notFound
+			count: 1
+			path: package/gateways/payfast/class-wps-subscriptions-payment-payfast-main.php
+
+		-
+			message: '#^Method Wps_Subscriptions_Payment_Payfast_Main\:\:wps_sfw_woo_payfast_process_subscription_payment\(\) with return type void returns string but should not return anything\.$#'
+			identifier: return.void
+			count: 1
+			path: package/gateways/payfast/class-wps-subscriptions-payment-payfast-main.php
+
+		-
+			message: '#^Parameter \#1 \$id of function wps_sfw_get_meta_data expects int, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: package/gateways/payfast/class-wps-subscriptions-payment-payfast-main.php
+
+		-
+			message: '#^Parameter \#1 \$id of function wps_sfw_update_meta_data expects int, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: package/gateways/payfast/class-wps-subscriptions-payment-payfast-main.php
+
+		-
+			message: '#^Parameter \#3 \$v of function wps_sfw_get_meta_data expects int, true given\.$#'
+			identifier: argument.type
+			count: 6
+			path: package/gateways/payfast/class-wps-subscriptions-payment-payfast-main.php
+
+		-
+			message: '#^Parameter \#3 \$value of function wps_sfw_update_meta_data expects array\|object, string given\.$#'
+			identifier: argument.type
+			count: 2
+			path: package/gateways/payfast/class-wps-subscriptions-payment-payfast-main.php
+
+		-
+			message: '#^Method Wps_Sfw_Paypal_Api_Request\:\:wps_sfw_billing_agreement_description\(\) invoked with 1 parameter, 0 required\.$#'
+			identifier: arguments.count
+			count: 1
+			path: package/gateways/paypal/class-wps-sfw-paypal-api-request.php
+
+		-
+			message: '#^PHPDoc tag @var has invalid value \(\$invoice_prefix invoice_prefix\.\)\: Unexpected token "\$invoice_prefix", expected type at offset 69 on line 5$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: package/gateways/paypal/class-wps-sfw-paypal-api-request.php
+
+		-
+			message: '#^PHPDoc tag @var has invalid value \(\$payment_args payment_args\.\)\: Unexpected token "\$payment_args", expected type at offset 67 on line 5$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: package/gateways/paypal/class-wps-sfw-paypal-api-request.php
+
+		-
+			message: '#^Parameter \#1 \$order of method Wps_Sfw_Paypal_Api_Request\:\:wps_sfw_get_order_express_checkout_params\(\) expects object, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: package/gateways/paypal/class-wps-sfw-paypal-api-request.php
+
+		-
+			message: '#^Access to an undefined property WP_Post\|WPS_Subscription\:\:\$wps_parent_order\.$#'
+			identifier: property.notFound
+			count: 1
+			path: package/gateways/paypal/class-wps-sfw-paypal-ipn-handler.php
+
+		-
+			message: '#^Cannot access property \$wps_renewal_subscription_order on WC_Order\|WC_Order_Refund\|false\.$#'
+			identifier: property.nonObject
+			count: 2
+			path: package/gateways/paypal/class-wps-sfw-paypal-ipn-handler.php
+
+		-
+			message: '#^Cannot access property \$wps_subscription_status on WC_Order\|WC_Order_Refund\|false\.$#'
+			identifier: property.nonObject
+			count: 2
+			path: package/gateways/paypal/class-wps-sfw-paypal-ipn-handler.php
+
+		-
+			message: '#^Cannot assign offset ''payment_status'' to string\.$#'
+			identifier: offsetAssign.dimType
+			count: 1
+			path: package/gateways/paypal/class-wps-sfw-paypal-ipn-handler.php
+
+		-
+			message: '#^Offset ''custom'' does not exist on string\.$#'
+			identifier: offsetAccess.notFound
+			count: 1
+			path: package/gateways/paypal/class-wps-sfw-paypal-ipn-handler.php
+
+		-
+			message: '#^Offset ''invoice'' does not exist on string\.$#'
+			identifier: offsetAccess.notFound
+			count: 2
+			path: package/gateways/paypal/class-wps-sfw-paypal-ipn-handler.php
+
+		-
+			message: '#^Offset ''payment_status'' does not exist on string\.$#'
+			identifier: offsetAccess.notFound
+			count: 1
+			path: package/gateways/paypal/class-wps-sfw-paypal-ipn-handler.php
+
+		-
+			message: '#^Offset ''txn_type'' does not exist on string\.$#'
+			identifier: offsetAccess.notFound
+			count: 1
+			path: package/gateways/paypal/class-wps-sfw-paypal-ipn-handler.php
+
+		-
+			message: '#^Parameter \#3 \$v of function wps_sfw_get_meta_data expects int, true given\.$#'
+			identifier: argument.type
+			count: 8
+			path: package/gateways/paypal/class-wps-sfw-paypal-ipn-handler.php
+
+		-
+			message: '#^Parameter \#3 \$value of function wps_sfw_update_meta_data expects array\|object, int given\.$#'
+			identifier: argument.type
+			count: 1
+			path: package/gateways/paypal/class-wps-sfw-paypal-ipn-handler.php
+
+		-
+			message: '#^Parameter \#3 \$value of function wps_sfw_update_meta_data expects array\|object, string given\.$#'
+			identifier: argument.type
+			count: 2
+			path: package/gateways/paypal/class-wps-sfw-paypal-ipn-handler.php
+
+		-
+			message: '#^Parameter \#3 \$wps_susbcription_trial_end of function wps_sfw_next_payment_date expects string, int given\.$#'
+			identifier: argument.type
+			count: 1
+			path: package/gateways/paypal/class-wps-sfw-paypal-ipn-handler.php
+
+		-
+			message: '#^Property WPS_Sfw_PayPal_IPN_Handler\:\:\$wps_transaction_types \(string\) does not accept default value of type array\<int, string\>\.$#'
+			identifier: property.defaultValue
+			count: 1
+			path: package/gateways/paypal/class-wps-sfw-paypal-ipn-handler.php
+
+		-
+			message: '#^Undefined variable\: \$order_transactions$#'
+			identifier: variable.undefined
+			count: 1
+			path: package/gateways/paypal/class-wps-sfw-paypal-ipn-handler.php
+
+		-
+			message: '#^Undefined variable\: \$susbcription_id$#'
+			identifier: variable.undefined
+			count: 1
+			path: package/gateways/paypal/class-wps-sfw-paypal-ipn-handler.php
+
+		-
+			message: '#^Variable \$wps_sub_id might not be defined\.$#'
+			identifier: variable.undefined
+			count: 4
+			path: package/gateways/paypal/class-wps-sfw-paypal-ipn-handler.php
+
+		-
+			message: '#^Access to an undefined property WooCommerce\:\:\$payment_gateways\.$#'
+			identifier: property.notFound
+			count: 1
+			path: package/gateways/paypal/class-wps-subscriptions-payment-paypal-main.php
+
+		-
+			message: '#^Cannot call method get_id\(\) on object\|false\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: package/gateways/paypal/class-wps-subscriptions-payment-paypal-main.php
+
+		-
+			message: '#^Cannot call method get_user_id\(\) on object\|false\.$#'
+			identifier: method.nonObject
+			count: 2
+			path: package/gateways/paypal/class-wps-subscriptions-payment-paypal-main.php
+
+		-
+			message: '#^Constant SUBSCRIPTIONS_FOR_WOOCOMMERCE_DIR_PATH not found\.$#'
+			identifier: constant.notFound
+			count: 2
+			path: package/gateways/paypal/class-wps-subscriptions-payment-paypal-main.php
+
+		-
+			message: '#^PHPDoc tag @var has invalid value \(\$wps_debug wps_debug\.\)\: Unexpected token "\$wps_debug", expected type at offset 69 on line 6$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: package/gateways/paypal/class-wps-subscriptions-payment-paypal-main.php
+
+		-
+			message: '#^PHPDoc tag @var has invalid value \(\$wps_sfw_api_endpoint wps_sfw_api_endpoint\.\)\: Unexpected token "\$wps_sfw_api_endpoint", expected type at offset 80 on line 6$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: package/gateways/paypal/class-wps-subscriptions-payment-paypal-main.php
+
+		-
+			message: '#^PHPDoc tag @var has invalid value \(\$wps_sfw_api_password wps_sfw_api_password\.\)\: Unexpected token "\$wps_sfw_api_password", expected type at offset 80 on line 6$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: package/gateways/paypal/class-wps-subscriptions-payment-paypal-main.php
+
+		-
+			message: '#^PHPDoc tag @var has invalid value \(\$wps_sfw_api_signature wps_sfw_api_signature\.\)\: Unexpected token "\$wps_sfw_api_signature", expected type at offset 81 on line 6$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: package/gateways/paypal/class-wps-subscriptions-payment-paypal-main.php
+
+		-
+			message: '#^PHPDoc tag @var has invalid value \(\$wps_sfw_api_username wps_sfw_api_username\.\)\: Unexpected token "\$wps_sfw_api_username", expected type at offset 80 on line 6$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: package/gateways/paypal/class-wps-subscriptions-payment-paypal-main.php
+
+		-
+			message: '#^PHPDoc tag @var has invalid value \(\$wps_sfw_email wps_sfw_email\.\)\: Unexpected token "\$wps_sfw_email", expected type at offset 73 on line 6$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: package/gateways/paypal/class-wps-subscriptions-payment-paypal-main.php
+
+		-
+			message: '#^PHPDoc tag @var has invalid value \(\$wps_sfw_invoice_prefix wps_sfw_invoice_prefix\.\)\: Unexpected token "\$wps_sfw_invoice_prefix", expected type at offset 82 on line 6$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: package/gateways/paypal/class-wps-subscriptions-payment-paypal-main.php
+
+		-
+			message: '#^PHPDoc tag @var has invalid value \(\$wps_sfw_parse_response wps_sfw_parse_response\.\)\: Unexpected token "\$wps_sfw_parse_response", expected type at offset 82 on line 6$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: package/gateways/paypal/class-wps-subscriptions-payment-paypal-main.php
+
+		-
+			message: '#^PHPDoc tag @var has invalid value \(\$wps_sfw_receiver_email wps_sfw_receiver_email\.\)\: Unexpected token "\$wps_sfw_receiver_email", expected type at offset 82 on line 6$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: package/gateways/paypal/class-wps-subscriptions-payment-paypal-main.php
+
+		-
+			message: '#^PHPDoc tag @var has invalid value \(\$wps_sfw_request wps_sfw_request\.\)\: Unexpected token "\$wps_sfw_request", expected type at offset 75 on line 6$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: package/gateways/paypal/class-wps-subscriptions-payment-paypal-main.php
+
+		-
+			message: '#^PHPDoc tag @var has invalid value \(\$wps_sfw_response wps_sfw_response\.\)\: Unexpected token "\$wps_sfw_response", expected type at offset 76 on line 6$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: package/gateways/paypal/class-wps-subscriptions-payment-paypal-main.php
+
+		-
+			message: '#^PHPDoc tag @var has invalid value \(\$wps_sfw_testmode wps_sfw_testmode\.\)\: Unexpected token "\$wps_sfw_testmode", expected type at offset 76 on line 6$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: package/gateways/paypal/class-wps-subscriptions-payment-paypal-main.php
+
+		-
+			message: '#^PHPDoc tag @var has invalid value \(\$wps_wclog wps_wclog\.\)\: Unexpected token "\$wps_wclog", expected type at offset 68 on line 5$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: package/gateways/paypal/class-wps-subscriptions-payment-paypal-main.php
+
+		-
+			message: '#^Parameter \#1 \$id of function wps_sfw_get_meta_data expects int, string given\.$#'
+			identifier: argument.type
+			count: 2
+			path: package/gateways/paypal/class-wps-subscriptions-payment-paypal-main.php
+
+		-
+			message: '#^Parameter \#1 \$id of function wps_sfw_update_meta_data expects int, string given\.$#'
+			identifier: argument.type
+			count: 2
+			path: package/gateways/paypal/class-wps-subscriptions-payment-paypal-main.php
+
+		-
+			message: '#^Parameter \#1 \$url of method Wps_Subscriptions_Payment_Paypal_Main\:\:wps_sfw_get_callback_url\(\) expects array, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: package/gateways/paypal/class-wps-subscriptions-payment-paypal-main.php
+
+		-
+			message: '#^Parameter \#1 \$wps_subscription_id of function wps_sfw_send_email_for_cancel_susbcription expects int, string given\.$#'
+			identifier: argument.type
+			count: 2
+			path: package/gateways/paypal/class-wps-subscriptions-payment-paypal-main.php
+
+		-
+			message: '#^Parameter \#1 \$wps_transaction_details of method WPS_Sfw_PayPal_IPN_Handler\:\:wps_sfw_valid_response\(\) expects string, array given\.$#'
+			identifier: argument.type
+			count: 1
+			path: package/gateways/paypal/class-wps-subscriptions-payment-paypal-main.php
+
+		-
+			message: '#^Parameter \#3 \$args of method Wps_Subscriptions_Payment_Paypal_Main\:\:wps_sfw_do_express_checkout\(\) expects arraya, array\<string, mixed\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: package/gateways/paypal/class-wps-subscriptions-payment-paypal-main.php
+
+		-
+			message: '#^Parameter \#3 \$v of function wps_sfw_get_meta_data expects int, true given\.$#'
+			identifier: argument.type
+			count: 8
+			path: package/gateways/paypal/class-wps-subscriptions-payment-paypal-main.php
+
+		-
+			message: '#^Parameter \#3 \$value of function wps_sfw_update_meta_data expects array\|object, string given\.$#'
+			identifier: argument.type
+			count: 3
+			path: package/gateways/paypal/class-wps-subscriptions-payment-paypal-main.php
+
+		-
+			message: '#^Parameter \#4 \$wps_sfw_api_version of class Wps_Sfw_Paypal_Api_Request constructor expects string, int given\.$#'
+			identifier: argument.type
+			count: 1
+			path: package/gateways/paypal/class-wps-subscriptions-payment-paypal-main.php
+
+		-
+			message: '#^Parameter \$args of method Wps_Subscriptions_Payment_Paypal_Main\:\:wps_sfw_do_express_checkout\(\) has invalid type arraya\.$#'
+			identifier: class.notFound
+			count: 1
+			path: package/gateways/paypal/class-wps-subscriptions-payment-paypal-main.php
+
+		-
+			message: '#^Property Wps_Subscriptions_Payment_Paypal_Main\:\:\$wps_debug is never read, only written\.$#'
+			identifier: property.onlyWritten
+			count: 1
+			path: package/gateways/paypal/class-wps-subscriptions-payment-paypal-main.php
+
+		-
+			message: '#^Property Wps_Subscriptions_Payment_Paypal_Main\:\:\$wps_sfw_parse_response is never read, only written\.$#'
+			identifier: property.onlyWritten
+			count: 1
+			path: package/gateways/paypal/class-wps-subscriptions-payment-paypal-main.php
+
+		-
+			message: '#^Property Wps_Subscriptions_Payment_Paypal_Main\:\:\$wps_sfw_request is unused\.$#'
+			identifier: property.unused
+			count: 1
+			path: package/gateways/paypal/class-wps-subscriptions-payment-paypal-main.php
+
+		-
+			message: '#^Property Wps_Subscriptions_Payment_Paypal_Main\:\:\$wps_sfw_response is never read, only written\.$#'
+			identifier: property.onlyWritten
+			count: 1
+			path: package/gateways/paypal/class-wps-subscriptions-payment-paypal-main.php
+
+		-
+			message: '#^Property Wps_Subscriptions_Payment_Paypal_Main\:\:\$wps_wclog is never read, only written\.$#'
+			identifier: property.onlyWritten
+			count: 1
+			path: package/gateways/paypal/class-wps-subscriptions-payment-paypal-main.php
+
+		-
+			message: '#^Unreachable statement \- code above always terminates\.$#'
+			identifier: deadCode.unreachable
+			count: 1
+			path: package/gateways/paypal/class-wps-subscriptions-payment-paypal-main.php
+
+		-
+			message: '#^Parameter \#3 \$v of function wps_sfw_get_meta_data expects int, true given\.$#'
+			identifier: argument.type
+			count: 1
+			path: package/gateways/stripe-sepa/class-wps-subscriptions-payment-stripe-sepa-main.php
+
+		-
+			message: '#^Parameter \#3 \$value of function wps_sfw_update_meta_data expects array\|object, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: package/gateways/stripe-sepa/class-wps-subscriptions-payment-stripe-sepa-main.php
+
+		-
+			message: '#^Access to an undefined property Wps_Subscriptions_Payment_Stripe_Sepa\:\:\$supports\.$#'
+			identifier: property.notFound
+			count: 1
+			path: package/gateways/stripe-sepa/class-wps-subscriptions-payment-stripe-sepa.php
+
+		-
+			message: '#^Call to an undefined method Wps_Subscriptions_Payment_Stripe_Sepa\:\:create_and_confirm_intent_for_off_session\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: package/gateways/stripe-sepa/class-wps-subscriptions-payment-stripe-sepa.php
+
+		-
+			message: '#^Call to an undefined method Wps_Subscriptions_Payment_Stripe_Sepa\:\:get_latest_charge_from_intent\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: package/gateways/stripe-sepa/class-wps-subscriptions-payment-stripe-sepa.php
+
+		-
+			message: '#^Call to an undefined method Wps_Subscriptions_Payment_Stripe_Sepa\:\:is_authentication_required_for_payment\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: package/gateways/stripe-sepa/class-wps-subscriptions-payment-stripe-sepa.php
+
+		-
+			message: '#^Call to an undefined method Wps_Subscriptions_Payment_Stripe_Sepa\:\:is_no_linked_source_error\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: package/gateways/stripe-sepa/class-wps-subscriptions-payment-stripe-sepa.php
+
+		-
+			message: '#^Call to an undefined method Wps_Subscriptions_Payment_Stripe_Sepa\:\:is_no_such_source_error\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: package/gateways/stripe-sepa/class-wps-subscriptions-payment-stripe-sepa.php
+
+		-
+			message: '#^Call to an undefined method Wps_Subscriptions_Payment_Stripe_Sepa\:\:need_update_idempotency_key\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: package/gateways/stripe-sepa/class-wps-subscriptions-payment-stripe-sepa.php
+
+		-
+			message: '#^Call to an undefined method Wps_Subscriptions_Payment_Stripe_Sepa\:\:prepare_order_source\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: package/gateways/stripe-sepa/class-wps-subscriptions-payment-stripe-sepa.php
+
+		-
+			message: '#^Call to an undefined method Wps_Subscriptions_Payment_Stripe_Sepa\:\:process_response\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: package/gateways/stripe-sepa/class-wps-subscriptions-payment-stripe-sepa.php
+
+		-
+			message: '#^Call to static method get_localized_messages\(\) on an unknown class WC_Stripe_Helper\.$#'
+			identifier: class.notFound
+			count: 1
+			path: package/gateways/stripe-sepa/class-wps-subscriptions-payment-stripe-sepa.php
+
+		-
+			message: '#^Call to static method get_minimum_amount\(\) on an unknown class WC_Stripe_Helper\.$#'
+			identifier: class.notFound
+			count: 2
+			path: package/gateways/stripe-sepa/class-wps-subscriptions-payment-stripe-sepa.php
+
+		-
+			message: '#^Caught class WC_Stripe_Exception not found\.$#'
+			identifier: class.notFound
+			count: 1
+			path: package/gateways/stripe-sepa/class-wps-subscriptions-payment-stripe-sepa.php
+
+		-
+			message: '#^Instantiated class WC_Stripe_Exception not found\.$#'
+			identifier: class.notFound
+			count: 3
+			path: package/gateways/stripe-sepa/class-wps-subscriptions-payment-stripe-sepa.php
+
+		-
+			message: '#^Method Wps_Subscriptions_Payment_Stripe_Sepa\:\:wps_sfw_process_stripe_sepa_renewal_payment\(\) should return array\|bool\|WP_Error but return statement is missing\.$#'
+			identifier: return.missing
+			count: 2
+			path: package/gateways/stripe-sepa/class-wps-subscriptions-payment-stripe-sepa.php
+
+		-
+			message: '#^PHPDoc tag @throws with type WC_Stripe_Exception is not subtype of Throwable$#'
+			identifier: throws.notThrowable
+			count: 1
+			path: package/gateways/stripe-sepa/class-wps-subscriptions-payment-stripe-sepa.php
+
+		-
+			message: '#^Parameter \#1 \$order_id of function wps_sfw_order_has_subscription expects string, int given\.$#'
+			identifier: argument.type
+			count: 1
+			path: package/gateways/stripe-sepa/class-wps-subscriptions-payment-stripe-sepa.php
+
+		-
+			message: '#^Parameter \#3 \$v of function wps_sfw_get_meta_data expects int, true given\.$#'
+			identifier: argument.type
+			count: 2
+			path: package/gateways/stripe-sepa/class-wps-subscriptions-payment-stripe-sepa.php
+
+		-
+			message: '#^Parameter \#3 \$value of function wps_sfw_update_meta_data expects array\|object, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: package/gateways/stripe-sepa/class-wps-subscriptions-payment-stripe-sepa.php
+
+		-
+			message: '#^Static property Wps_Subscriptions_Payment_Stripe_Sepa\:\:\$instance \(null\) does not accept Wps_Subscriptions_Payment_Stripe_Sepa\.$#'
+			identifier: assign.propertyType
+			count: 1
+			path: package/gateways/stripe-sepa/class-wps-subscriptions-payment-stripe-sepa.php
+
+		-
+			message: '#^Throwing object of an unknown class WC_Stripe_Exception\.$#'
+			identifier: class.notFound
+			count: 3
+			path: package/gateways/stripe-sepa/class-wps-subscriptions-payment-stripe-sepa.php
+
+		-
+			message: '#^Wps_Subscriptions_Payment_Stripe_Sepa\:\:__construct\(\) calls parent\:\:__construct\(\) but Wps_Subscriptions_Payment_Stripe_Sepa does not extend any class\.$#'
+			identifier: class.noParent
+			count: 1
+			path: package/gateways/stripe-sepa/class-wps-subscriptions-payment-stripe-sepa.php
+
+		-
+			message: '#^Wps_Subscriptions_Payment_Stripe_Sepa\:\:process_payment\(\) calls parent\:\:process_payment\(\) but Wps_Subscriptions_Payment_Stripe_Sepa does not extend any class\.$#'
+			identifier: class.noParent
+			count: 2
+			path: package/gateways/stripe-sepa/class-wps-subscriptions-payment-stripe-sepa.php
+
+		-
+			message: '#^Call to function method_exists\(\) with ''WC_Stripe_Logger'' and ''error'' will always evaluate to false\.$#'
+			identifier: function.impossibleType
+			count: 1
+			path: package/gateways/stripe/class-wps-subscriptions-payment-stripe-main.php
+
+		-
+			message: '#^Call to function method_exists\(\) with ''WC_Stripe_Logger'' and ''log'' will always evaluate to false\.$#'
+			identifier: function.impossibleType
+			count: 1
+			path: package/gateways/stripe/class-wps-subscriptions-payment-stripe-main.php
+
+		-
+			message: '#^Call to function method_exists\(\) with ''WC_Stripe_Order…'' and ''get_stripe_upe…'' will always evaluate to false\.$#'
+			identifier: function.impossibleType
+			count: 1
+			path: package/gateways/stripe/class-wps-subscriptions-payment-stripe-main.php
+
+		-
+			message: '#^Call to static method attach_payment_method_to_customer\(\) on an unknown class WC_Stripe_API\.$#'
+			identifier: class.notFound
+			count: 1
+			path: package/gateways/stripe/class-wps-subscriptions-payment-stripe-main.php
+
+		-
+			message: '#^Call to static method retrieve\(\) on an unknown class WC_Stripe_API\.$#'
+			identifier: class.notFound
+			count: 1
+			path: package/gateways/stripe/class-wps-subscriptions-payment-stripe-main.php
+
+		-
+			message: '#^Parameter \#1 \$order_id of function wps_sfw_order_has_subscription expects string, int given\.$#'
+			identifier: argument.type
+			count: 2
+			path: package/gateways/stripe/class-wps-subscriptions-payment-stripe-main.php
+
+		-
+			message: '#^Parameter \#1 \$order_id of function wps_sfw_order_has_subscription expects string, int\<1, max\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: package/gateways/stripe/class-wps-subscriptions-payment-stripe-main.php
+
+		-
+			message: '#^Parameter \#1 \$order_id of function wps_sfw_order_has_subscription expects string, int\<min, \-1\>\|int\<1, max\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: package/gateways/stripe/class-wps-subscriptions-payment-stripe-main.php
+
+		-
+			message: '#^Parameter \#3 \$v of function wps_sfw_get_meta_data expects int, true given\.$#'
+			identifier: argument.type
+			count: 7
+			path: package/gateways/stripe/class-wps-subscriptions-payment-stripe-main.php
+
+		-
+			message: '#^Parameter \#3 \$value of function wps_sfw_update_meta_data expects array\|object, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: package/gateways/stripe/class-wps-subscriptions-payment-stripe-main.php
+
+		-
+			message: '#^Access to an undefined property WooCommerce\:\:\$payment_gateways\.$#'
+			identifier: property.notFound
+			count: 1
+			path: package/gateways/woocybs/class-wps-subscriptions-payment-woocybs-main.php
+
+		-
+			message: '#^Parameter \#1 \$input of function str_pad expects string, int given\.$#'
+			identifier: argument.type
+			count: 1
+			path: package/gateways/woocybs/class-wps-subscriptions-payment-woocybs-main.php
+
+		-
+			message: '#^Parameter \#1 \$token_id of static method WC_Payment_Tokens\:\:get\(\) expects int, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: package/gateways/woocybs/class-wps-subscriptions-payment-woocybs-main.php
+
+		-
+			message: '#^Parameter \#2 \$gmt of function current_time expects bool, int given\.$#'
+			identifier: argument.type
+			count: 1
+			path: package/gateways/woocybs/class-wps-subscriptions-payment-woocybs-main.php
+
+		-
+			message: '#^Parameter \#3 \$v of function wps_sfw_get_meta_data expects int, true given\.$#'
+			identifier: argument.type
+			count: 12
+			path: package/gateways/woocybs/class-wps-subscriptions-payment-woocybs-main.php
+
+		-
+			message: '#^Parameter \#3 \$value of function wps_sfw_update_meta_data expects array\|object, \(string\|false\) given\.$#'
+			identifier: argument.type
+			count: 1
+			path: package/gateways/woocybs/class-wps-subscriptions-payment-woocybs-main.php
+
+		-
+			message: '#^Parameter \#3 \$value of function wps_sfw_update_meta_data expects array\|object, string given\.$#'
+			identifier: argument.type
+			count: 3
+			path: package/gateways/woocybs/class-wps-subscriptions-payment-woocybs-main.php
+
+		-
+			message: '#^Parameter \#1 \$id of function wps_sfw_update_meta_data expects int, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: package/gateways/wps-paypal/class-wps-subscriptions-payment-wps-paypal-main.php
+
+		-
+			message: '#^Parameter \#1 \$post_id of function get_post_meta expects int, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: package/gateways/wps-paypal/class-wps-subscriptions-payment-wps-paypal-main.php
+
+		-
+			message: '#^Parameter \#1 \$subscription of class WPS_Subscription constructor expects int\|WPS_Subscription, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: package/gateways/wps-paypal/class-wps-subscriptions-payment-wps-paypal-main.php
+
+		-
+			message: '#^Parameter \#1 \$wps_subscription_id of function wps_sfw_send_email_for_cancel_susbcription expects int, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: package/gateways/wps-paypal/class-wps-subscriptions-payment-wps-paypal-main.php
+
+		-
+			message: '#^Parameter \#3 \$v of function wps_sfw_get_meta_data expects int, true given\.$#'
+			identifier: argument.type
+			count: 6
+			path: package/gateways/wps-paypal/class-wps-subscriptions-payment-wps-paypal-main.php
+
+		-
+			message: '#^Parameter \#3 \$value of function wps_sfw_update_meta_data expects array\|object, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: package/gateways/wps-paypal/class-wps-subscriptions-payment-wps-paypal-main.php
+
+		-
+			message: '#^Cannot call method get_params\(\) on array\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: package/rest-api/class-subscriptions-for-woocommerce-rest-api.php
+
+		-
+			message: '#^Constant SUBSCRIPTIONS_FOR_WOOCOMMERCE_DIR_PATH not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: package/rest-api/class-subscriptions-for-woocommerce-rest-api.php
+
+		-
+			message: '#^Method Subscriptions_For_Woocommerce_Rest_Api\:\:wps_sfw_view_susbcription_callback\(\) should return array but returns WP_REST_Response\.$#'
+			identifier: return.type
+			count: 1
+			path: package/rest-api/class-subscriptions-for-woocommerce-rest-api.php
+
+		-
+			message: '#^Parameter \#3 \$v of function wps_sfw_get_meta_data expects int, true given\.$#'
+			identifier: argument.type
+			count: 9
+			path: package/rest-api/version1/class-subscriptions-for-woocommerce-api-process.php
+
+		-
+			message: '#^Access to an undefined property WooCommerce\:\:\$payment_gateways\.$#'
+			identifier: property.notFound
+			count: 2
+			path: public/class-subscriptions-for-woocommerce-public.php
+
+		-
+			message: '#^Binary operation "\.\=" between array and non\-falsy\-string results in an error\.$#'
+			identifier: assignOp.invalid
+			count: 1
+			path: public/class-subscriptions-for-woocommerce-public.php
+
+		-
+			message: '#^Call to an undefined method WC_Email\:\:trigger\(\)\.$#'
+			identifier: method.notFound
+			count: 2
+			path: public/class-subscriptions-for-woocommerce-public.php
+
+		-
+			message: '#^Cannot call method get_cart\(\) on array\.$#'
+			identifier: method.nonObject
+			count: 2
+			path: public/class-subscriptions-for-woocommerce-public.php
+
+		-
+			message: '#^Cannot call method get_type\(\) on string\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: public/class-subscriptions-for-woocommerce-public.php
+
+		-
+			message: '#^Constant SUBSCRIPTIONS_FOR_WOOCOMMERCE_DIR_PATH not found\.$#'
+			identifier: constant.notFound
+			count: 6
+			path: public/class-subscriptions-for-woocommerce-public.php
+
+		-
+			message: '#^Constant SUBSCRIPTIONS_FOR_WOOCOMMERCE_DIR_URL not found\.$#'
+			identifier: constant.notFound
+			count: 3
+			path: public/class-subscriptions-for-woocommerce-public.php
+
+		-
+			message: '#^Default value of the parameter \#1 \$checkout \(string\) of method Subscriptions_For_Woocommerce_Public\:\:wps_sfw_subscription_before_checkout_form\(\) is incompatible with type object\.$#'
+			identifier: parameter.defaultValue
+			count: 1
+			path: public/class-subscriptions-for-woocommerce-public.php
+
+		-
+			message: '#^Function learn_press_get_the_course not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: public/class-subscriptions-for-woocommerce-public.php
+
+		-
+			message: '#^If condition is always true\.$#'
+			identifier: if.alwaysTrue
+			count: 1
+			path: public/class-subscriptions-for-woocommerce-public.php
+
+		-
+			message: '#^PHPDoc tag @param has invalid value \(array\(\) \$cart_item \.\)\: Unexpected token "\(", expected variable at offset 68 on line 4$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: public/class-subscriptions-for-woocommerce-public.php
+
+		-
+			message: '#^Parameter \#1 \$attachment_id of function wp_get_attachment_image expects int, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: public/class-subscriptions-for-woocommerce-public.php
+
+		-
+			message: '#^Parameter \#1 \$id of function wps_sfw_update_meta_data expects int, WC_Order\|WP_Post given\.$#'
+			identifier: argument.type
+			count: 1
+			path: public/class-subscriptions-for-woocommerce-public.php
+
+		-
+			message: '#^Parameter \#1 \$order_id of function wc_add_order_item expects int, object given\.$#'
+			identifier: argument.type
+			count: 1
+			path: public/class-subscriptions-for-woocommerce-public.php
+
+		-
+			message: '#^Parameter \#1 \$product of function wps_sfw_check_product_is_subscription expects object, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: public/class-subscriptions-for-woocommerce-public.php
+
+		-
+			message: '#^Parameter \#1 \$text of function esc_attr expects string, int\<0, max\> given\.$#'
+			identifier: argument.type
+			count: 6
+			path: public/class-subscriptions-for-woocommerce-public.php
+
+		-
+			message: '#^Parameter \#1 \$text of function esc_attr expects string, int\<1, max\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: public/class-subscriptions-for-woocommerce-public.php
+
+		-
+			message: '#^Parameter \#1 \$wps_subscription_id of function wps_sfw_check_valid_subscription expects int, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: public/class-subscriptions-for-woocommerce-public.php
+
+		-
+			message: '#^Parameter \#1 \$wps_subscription_id of function wps_sfw_send_email_for_cancel_susbcription expects int, WC_Order\|WP_Post given\.$#'
+			identifier: argument.type
+			count: 1
+			path: public/class-subscriptions-for-woocommerce-public.php
+
+		-
+			message: '#^Parameter \#1 \$wps_subscription_id of method Subscriptions_For_Woocommerce_Public\:\:wps_sfw_cancel_susbcription_order_by_customer\(\) expects int, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: public/class-subscriptions-for-woocommerce-public.php
+
+		-
+			message: '#^Parameter \#2 \$product of method Subscriptions_For_Woocommerce_Public\:\:wps_sfw_subscription_product_get_price_html\(\) expects string, object given\.$#'
+			identifier: argument.type
+			count: 1
+			path: public/class-subscriptions-for-woocommerce-public.php
+
+		-
+			message: '#^Parameter \#2 \$value of function wc_get_endpoint_url expects string, int given\.$#'
+			identifier: argument.type
+			count: 3
+			path: public/class-subscriptions-for-woocommerce-public.php
+
+		-
+			message: '#^Parameter \#3 \$cart_item of method Subscriptions_For_Woocommerce_Public\:\:wps_sfw_subscription_product_get_price_html\(\) expects array, object given\.$#'
+			identifier: argument.type
+			count: 1
+			path: public/class-subscriptions-for-woocommerce-public.php
+
+		-
+			message: '#^Parameter \#3 \$v of function wps_sfw_get_meta_data expects int, true given\.$#'
+			identifier: argument.type
+			count: 79
+			path: public/class-subscriptions-for-woocommerce-public.php
+
+		-
+			message: '#^Parameter \#3 \$value of function wps_sfw_update_meta_data expects array\|object, int given\.$#'
+			identifier: argument.type
+			count: 3
+			path: public/class-subscriptions-for-woocommerce-public.php
+
+		-
+			message: '#^Parameter \#3 \$value of function wps_sfw_update_meta_data expects array\|object, int\<1, max\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: public/class-subscriptions-for-woocommerce-public.php
+
+		-
+			message: '#^Parameter \#3 \$value of function wps_sfw_update_meta_data expects array\|object, string given\.$#'
+			identifier: argument.type
+			count: 11
+			path: public/class-subscriptions-for-woocommerce-public.php
+
+		-
+			message: '#^Parameter \#3 \$wps_susbcription_trial_end of function wps_sfw_next_payment_date expects string, int given\.$#'
+			identifier: argument.type
+			count: 1
+			path: public/class-subscriptions-for-woocommerce-public.php
+
+		-
+			message: '#^Unreachable statement \- code above always terminates\.$#'
+			identifier: deadCode.unreachable
+			count: 1
+			path: public/class-subscriptions-for-woocommerce-public.php
+
+		-
+			message: '#^Variable \$product_id might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: public/class-subscriptions-for-woocommerce-public.php
+
+		-
+			message: '#^Variable \$wps_price_html might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: public/class-subscriptions-for-woocommerce-public.php
+
+		-
+			message: '#^Variable \$wps_recurring_data might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: public/class-subscriptions-for-woocommerce-public.php
+
+		-
+			message: '#^Parameter \#1 \$text of function esc_attr expects string, int given\.$#'
+			identifier: argument.type
+			count: 1
+			path: public/partials/membership/myaccount-memberships.php
+
+		-
+			message: '#^Parameter \#2 \$value of function wc_get_endpoint_url expects string, int\<1, max\> given\.$#'
+			identifier: argument.type
+			count: 2
+			path: public/partials/membership/myaccount-memberships.php
+
+		-
+			message: '#^Access to an undefined property WooCommerce\:\:\$payment_gateways\.$#'
+			identifier: property.notFound
+			count: 1
+			path: public/partials/templates/myaccount/wps-add-new-payment-details.php
+
+		-
+			message: '#^Variable \$wps_subscription might not be defined\.$#'
+			identifier: variable.undefined
+			count: 4
+			path: public/partials/templates/myaccount/wps-add-new-payment-details.php
+
+		-
+			message: '#^Parameter \#1 \$order_id of function wps_sfw_check_valid_order expects string, int\<min, \-1\>\|int\<1, max\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: public/partials/templates/myaccount/wps-show-subscription-details-aurora.php
+
+		-
+			message: '#^Parameter \#1 \$text of function esc_html expects string, int\<1, max\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: public/partials/templates/myaccount/wps-show-subscription-details-aurora.php
+
+		-
+			message: '#^Parameter \#1 \$wps_sfw_subscription_number of function wps_sfw_get_time_interval_for_price expects int, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: public/partials/templates/myaccount/wps-show-subscription-details-aurora.php
+
+		-
+			message: '#^Parameter \#3 \$v of function wps_sfw_get_meta_data expects int, true given\.$#'
+			identifier: argument.type
+			count: 12
+			path: public/partials/templates/myaccount/wps-show-subscription-details-aurora.php
+
+		-
+			message: '#^Variable \$wps_subscription_id might not be defined\.$#'
+			identifier: variable.undefined
+			count: 23
+			path: public/partials/templates/myaccount/wps-show-subscription-details-aurora.php
+
+		-
+			message: '#^Parameter \#1 \$price of function wc_price expects float, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: public/partials/templates/myaccount/wps-show-subscription-details.php
+
+		-
+			message: '#^Parameter \#1 \$text of function esc_html expects string, \(float\|int\<min, \-1\>\|int\<1, max\>\) given\.$#'
+			identifier: argument.type
+			count: 1
+			path: public/partials/templates/myaccount/wps-show-subscription-details.php
+
+		-
+			message: '#^Parameter \#3 \$v of function wps_sfw_get_meta_data expects int, true given\.$#'
+			identifier: argument.type
+			count: 12
+			path: public/partials/templates/myaccount/wps-show-subscription-details.php
+
+		-
+			message: '#^Variable \$product_name might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: public/partials/templates/myaccount/wps-show-subscription-details.php
+
+		-
+			message: '#^Variable \$wps_subscription_id might not be defined\.$#'
+			identifier: variable.undefined
+			count: 24
+			path: public/partials/templates/myaccount/wps-show-subscription-details.php
+
+		-
+			message: '#^Variable \$wps_wsp_renewal_order_data in empty\(\) always exists and is not falsy\.$#'
+			identifier: empty.variable
+			count: 1
+			path: public/partials/templates/myaccount/wps-show-subscription-details.php
+
+		-
+			message: '#^Parameter \#1 \$order_id of function wps_sfw_check_valid_order expects string, int\<min, \-1\>\|int\<1, max\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: public/partials/templates/myaccount/wps-subscriptions-aurora.php
+
+		-
+			message: '#^Parameter \#1 \$text of function esc_html expects string, int\<0, max\> given\.$#'
+			identifier: argument.type
+			count: 5
+			path: public/partials/templates/myaccount/wps-subscriptions-aurora.php
+
+		-
+			message: '#^Parameter \#1 \$wps_sfw_subscription_number of function wps_sfw_get_time_interval_for_price expects int, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: public/partials/templates/myaccount/wps-subscriptions-aurora.php
+
+		-
+			message: '#^Parameter \#2 \$value of function wc_get_endpoint_url expects string, \(float\|int\) given\.$#'
+			identifier: argument.type
+			count: 2
+			path: public/partials/templates/myaccount/wps-subscriptions-aurora.php
+
+		-
+			message: '#^Parameter \#2 \$value of function wc_get_endpoint_url expects string, int given\.$#'
+			identifier: argument.type
+			count: 1
+			path: public/partials/templates/myaccount/wps-subscriptions-aurora.php
+
+		-
+			message: '#^Parameter \#3 \$v of function wps_sfw_get_meta_data expects int, true given\.$#'
+			identifier: argument.type
+			count: 15
+			path: public/partials/templates/myaccount/wps-subscriptions-aurora.php
+
+		-
+			message: '#^Variable \$wps_current_page might not be defined\.$#'
+			identifier: variable.undefined
+			count: 5
+			path: public/partials/templates/myaccount/wps-subscriptions-aurora.php
+
+		-
+			message: '#^Variable \$wps_num_pages might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: public/partials/templates/myaccount/wps-subscriptions-aurora.php
+
+		-
+			message: '#^Variable \$wps_subscriptions might not be defined\.$#'
+			identifier: variable.undefined
+			count: 2
+			path: public/partials/templates/myaccount/wps-subscriptions-aurora.php
+
+		-
+			message: '#^Parameter \#2 \$value of function wc_get_endpoint_url expects string, \(float\|int\) given\.$#'
+			identifier: argument.type
+			count: 2
+			path: public/partials/templates/myaccount/wps-subscriptions.php
+
+		-
+			message: '#^Parameter \#3 \$v of function wps_sfw_get_meta_data expects int, true given\.$#'
+			identifier: argument.type
+			count: 4
+			path: public/partials/templates/myaccount/wps-subscriptions.php
+
+		-
+			message: '#^Variable \$wps_current_page might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: public/partials/templates/myaccount/wps-subscriptions.php
+
+		-
+			message: '#^Variable \$wps_num_pages might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: public/partials/templates/myaccount/wps-subscriptions.php
+
+		-
+			message: '#^Action callback returns string but should not return anything\.$#'
+			identifier: return.void
+			count: 1
+			path: subscriptions-for-woocommerce.php
+
+		-
+			message: '#^Call to method mwb_wsp_check_update\(\) on an unknown class Woocommerce_Subscriptions_Pro_Update\.$#'
+			identifier: class.notFound
+			count: 1
+			path: subscriptions-for-woocommerce.php
+
+		-
+			message: '#^Class WC_Gateway_Stripe not found\.$#'
+			identifier: class.notFound
+			count: 1
+			path: subscriptions-for-woocommerce.php
+
+		-
+			message: '#^Class WC_Gateway_Stripe_Sepa not found\.$#'
+			identifier: class.notFound
+			count: 1
+			path: subscriptions-for-woocommerce.php
+
+		-
+			message: '#^Constant SUBSCRIPTIONS_FOR_WOOCOMMERCE_DIR_PATH not found\.$#'
+			identifier: constant.notFound
+			count: 4
+			path: subscriptions-for-woocommerce.php
+
+		-
+			message: '#^Constant SUBSCRIPTIONS_FOR_WOOCOMMERCE_DIR_URL not found\.$#'
+			identifier: constant.notFound
+			count: 5
+			path: subscriptions-for-woocommerce.php
+
+		-
+			message: '#^Constant WC_STRIPE_VERSION not found\.$#'
+			identifier: constant.notFound
+			count: 1
+			path: subscriptions-for-woocommerce.php
+
+		-
+			message: '#^Function register_subscription_box_product_type\(\) should return string but return statement is missing\.$#'
+			identifier: return.missing
+			count: 2
+			path: subscriptions-for-woocommerce.php
+
+		-
+			message: '#^Instantiated class Woocommerce_Subscriptions_Pro_Update not found\.$#'
+			identifier: class.notFound
+			count: 1
+			path: subscriptions-for-woocommerce.php
+
+		-
+			message: '#^PHPDoc tag @param has invalid value \(array\(\) \$args \.\)\: Unexpected token "\(", expected variable at offset 54 on line 4$#'
+			identifier: phpDoc.parseError
+			count: 1
+			path: subscriptions-for-woocommerce.php
+
+		-
+			message: '#^Parameter \#1 \$arr1 of function array_merge expects array, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: subscriptions-for-woocommerce.php
+
+		-
+			message: '#^Parameter \#1 \$haystack of function strpos expects string, array given\.$#'
+			identifier: argument.type
+			count: 1
+			path: subscriptions-for-woocommerce.php
+
+		-
+			message: '#^Parameter \#2 \$callback of function register_activation_hook expects callable\(bool\)\: void, ''activate…'' given\.$#'
+			identifier: argument.type
+			count: 1
+			path: subscriptions-for-woocommerce.php
+
+		-
+			message: '#^Parameter \#2 \$callback of function register_deactivation_hook expects callable\(bool\)\: void, ''deactivate…'' given\.$#'
+			identifier: argument.type
+			count: 1
+			path: subscriptions-for-woocommerce.php
+
+		-
+			message: '#^Parameter \#3 \$single of function get_post_meta expects bool, int given\.$#'
+			identifier: argument.type
+			count: 1
+			path: subscriptions-for-woocommerce.php
+
+		-
+			message: '#^Parameter \#3 \$type of method Subscriptions_For_Woocommerce_Admin\:\:wps_sfw_get_count\(\) expects bool, string given\.$#'
+			identifier: argument.type
+			count: 3
+			path: subscriptions-for-woocommerce.php
+
+		-
+			message: '#^Variable \$pagescreen might not be defined\.$#'
+			identifier: variable.undefined
+			count: 1
+			path: subscriptions-for-woocommerce.php
