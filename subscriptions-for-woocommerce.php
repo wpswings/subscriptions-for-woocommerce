@@ -23,9 +23,9 @@
  * Requires Plugins:  woocommerce
  *
  * Requires at least:        6.7
- * Tested up to:             7.1
+ * Tested up to:             7.2
  * WC requires at least:     6.5.0
- * WC tested up to:          11.1.2
+ * WC tested up to:          11.3.1
  *
  * License:           GNU General Public License v3.0
  * License URI:       http://www.gnu.org/licenses/gpl-3.0.html
@@ -77,8 +77,8 @@ if ( ! function_exists( 'wps_sfw_old_upgrade_notice ' ) ) {
 		}
 	}
 }
-$old_sfw_pro_present   = false;
-$installed_plugins = get_plugins();
+$old_sfw_pro_present = false;
+$installed_plugins   = get_plugins();
 
 if ( array_key_exists( 'woocommerce-subscriptions-pro/woocommerce-subscriptions-pro.php', $installed_plugins ) ) {
 	$pro_plugin = $installed_plugins['woocommerce-subscriptions-pro/woocommerce-subscriptions-pro.php'];
@@ -140,8 +140,8 @@ if ( $old_sfw_pro_present ) {
 		if ( defined( 'WOOCOMMERCE_SUBSCRIPTIONS_PRO_BASE_FILE' ) ) {
 			$wps_sfw_version_old_pro = new Woocommerce_Subscriptions_Pro_Update();
 			$wps_sfw_version_old_pro->mwb_wsp_check_update();
-			$plugin_transient  = get_site_transient( 'update_plugins' );
-			$update_obj        = ! empty( $plugin_transient->response[ WOOCOMMERCE_SUBSCRIPTIONS_PRO_BASE_FILE ] ) ? $plugin_transient->response[ WOOCOMMERCE_SUBSCRIPTIONS_PRO_BASE_FILE ] : false;
+			$plugin_transient = get_site_transient( 'update_plugins' );
+			$update_obj       = ! empty( $plugin_transient->response[ WOOCOMMERCE_SUBSCRIPTIONS_PRO_BASE_FILE ] ) ? $plugin_transient->response[ WOOCOMMERCE_SUBSCRIPTIONS_PRO_BASE_FILE ] : false;
 
 			if ( ! empty( $update_obj ) ) :
 				?>
@@ -210,10 +210,10 @@ if ( $activated ) {
 	 * @return void
 	 */
 	function sfw_upgrade_notice() {
-		$wps_sfw_get_count = new Subscriptions_For_Woocommerce_Admin( 'subscriptions-for-woocommerce', '1.4.2' );
-		$wps_sfw_pending_product_count  = $wps_sfw_get_count->wps_sfw_get_count( 'pending', 'count', 'products' );
-		$wps_sfw_pending_orders_count   = $wps_sfw_get_count->wps_sfw_get_count( 'pending', 'count', 'mwb_renewal_orders' );
-		$wps_sfw_pending_subs_count     = $wps_sfw_get_count->wps_sfw_get_count( 'pending', 'count', 'post_type_subscription' );
+		$wps_sfw_get_count             = new Subscriptions_For_Woocommerce_Admin( 'subscriptions-for-woocommerce', '1.4.2' );
+		$wps_sfw_pending_product_count = $wps_sfw_get_count->wps_sfw_get_count( 'pending', 'count', 'products' );
+		$wps_sfw_pending_orders_count  = $wps_sfw_get_count->wps_sfw_get_count( 'pending', 'count', 'mwb_renewal_orders' );
+		$wps_sfw_pending_subs_count    = $wps_sfw_get_count->wps_sfw_get_count( 'pending', 'count', 'post_type_subscription' );
 		if ( '0' != $wps_sfw_pending_product_count || '0' != $wps_sfw_pending_orders_count || '0' != $wps_sfw_pending_subs_count ) {
 			?>
 	<tr class="plugin-update-tr active notice-warning notice-alt">
@@ -249,13 +249,13 @@ if ( $activated ) {
 		if ( is_array( $wps_sfw_active_plugin ) && ! empty( $wps_sfw_active_plugin ) ) {
 			$wps_sfw_active_plugin['subscriptions-for-woocommerce'] = array(
 				'plugin_name' => __( 'Subscriptions For Woocommerce', 'subscriptions-for-woocommerce' ),
-				'active' => '1',
+				'active'      => '1',
 			);
 		} else {
-			$wps_sfw_active_plugin = array();
+			$wps_sfw_active_plugin                                  = array();
 			$wps_sfw_active_plugin['subscriptions-for-woocommerce'] = array(
 				'plugin_name' => __( 'Subscriptions For Woocommerce', 'subscriptions-for-woocommerce' ),
-				'active' => '1',
+				'active'      => '1',
 			);
 		}
 		update_option( 'wps_all_plugins_active', $wps_sfw_active_plugin );
@@ -347,7 +347,7 @@ if ( $activated ) {
 		 * @since 1.0.2
 		 */
 		function wps_sfw_check_multistep() {
-			$bool = false;
+			$bool          = false;
 			$wps_sfw_check = get_option( 'wps_sfw_multistep_done', false );
 			if ( ! empty( $wps_sfw_check ) ) {
 				$bool = true;
@@ -412,13 +412,13 @@ if ( $activated ) {
 		if ( strpos( $file, 'subscriptions-for-woocommerce.php' ) !== false ) {
 
 			$row_meta = array(
-				'demo' => '<a target="_blank" href="https://demo.wpswings.com/subscriptions-for-woocommerce-pro/?utm_source=wpswings-subs-demo&utm_medium=subs-org-backend&utm_campaign=demo"><img src="' . esc_url( SUBSCRIPTIONS_FOR_WOOCOMMERCE_DIR_URL ) . 'admin/images/Demo.svg" class="wps-info-img" alt="Demo image">' . esc_html__( 'Demo', 'subscriptions-for-woocommerce' ) . '</a>',
+				'demo'     => '<a target="_blank" href="https://demo.wpswings.com/subscriptions-for-woocommerce-pro/?utm_source=wpswings-subs-demo&utm_medium=subs-org-backend&utm_campaign=demo"><img src="' . esc_url( SUBSCRIPTIONS_FOR_WOOCOMMERCE_DIR_URL ) . 'admin/images/Demo.svg" class="wps-info-img" alt="Demo image">' . esc_html__( 'Demo', 'subscriptions-for-woocommerce' ) . '</a>',
 
-				'docs'    => '<a target="_blank" href="https://docs.wpswings.com/subscriptions-for-woocommerce/?utm_source=wpswings-subs-doc&utm_medium=subs-org-backend&utm_campaign=documentation"><img src="' . esc_url( SUBSCRIPTIONS_FOR_WOOCOMMERCE_DIR_URL ) . 'admin/images/Documentation.svg" class="wps-info-img" alt="documentation image">' . esc_html__( 'Documentation', 'subscriptions-for-woocommerce' ) . '</a>',
+				'docs'     => '<a target="_blank" href="https://docs.wpswings.com/subscriptions-for-woocommerce/?utm_source=wpswings-subs-doc&utm_medium=subs-org-backend&utm_campaign=documentation"><img src="' . esc_url( SUBSCRIPTIONS_FOR_WOOCOMMERCE_DIR_URL ) . 'admin/images/Documentation.svg" class="wps-info-img" alt="documentation image">' . esc_html__( 'Documentation', 'subscriptions-for-woocommerce' ) . '</a>',
 
 				'video'    => '<a target="_blank" href="https://www.youtube.com/watch?v=2VFyxZl3l-A"><img src="' . esc_url( SUBSCRIPTIONS_FOR_WOOCOMMERCE_DIR_URL ) . 'admin/images/YouTube_32px.svg" class="wps-info-img" alt="video image">' . esc_html__( 'Video', 'subscriptions-for-woocommerce' ) . '</a>',
 
-				'support' => '<a target="_blank" href="https://wpswings.com/submit-query/?utm_source=wpswings-subs-support&utm_medium=subs-org-backend&utm_campaign=support"><img src="' . esc_url( SUBSCRIPTIONS_FOR_WOOCOMMERCE_DIR_URL ) . 'admin/images/Support.svg" class="wps-info-img" alt="support image">' . esc_html__( 'Support', 'subscriptions-for-woocommerce' ) . '</a>',
+				'support'  => '<a target="_blank" href="https://wpswings.com/submit-query/?utm_source=wpswings-subs-support&utm_medium=subs-org-backend&utm_campaign=support"><img src="' . esc_url( SUBSCRIPTIONS_FOR_WOOCOMMERCE_DIR_URL ) . 'admin/images/Support.svg" class="wps-info-img" alt="support image">' . esc_html__( 'Support', 'subscriptions-for-woocommerce' ) . '</a>',
 
 				'services' => '<a target="_blank" href="https://wpswings.com/woocommerce-services/?utm_source=wpswings-subs-services&utm_medium=subs-pro-backend&utm_campaign=woocommerce-services"><img src="' . esc_url( SUBSCRIPTIONS_FOR_WOOCOMMERCE_DIR_URL ) . 'admin/images/Services.svg" class="wps-info-img" alt="services image">' . esc_html__( 'Services', 'subscriptions-for-woocommerce' ) . '</a>',
 
@@ -605,7 +605,7 @@ if ( $activated ) {
 
 			// HPOS usage is enabled.
 
-			$order    = wc_get_order( $id );
+			$order = wc_get_order( $id );
 
 			$meta_val = $order->get_meta( $key );
 
@@ -837,9 +837,9 @@ if ( ! function_exists( 'wps_banner_notification_plugin_html' ) ) {
 		if ( ( isset( $pagescreen ) && 'plugins' === $pagescreen ) || ( 'wp-swings_page_home' == $pagescreen ) || ( 'dashboard' === $pagescreen ) ) {
 			$banner_id = get_option( 'wps_wgm_notify_new_banner_id', false );
 			if ( isset( $banner_id ) && '' !== $banner_id ) {
-				$hidden_banner_id            = get_option( 'wps_wgm_notify_hide_baneer_notification', false );
-				$banner_image = get_option( 'wps_wgm_notify_new_banner_image', '' );
-				$banner_url = get_option( 'wps_wgm_notify_new_banner_url', '' );
+				$hidden_banner_id = get_option( 'wps_wgm_notify_hide_baneer_notification', false );
+				$banner_image     = get_option( 'wps_wgm_notify_new_banner_image', '' );
+				$banner_url       = get_option( 'wps_wgm_notify_new_banner_url', '' );
 				if ( isset( $hidden_banner_id ) && $hidden_banner_id < $banner_id ) {
 
 					if ( '' !== $banner_image && '' !== $banner_url ) {
@@ -872,9 +872,9 @@ function wps_sfw_banner_notification_html() {
 	if ( ( isset( $_GET['page'] ) && 'subscriptions_for_woocommerce_menu' === $_GET['page'] ) ) {
 		$banner_id = get_option( 'wps_wgm_notify_new_banner_id', false );
 		if ( isset( $banner_id ) && '' !== $banner_id ) {
-			$hidden_banner_id            = get_option( 'wps_wgm_notify_hide_baneer_notification', false );
-			$banner_image = get_option( 'wps_wgm_notify_new_banner_image', '' );
-			$banner_url = get_option( 'wps_wgm_notify_new_banner_url', '' );
+			$hidden_banner_id = get_option( 'wps_wgm_notify_hide_baneer_notification', false );
+			$banner_image     = get_option( 'wps_wgm_notify_new_banner_image', '' );
+			$banner_url       = get_option( 'wps_wgm_notify_new_banner_url', '' );
 			if ( isset( $hidden_banner_id ) && $hidden_banner_id < $banner_id ) {
 
 				if ( '' !== $banner_image && '' !== $banner_url ) {

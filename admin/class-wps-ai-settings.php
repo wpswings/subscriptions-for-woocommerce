@@ -95,7 +95,7 @@ class WPS_AI_Settings {
 			$GLOBALS['wps_sfw_notices'] = false;
 			add_action(
 				'wps_sfw_notice_message',
-				function() {
+				function () {
 					Subscriptions_For_Woocommerce::wps_sfw_plug_admin_notice( __( 'Please select an AI provider before enabling AI settings.', 'subscriptions-for-woocommerce' ), 'error' );
 				}
 			);
@@ -126,14 +126,14 @@ class WPS_AI_Settings {
 		$custom_endpoint = isset( $_POST['wps_ai_custom_endpoint'] ) ? esc_url_raw( $this->get_posted_text( 'wps_ai_custom_endpoint' ) ) : '';
 		update_option( 'wps_ai_custom_endpoint', $custom_endpoint );
 
-if ( '1' === $main_enabled ) {
+		if ( '1' === $main_enabled ) {
 			$config = wps_ai_provider()->get_config();
 			if ( is_wp_error( $config ) ) {
 				update_option( 'wps_ai_main_enabled', '0' );
 				$GLOBALS['wps_sfw_notices'] = false;
 				add_action(
 					'wps_sfw_notice_message',
-					function() use ( $config ) {
+					function () use ( $config ) {
 						Subscriptions_For_Woocommerce::wps_sfw_plug_admin_notice( $config->get_error_message(), 'error' );
 					}
 				);
@@ -259,7 +259,7 @@ if ( '1' === $main_enabled ) {
 
 		$filters = array();
 		foreach ( $posted_values as $option_name => $option_value ) {
-			$callback = function() use ( $option_value ) {
+			$callback = function () use ( $option_value ) {
 				return $option_value;
 			};
 

@@ -61,7 +61,7 @@ class Subscriptions_For_Woocommerce_Talk_To_Expert_Form {
 	 */
 	public function get_service_options() {
 		return array(
-			'seo_services'                      => __( 'SEO services', 'subscriptions-for-woocommerce' ),
+			'seo_services'                     => __( 'SEO services', 'subscriptions-for-woocommerce' ),
 			'google_ads_setup_and_ga4_setup'   => __( 'Google Ads Setup and GA4 setup', 'subscriptions-for-woocommerce' ),
 			'speed_optimization'               => __( 'Speed Optimization', 'subscriptions-for-woocommerce' ),
 			'woocommerce_development_services' => __( 'WooCommerce Development Services', 'subscriptions-for-woocommerce' ),
@@ -136,7 +136,7 @@ class Subscriptions_For_Woocommerce_Talk_To_Expert_Form {
 	 * @return void
 	 */
 	public function render_sidebar_card() {
-		$services = $this->get_service_cards();
+		$services    = $this->get_service_cards();
 		$service_url = 'https://wpswings.com/woocommerce-services/?utm_source=wpswings-rma-services&utm_medium=rma-org-backend&utm_campaign=woocommerce-services';
 		?>
 		<div class="wps-sfw-sidebar-card wps-sfw-sidebar-card--expert">
@@ -181,9 +181,9 @@ class Subscriptions_For_Woocommerce_Talk_To_Expert_Form {
 	 * @return void
 	 */
 	public function render_modal() {
-		$user    = wp_get_current_user();
-		$prefill = $this->get_prefill_data( $user );
-		$budgets = $this->get_budget_options();
+		$user     = wp_get_current_user();
+		$prefill  = $this->get_prefill_data( $user );
+		$budgets  = $this->get_budget_options();
 		$services = $this->get_service_options();
 		?>
 		<div class="wps-sfw-expert-modal" data-wps-sfw-expert-modal aria-hidden="true">
@@ -343,9 +343,9 @@ class Subscriptions_For_Woocommerce_Talk_To_Expert_Form {
 	 * @return array
 	 */
 	private function get_prefill_data( $user ) {
-		$firstname   = '';
-		$lastname    = '';
-		$email       = $user instanceof WP_User ? $user->user_email : '';
+		$firstname    = '';
+		$lastname     = '';
+		$email        = $user instanceof WP_User ? $user->user_email : '';
 		$display_name = $user instanceof WP_User ? trim( (string) $user->display_name ) : '';
 
 		if ( $user instanceof WP_User ) {
@@ -478,7 +478,7 @@ class Subscriptions_For_Woocommerce_Talk_To_Expert_Form {
 		$fields = array_values(
 			array_filter(
 				array_map(
-					static function( $field ) {
+					static function ( $field ) {
 						if ( is_array( $field['value'] ) ) {
 							$field['value'] = implode( ';', array_filter( $field['value'] ) );
 						}

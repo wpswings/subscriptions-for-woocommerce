@@ -58,7 +58,7 @@ if ( ! class_exists( 'Wps_Subscriptions_Payment_Payfast_Main' ) ) {
 			if ( $order && is_object( $order ) ) {
 				$order_id = $order->get_id();
 
-				$payment_method = $order->get_payment_method();
+				$payment_method        = $order->get_payment_method();
 				$wps_sfw_renewal_order = wps_sfw_get_meta_data( $order_id, 'wps_sfw_renewal_order', true );
 				if ( $this->wps_sfw_check_supported_payment_options( $payment_method ) && 'yes' == $wps_sfw_renewal_order ) {
 					$order_status[] = 'wps_renewal';
@@ -134,13 +134,13 @@ if ( ! class_exists( 'Wps_Subscriptions_Payment_Payfast_Main' ) ) {
 				}
 				if ( class_exists( 'WC_Gateway_PayFast' ) ) {
 					$payfast_gateway_object = new WC_Gateway_PayFast();
-					$parent_id = wps_sfw_get_meta_data( $subscription_id, 'wps_parent_order', true );
-					$token     = wps_sfw_get_meta_data( $parent_id, 'wps_sfw_user_token', true );
-					$items     = $order->get_items();
+					$parent_id              = wps_sfw_get_meta_data( $subscription_id, 'wps_parent_order', true );
+					$token                  = wps_sfw_get_meta_data( $parent_id, 'wps_sfw_user_token', true );
+					$items                  = $order->get_items();
 					if ( empty( $items ) ) {
 						return get_bloginfo( 'name' );
 					}
-					$item = array_shift( $items );
+					$item             = array_shift( $items );
 					$item_description = json_encode( array( 'renewal_order_id' => self::get_order_prop( $order, 'id' ) ) );
 
 					$response = $payfast_gateway_object->submit_ad_hoc_payment( $token, $order->get_total(), $item['name'], $item_description );
@@ -189,7 +189,7 @@ if ( ! class_exists( 'Wps_Subscriptions_Payment_Payfast_Main' ) ) {
 		public function wps_sfw_cancel_payfast_subscription( $wps_subscription_id, $status ) {
 
 			if ( OrderUtil::custom_orders_table_usage_is_enabled() ) {
-				$subscription = new WPS_Subscription( $wps_subscription_id );
+				$subscription       = new WPS_Subscription( $wps_subscription_id );
 				$wps_payment_method = $subscription->get_payment_method();
 			} else {
 				$wps_payment_method = get_post_meta( $wps_subscription_id, '_payment_method', true );
@@ -213,10 +213,10 @@ if ( ! class_exists( 'Wps_Subscriptions_Payment_Payfast_Main' ) ) {
 		public function wps_sfw_save_payfast_token() {
 
 			if ( isset( $_GET['wc-api'] ) && 'WC_Gateway_PayFast' === $_GET['wc-api'] ) {
-				$data      = $_POST; // phpcs:ignore WordPress.Security.NonceVerification.Missing
-				$token     = sanitize_text_field( $data['token'] );
-				$parent_id = sanitize_text_field( $data['custom_str3'] );
-				$subscription_id    = wps_sfw_get_meta_data( $parent_id, 'wps_subscription_id', true );
+				$data            = $_POST; // phpcs:ignore WordPress.Security.NonceVerification.Missing
+				$token           = sanitize_text_field( $data['token'] );
+				$parent_id       = sanitize_text_field( $data['custom_str3'] );
+				$subscription_id = wps_sfw_get_meta_data( $parent_id, 'wps_subscription_id', true );
 				if ( ! empty( $subscription_id ) ) {
 					wps_sfw_update_meta_data( $parent_id, 'wps_sfw_user_token', $token );
 					Subscriptions_For_Woocommerce_Log::log( 'WPS Payfast Webhook Data Order #' . $parent_id . ' Data :-' . wc_print_r( $data, true ) );

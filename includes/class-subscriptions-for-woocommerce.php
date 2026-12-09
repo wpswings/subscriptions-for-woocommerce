@@ -355,9 +355,9 @@ class Subscriptions_For_Woocommerce {
 	 */
 	private function subscriptions_for_woocommerce_admin_hooks() {
 
-		$sfw_plugin_admin = new Subscriptions_For_Woocommerce_Admin( $this->sfw_get_plugin_name(), $this->sfw_get_version() );
-		$sfw_talk_to_expert = Subscriptions_For_Woocommerce_Talk_To_Expert_Form::get_instance();
-		$wps_ai_settings = new WPS_AI_Settings( $this->sfw_get_version() );
+		$sfw_plugin_admin     = new Subscriptions_For_Woocommerce_Admin( $this->sfw_get_plugin_name(), $this->sfw_get_version() );
+		$sfw_talk_to_expert   = Subscriptions_For_Woocommerce_Talk_To_Expert_Form::get_instance();
+		$wps_ai_settings      = new WPS_AI_Settings( $this->sfw_get_version() );
 		$wps_ai_health_widget = new WPS_AI_Health_Widget();
 
 		$this->loader->add_action( 'admin_enqueue_scripts', $sfw_plugin_admin, 'wps_sfw_admin_enqueue_styles' );
@@ -389,7 +389,6 @@ class Subscriptions_For_Woocommerce {
 		$this->loader->add_action( 'admin_init', $sfw_plugin_admin, 'wps_sfw_dismiss_membership_feature_notice' );
 		// Multistep.
 		$this->loader->add_action( 'wp_ajax_wps_sfw_save_settings_filter', $sfw_plugin_admin, 'wps_sfw_save_settings_filter' );
-	
 
 		$this->loader->add_action( 'wp_ajax_wps_sfw_install_plugin_configuration', $sfw_plugin_admin, 'wps_sfw_install_plugin_configuration' );
 
@@ -428,8 +427,7 @@ class Subscriptions_For_Woocommerce {
 			$this->loader->add_action( 'woocommerce_product_data_panels', $sfw_plugin_admin, 'wps_sfw_custom_product_fields_for_subscription_box' );
 			$this->loader->add_action( 'woocommerce_process_product_meta', $sfw_plugin_admin, 'wps_sfw_save_subscription_box_data_for_subscription', 999, 2 );
 
-
-			$this->loader->add_filter( 'manage_edit-shop_order_columns', $sfw_plugin_admin , 'wps_sfw_add_contains_subscription_column' );
+			$this->loader->add_filter( 'manage_edit-shop_order_columns', $sfw_plugin_admin, 'wps_sfw_add_contains_subscription_column' );
 			$this->loader->add_filter( 'woocommerce_shop_order_list_table_columns', $sfw_plugin_admin, 'wps_sfw_add_contains_subscription_column' );
 			$this->loader->add_action( 'manage_shop_order_posts_custom_column', $sfw_plugin_admin, 'wps_sfw_add_contains_subscription_column_content', 10, 2 );
 			$this->loader->add_action( 'woocommerce_shop_order_list_table_custom_column', $sfw_plugin_admin, 'wps_sfw_add_contains_subscription_column_content', 10, 2 );
@@ -598,11 +596,11 @@ class Subscriptions_For_Woocommerce {
 	public function wps_sfw_report_chart_data_callback() {
 		check_ajax_referer( 'ajax-nonce', 'nonce' );
 
-		$orders               = $this->wps_sfw_get_report_subscription_ids();
-		$temp_order_date      = array();
-		$temp_no_order        = array();
-		$temp_order_revenue   = array();
-		$display_data         = array();
+		$orders             = $this->wps_sfw_get_report_subscription_ids();
+		$temp_order_date    = array();
+		$temp_no_order      = array();
+		$temp_order_revenue = array();
+		$display_data       = array();
 
 		if ( ! empty( $orders ) ) {
 			$orders = array_reverse( $orders );
@@ -780,12 +778,12 @@ class Subscriptions_For_Woocommerce {
 					continue;
 				}
 
-				$array_data[ $date ]['ids'][]             = $id;
-				$array_data[ $date ]['parent_id'][]       = $parent_id;
-				$array_data[ $date ]['subcription_id'][]  = $subscription_id;
-				$array_data[ $date ]['status'][]          = $status;
-				$array_data[ $date ]['product_id'][]      = $product_id;
-				$array_data[ $date ]['total'][]           = $total;
+				$array_data[ $date ]['ids'][]            = $id;
+				$array_data[ $date ]['parent_id'][]      = $parent_id;
+				$array_data[ $date ]['subcription_id'][] = $subscription_id;
+				$array_data[ $date ]['status'][]         = $status;
+				$array_data[ $date ]['product_id'][]     = $product_id;
+				$array_data[ $date ]['total'][]          = $total;
 
 				$display_data[] = array(
 					'id'              => $id,
@@ -957,8 +955,8 @@ class Subscriptions_For_Woocommerce {
 					continue;
 				}
 
-				$formatted_date = $created->format( 'F, y' );
-				$total          = (float) $renewal->get_total();
+				$formatted_date  = $created->format( 'F, y' );
+				$total           = (float) $renewal->get_total();
 				$subscription_id = $renewal->get_meta( 'wps_sfw_subscription' );
 
 				$subscription_data[ $formatted_date ]['ids'][]   = $renewal_id;
@@ -1018,7 +1016,7 @@ class Subscriptions_For_Woocommerce {
 
 		list( $start_date, $end_date ) = $this->wps_sfw_get_report_date_range();
 
-		$renewals = wc_get_orders(
+		$renewals         = wc_get_orders(
 			array(
 				'date_created' => $start_date . '...' . $end_date,
 				'limit'        => -1,
@@ -1029,7 +1027,7 @@ class Subscriptions_For_Woocommerce {
 		);
 		$response_data[3] = ! empty( $renewals ) ? count( $renewals ) : 0;
 
-		$cancelled = $this->wps_sfw_get_report_subscription_ids(
+		$cancelled        = $this->wps_sfw_get_report_subscription_ids(
 			array(
 				'meta_key'   => 'wps_subscription_status',
 				'meta_value' => 'cancelled',
@@ -1037,7 +1035,7 @@ class Subscriptions_For_Woocommerce {
 		);
 		$response_data[4] = ! empty( $cancelled ) ? count( $cancelled ) : 0;
 
-		$renewed = $this->wps_sfw_get_report_subscription_ids(
+		$renewed          = $this->wps_sfw_get_report_subscription_ids(
 			array(
 				'meta_query' => array(
 					array(
@@ -1112,9 +1110,9 @@ class Subscriptions_For_Woocommerce {
 			foreach ( $subscriptions as $subscription_id ) {
 				$subscription = new WPS_Subscription( $subscription_id );
 				if ( 'cancelled' === $subscription->get_meta( 'wps_subscription_status' ) ) {
-					$cancel_count++;
+					++$cancel_count;
 				}
-				$sub_count++;
+				++$sub_count;
 			}
 		}
 
@@ -1424,60 +1422,60 @@ class Subscriptions_For_Woocommerce {
 		$sfw_default_tabs = array();
 
 		$sfw_default_tabs['subscriptions-for-woocommerce-overview'] = array(
-			'title'       => esc_html__( 'Overview', 'subscriptions-for-woocommerce' ),
-			'name'        => 'subscriptions-for-woocommerce-overview',
-			'file_path'        => SUBSCRIPTIONS_FOR_WOOCOMMERCE_DIR_PATH,
+			'title'     => esc_html__( 'Overview', 'subscriptions-for-woocommerce' ),
+			'name'      => 'subscriptions-for-woocommerce-overview',
+			'file_path' => SUBSCRIPTIONS_FOR_WOOCOMMERCE_DIR_PATH,
 		);
-		$sfw_default_tabs['subscriptions-for-woocommerce-general'] = array(
-			'title'       => esc_html__( 'General Settings', 'subscriptions-for-woocommerce' ),
-			'name'        => 'subscriptions-for-woocommerce-general',
-			'file_path'        => SUBSCRIPTIONS_FOR_WOOCOMMERCE_DIR_PATH,
+		$sfw_default_tabs['subscriptions-for-woocommerce-general']  = array(
+			'title'     => esc_html__( 'General Settings', 'subscriptions-for-woocommerce' ),
+			'name'      => 'subscriptions-for-woocommerce-general',
+			'file_path' => SUBSCRIPTIONS_FOR_WOOCOMMERCE_DIR_PATH,
 		);
 		$sfw_default_tabs = apply_filters( 'wps_sfw_sfw_plugin_standard_admin_settings_tabs', $sfw_default_tabs );
 
 		$sfw_default_tabs['subscriptions-for-woocommerce-subscriptions-table'] = array(
-			'title'       => esc_html__( 'Subscription Table', 'subscriptions-for-woocommerce' ),
-			'name'        => 'subscriptions-for-woocommerce-subscriptions-table',
-			'file_path'        => SUBSCRIPTIONS_FOR_WOOCOMMERCE_DIR_PATH,
+			'title'     => esc_html__( 'Subscription Table', 'subscriptions-for-woocommerce' ),
+			'name'      => 'subscriptions-for-woocommerce-subscriptions-table',
+			'file_path' => SUBSCRIPTIONS_FOR_WOOCOMMERCE_DIR_PATH,
 		);
-		$sfw_default_tabs['subscription-for-woocommerce-api'] = array(
-			'title'       => esc_html__( 'API Settings', 'subscriptions-for-woocommerce' ),
-			'name'        => 'subscription-for-woocommerce-api',
-			'file_path'       => SUBSCRIPTIONS_FOR_WOOCOMMERCE_DIR_PATH,
+		$sfw_default_tabs['subscription-for-woocommerce-api']                  = array(
+			'title'     => esc_html__( 'API Settings', 'subscriptions-for-woocommerce' ),
+			'name'      => 'subscription-for-woocommerce-api',
+			'file_path' => SUBSCRIPTIONS_FOR_WOOCOMMERCE_DIR_PATH,
 		);
 
 		// Subscription box.
 		$sfw_default_tabs['subscription-for-woocommerce-subscription-box'] = array(
-			'title'       => esc_html__( 'Subscription Box', 'subscriptions-for-woocommerce' ),
-			'name'        => 'subscription-for-woocommerce-subscription-box',
-			'file_path'       => SUBSCRIPTIONS_FOR_WOOCOMMERCE_DIR_PATH,
+			'title'     => esc_html__( 'Subscription Box', 'subscriptions-for-woocommerce' ),
+			'name'      => 'subscription-for-woocommerce-subscription-box',
+			'file_path' => SUBSCRIPTIONS_FOR_WOOCOMMERCE_DIR_PATH,
 		);
 		// Subscription box.
 
 		if ( ! defined( 'WOOCOMMERCE_SUBSCRIPTIONS_PRO_VERSION' ) ) {
 			$sfw_default_tabs['subscriptions-for-woocommerce-subscriptions-pro-features'] = array(
-				'title'       => esc_html__( 'Advanced Settings', 'subscriptions-for-woocommerce' ),
-				'name'        => 'subscriptions-for-woocommerce-subscriptions-pro-features',
-				'file_path'        => SUBSCRIPTIONS_FOR_WOOCOMMERCE_DIR_PATH,
+				'title'     => esc_html__( 'Advanced Settings', 'subscriptions-for-woocommerce' ),
+				'name'      => 'subscriptions-for-woocommerce-subscriptions-pro-features',
+				'file_path' => SUBSCRIPTIONS_FOR_WOOCOMMERCE_DIR_PATH,
 			);
 		}
 		if ( function_exists( 'is_plugin_active' ) && ! is_plugin_active( 'woocommerce-subscriptions-pro/woocommerce-subscriptions-pro.php' ) ) {
 			$sfw_default_tabs['subscriptions-for-woocommerce-subscriptions-free-vs-pro'] = array(
-				'title'       => esc_html__( 'Free Vs Pro', 'subscriptions-for-woocommerce' ),
-				'name'        => 'subscriptions-for-woocommerce-subscriptions-free-vs-pro',
-				'file_path'        => SUBSCRIPTIONS_FOR_WOOCOMMERCE_DIR_PATH,
+				'title'     => esc_html__( 'Free Vs Pro', 'subscriptions-for-woocommerce' ),
+				'name'      => 'subscriptions-for-woocommerce-subscriptions-free-vs-pro',
+				'file_path' => SUBSCRIPTIONS_FOR_WOOCOMMERCE_DIR_PATH,
 			);
 		}
 		$sfw_default_tabs = apply_filters( 'wps_sfw_sfw_plugin_standard_admin_settings_tabs_before', $sfw_default_tabs );
 		$sfw_default_tabs['subscriptions-for-woocommerce-system-status'] = array(
-			'title'       => esc_html__( 'System Status', 'subscriptions-for-woocommerce' ),
-			'name'        => 'subscriptions-for-woocommerce-system-status',
-			'file_path'        => SUBSCRIPTIONS_FOR_WOOCOMMERCE_DIR_PATH,
+			'title'     => esc_html__( 'System Status', 'subscriptions-for-woocommerce' ),
+			'name'      => 'subscriptions-for-woocommerce-system-status',
+			'file_path' => SUBSCRIPTIONS_FOR_WOOCOMMERCE_DIR_PATH,
 		);
-		$sfw_default_tabs['subscriptions-for-woocommerce-developer'] = array(
-			'title'       => esc_html__( 'Developer', 'subscriptions-for-woocommerce' ),
-			'name'        => 'subscriptions-for-woocommerce-developer',
-			'file_path'   => SUBSCRIPTIONS_FOR_WOOCOMMERCE_DIR_PATH,
+		$sfw_default_tabs['subscriptions-for-woocommerce-developer']     = array(
+			'title'     => esc_html__( 'Developer', 'subscriptions-for-woocommerce' ),
+			'name'      => 'subscriptions-for-woocommerce-developer',
+			'file_path' => SUBSCRIPTIONS_FOR_WOOCOMMERCE_DIR_PATH,
 		);
 		$sfw_default_tabs = apply_filters( 'wps_sfw_sfw_plugin_standard_admin_settings_tabs_end', $sfw_default_tabs );
 
@@ -1541,9 +1539,9 @@ class Subscriptions_For_Woocommerce {
 
 
 	/**
-	 * Show wordpress and server info.
+	 * Show WordPress and server info.
 	 *
-	 * @return  Array $sfw_system_data       returns array of all wordpress and server related information.
+	 * @return  Array $sfw_system_data       returns array of all WordPress and server related information.
 	 * @since  1.0.0
 	 */
 	public function wps_sfw_plug_system_status() {
@@ -1557,9 +1555,9 @@ class Subscriptions_For_Woocommerce {
 			}
 		}
 
-		$sfw_system_status = array();
+		$sfw_system_status    = array();
 		$sfw_wordpress_status = array();
-		$sfw_system_data = array();
+		$sfw_system_data      = array();
 
 		// Get the web server.
 		$sfw_system_status['web_server'] = isset( $_SERVER['SERVER_SOFTWARE'] ) ? sanitize_text_field( wp_unslash( $_SERVER['SERVER_SOFTWARE'] ) ) : '';
@@ -1636,7 +1634,7 @@ class Subscriptions_For_Woocommerce {
 		// Get CPU usage.
 		// Check to see if system is Windows, if so then use an alternative since sys_getloadavg() won't work.
 		if ( stristr( PHP_OS, 'win' ) ) {
-			$sfw_system_status['is_windows'] = true;
+			$sfw_system_status['is_windows']        = true;
 			$sfw_system_status['windows_cpu_usage'] = function_exists( 'exec' ) ? @exec( 'wmic cpu get loadpercentage /all' ) : __( 'N/A (make sure exec is enabled)', 'subscriptions-for-woocommerce' );
 		}
 
@@ -1647,11 +1645,11 @@ class Subscriptions_For_Woocommerce {
 		$sfw_system_status['php_max_execution_time'] = function_exists( 'ini_get' ) ? ini_get( 'max_execution_time' ) : __( 'N/A (ini_get function does not exist)', 'subscriptions-for-woocommerce' );
 
 		// Get outgoing IP address.
-		$outgoing_ip                     = $this->wps_sfw_get_outgoing_ip_address();
+		$outgoing_ip                      = $this->wps_sfw_get_outgoing_ip_address();
 		$sfw_system_status['outgoing_ip'] = '' !== $outgoing_ip ? $outgoing_ip : __( 'N/A', 'subscriptions-for-woocommerce' );
 
 		$sfw_system_data['php'] = $sfw_system_status;
-		$sfw_system_data['wp'] = $sfw_wordpress_status;
+		$sfw_system_data['wp']  = $sfw_wordpress_status;
 
 		if ( $cache_ttl > 0 ) {
 			set_transient( 'wps_sfw_system_status', $sfw_system_data, $cache_ttl );
@@ -1826,18 +1824,18 @@ class Subscriptions_For_Woocommerce {
 	 * @return string
 	 */
 	public function wps_sfw_render_field_markup( $sfw_component, $pro_group_tag = '' ) {
-		$type           = $sfw_component['type'];
-		$field_id       = isset( $sfw_component['id'] ) ? $sfw_component['id'] : '';
-		$field_name     = $this->wps_sfw_get_component_name( $sfw_component );
-		$field_classes  = 'wps-sfw-setting-field wps-sfw-setting-field--' . sanitize_html_class( $type );
-		$input_classes  = ! empty( $sfw_component['class'] ) ? ' ' . $sfw_component['class'] : '';
-		$label_subtext  = ! empty( $sfw_component['subtitle'] ) ? $sfw_component['subtitle'] : '';
-		$control_hint   = ! empty( $sfw_component['description'] ) ? $sfw_component['description'] : '';
-		$control_label  = ! empty( $sfw_component['control_label'] ) ? $sfw_component['control_label'] : $control_hint;
-		$value          = isset( $sfw_component['value'] ) ? $sfw_component['value'] : '';
-		$attr_string    = $this->wps_sfw_get_component_attributes( $sfw_component );
-		$checked        = $this->wps_sfw_component_is_checked( $sfw_component );
-		$value_attr     = isset( $sfw_component['value'] ) && '' !== $sfw_component['value'] ? $sfw_component['value'] : 'on';
+		$type          = $sfw_component['type'];
+		$field_id      = isset( $sfw_component['id'] ) ? $sfw_component['id'] : '';
+		$field_name    = $this->wps_sfw_get_component_name( $sfw_component );
+		$field_classes = 'wps-sfw-setting-field wps-sfw-setting-field--' . sanitize_html_class( $type );
+		$input_classes = ! empty( $sfw_component['class'] ) ? ' ' . $sfw_component['class'] : '';
+		$label_subtext = ! empty( $sfw_component['subtitle'] ) ? $sfw_component['subtitle'] : '';
+		$control_hint  = ! empty( $sfw_component['description'] ) ? $sfw_component['description'] : '';
+		$control_label = ! empty( $sfw_component['control_label'] ) ? $sfw_component['control_label'] : $control_hint;
+		$value         = isset( $sfw_component['value'] ) ? $sfw_component['value'] : '';
+		$attr_string   = $this->wps_sfw_get_component_attributes( $sfw_component );
+		$checked       = $this->wps_sfw_component_is_checked( $sfw_component );
+		$value_attr    = isset( $sfw_component['value'] ) && '' !== $sfw_component['value'] ? $sfw_component['value'] : 'on';
 
 		if ( ! empty( $pro_group_tag ) ) {
 			$field_classes .= ' ' . $pro_group_tag;

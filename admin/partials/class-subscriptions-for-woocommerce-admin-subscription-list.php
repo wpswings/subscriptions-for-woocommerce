@@ -51,17 +51,17 @@ class Subscriptions_For_Woocommerce_Admin_Subscription_List extends WP_List_Tabl
 	public function get_columns() {
 
 		$columns = array(
-			'cb'                            => '<input type="checkbox" />',
-			'subscription_id'               => __( 'Subscription ID', 'subscriptions-for-woocommerce' ),
-			'parent_order_id'               => __( 'Parent Order ID', 'subscriptions-for-woocommerce' ),
-			'status'                        => __( 'Status', 'subscriptions-for-woocommerce' ),
-			'product_name'                  => __( 'Product Name', 'subscriptions-for-woocommerce' ),
-			'recurring_amount'              => __( 'Recurring Amount', 'subscriptions-for-woocommerce' ),
-			'payment_type'                  => __( 'Payment Method', 'subscriptions-for-woocommerce' ),
-			'user_name'                     => __( 'User Name', 'subscriptions-for-woocommerce' ),
-			'next_payment_date'             => __( 'Next Payment Date', 'subscriptions-for-woocommerce' ),
-			'renewal_day'                   => __( 'Renewal Day', 'subscriptions-for-woocommerce' ),
-			'subscriptions_expiry_date'     => __( 'Subscription Expiry Date', 'subscriptions-for-woocommerce' ),
+			'cb'                        => '<input type="checkbox" />',
+			'subscription_id'           => __( 'Subscription ID', 'subscriptions-for-woocommerce' ),
+			'parent_order_id'           => __( 'Parent Order ID', 'subscriptions-for-woocommerce' ),
+			'status'                    => __( 'Status', 'subscriptions-for-woocommerce' ),
+			'product_name'              => __( 'Product Name', 'subscriptions-for-woocommerce' ),
+			'recurring_amount'          => __( 'Recurring Amount', 'subscriptions-for-woocommerce' ),
+			'payment_type'              => __( 'Payment Method', 'subscriptions-for-woocommerce' ),
+			'user_name'                 => __( 'User Name', 'subscriptions-for-woocommerce' ),
+			'next_payment_date'         => __( 'Next Payment Date', 'subscriptions-for-woocommerce' ),
+			'renewal_day'               => __( 'Renewal Day', 'subscriptions-for-woocommerce' ),
+			'subscriptions_expiry_date' => __( 'Subscription Expiry Date', 'subscriptions-for-woocommerce' ),
 		);
 		return apply_filters( 'wps_sfw_column_subscription_table', $columns );
 	}
@@ -76,14 +76,14 @@ class Subscriptions_For_Woocommerce_Admin_Subscription_List extends WP_List_Tabl
 	public function wps_sfw_cancel_url( $subscription_id, $status ) {
 		$wps_link = add_query_arg(
 			array(
-				'wps_subscription_id'               => $subscription_id,
-				'wps_subscription_status_admin'     => $status,
-				'wps_sfw_cancel_nonce' => wp_create_nonce( $subscription_id . $status ),
+				'wps_subscription_id'           => $subscription_id,
+				'wps_subscription_status_admin' => $status,
+				'wps_sfw_cancel_nonce'          => wp_create_nonce( $subscription_id . $status ),
 
 			)
 		);
 		$wps_link = wp_nonce_url( $wps_link, $subscription_id . $status );
-		
+
 		$actions = array(
 			'wps_sfw_cancel' => '<a href="' . $wps_link . '">' . __( 'Cancel', 'subscriptions-for-woocommerce' ) . '</a>',
 		);
@@ -100,14 +100,14 @@ class Subscriptions_For_Woocommerce_Admin_Subscription_List extends WP_List_Tabl
 	public function wps_sfw_on_hold_url( $subscription_id, $status ) {
 		$wps_link = add_query_arg(
 			array(
-				'wps_subscription_id'               => $subscription_id,
-				'wps_subscription_status_admin_reactivate'     => $status,
-				'wps_sfw_pause_nonce' => wp_create_nonce( $subscription_id . $status ),
+				'wps_subscription_id'                      => $subscription_id,
+				'wps_subscription_status_admin_reactivate' => $status,
+				'wps_sfw_pause_nonce'                      => wp_create_nonce( $subscription_id . $status ),
 			)
 		);
 
 		$wps_link = wp_nonce_url( $wps_link, $subscription_id . $status );
-		$actions = array(
+		$actions  = array(
 			'wps_sfw_reactivate' => '<a href="' . $wps_link . '">' . __( 'Reactivate', 'subscriptions-for-woocommerce' ) . '</a>',
 		);
 		return $actions;
@@ -123,10 +123,10 @@ class Subscriptions_For_Woocommerce_Admin_Subscription_List extends WP_List_Tabl
 	public function column_default( $item, $column_name ) {
 		switch ( $column_name ) {
 			case 'subscription_id':
-				$actions = array();
-				$wps_sfw_status = array( 'active' );
+				$actions                = array();
+				$wps_sfw_status         = array( 'active' );
 				$wps_sfw_status_on_hold = array( 'on-hold' );
-				$wps_sfw_status = apply_filters( 'wps_sfw_status_array', $wps_sfw_status );
+				$wps_sfw_status         = apply_filters( 'wps_sfw_status_array', $wps_sfw_status );
 				if ( in_array( $item['status'], $wps_sfw_status ) ) {
 					$actions = $this->wps_sfw_cancel_url( $item['subscription_id'], $item['status'] );
 				}
@@ -230,8 +230,8 @@ class Subscriptions_For_Woocommerce_Admin_Subscription_List extends WP_List_Tabl
 	public function get_sortable_columns() {
 		$sortable_columns = array(
 			'subscription_id'   => array( 'subscription_id', false ),
-			'parent_order_id'  => array( 'parent_order_id', false ),
-			'status' => array( 'status', false ),
+			'parent_order_id'   => array( 'parent_order_id', false ),
+			'status'            => array( 'status', false ),
 			'next_payment_date' => array( 'next_payment_date', false ),
 		);
 		return $sortable_columns;
@@ -257,7 +257,7 @@ class Subscriptions_For_Woocommerce_Admin_Subscription_List extends WP_List_Tabl
 			usort( $data, array( $this, 'wps_sfw_usort_reorder' ) );
 		}
 		$total_items = $this->wps_total_count;
-		$this->items  = $data;
+		$this->items = $data;
 		$this->set_pagination_args(
 			array(
 				'total_items' => $total_items,
@@ -324,10 +324,10 @@ class Subscriptions_For_Woocommerce_Admin_Subscription_List extends WP_List_Tabl
 		$offset       = ( $current_page - 1 ) * $per_page;
 		$search_term  = isset( $_REQUEST['s'] ) ? sanitize_text_field( wp_unslash( $_REQUEST['s'] ) ) : '';
 
-		$is_hpos = OrderUtil::custom_orders_table_usage_is_enabled();
-		$table      = $is_hpos ? $wpdb->prefix . 'wc_orders' : $wpdb->prefix . 'posts';
-		$meta_table = $is_hpos ? $wpdb->prefix . 'wc_orders_meta' : $wpdb->prefix . 'postmeta';
-		$id_field   = $is_hpos ? 'id' : 'ID';
+		$is_hpos        = OrderUtil::custom_orders_table_usage_is_enabled();
+		$table          = $is_hpos ? $wpdb->prefix . 'wc_orders' : $wpdb->prefix . 'posts';
+		$meta_table     = $is_hpos ? $wpdb->prefix . 'wc_orders_meta' : $wpdb->prefix . 'postmeta';
+		$id_field       = $is_hpos ? 'id' : 'ID';
 		$order_id_field = $is_hpos ? 'order_id' : 'post_id';
 
 		// Exclude subscriptions whose parent order no longer exists.
@@ -346,7 +346,7 @@ class Subscriptions_For_Woocommerce_Admin_Subscription_List extends WP_List_Tabl
 			}
 		}
 
-		$where = '1=1';
+		$where       = '1=1';
 		$search_join = '';
 
 		$where .= $is_hpos ? " AND {$table}.type = 'wps_subscriptions'" : " AND {$table}.post_type = 'wps_subscriptions'";
@@ -356,7 +356,7 @@ class Subscriptions_For_Woocommerce_Admin_Subscription_List extends WP_List_Tabl
 		if ( ! empty( $status_filter ) ) {
 			// Always append join to avoid overwriting by search join.
 			$search_join .= " LEFT JOIN {$meta_table} AS meta_status ON meta_status.{$order_id_field} = {$table}.{$id_field} ";
-			$where .= $wpdb->prepare(
+			$where       .= $wpdb->prepare(
 				" AND ( meta_status.meta_key = 'wps_subscription_status' AND meta_status.meta_value = %s ) ",
 				$status_filter
 			);
@@ -379,9 +379,9 @@ class Subscriptions_For_Woocommerce_Admin_Subscription_List extends WP_List_Tabl
 					$user = get_user_by( 'login', $search_term );
 				}
 				if ( $user ) {
-					$user_id = $user->ID;
+					$user_id      = $user->ID;
 					$search_join .= " LEFT JOIN {$meta_table} AS meta_search_user ON meta_search_user.{$order_id_field} = {$table}.{$id_field}";
-					$where .= $wpdb->prepare(
+					$where       .= $wpdb->prepare(
 						" AND (meta_search_user.meta_key = 'wps_customer_id' AND meta_search_user.meta_value LIKE %s)",
 						'%' . $wpdb->esc_like( $user_id ) . '%'
 					);
@@ -493,10 +493,10 @@ class Subscriptions_For_Woocommerce_Admin_Subscription_List extends WP_List_Tabl
 				$susbcription = $is_hpos ? new WPS_Subscription( $id ) : wc_get_order( $id );
 				if ( $susbcription ) {
 					$wps_recurring_total = $susbcription->get_total();
-					$wps_curr_args = array( 'currency' => $susbcription->get_currency() );
+					$wps_curr_args       = array( 'currency' => $susbcription->get_currency() );
 				}
 
-				$wps_recurring_total = wc_price( $wps_recurring_total, $wps_curr_args );
+				$wps_recurring_total   = wc_price( $wps_recurring_total, $wps_curr_args );
 				$wps_next_payment_date = wps_sfw_get_meta_data( $id, 'wps_next_payment_date', true );
 				$wps_susbcription_end  = wps_sfw_get_meta_data( $id, 'wps_susbcription_end', true );
 				if ( $wps_next_payment_date === $wps_susbcription_end ) {
@@ -516,10 +516,10 @@ class Subscriptions_For_Woocommerce_Admin_Subscription_List extends WP_List_Tabl
 				$wps_renewal_day = apply_filters( 'wps_sfw_renewal_day_column_html', $wps_renewal_day, $id, $wps_next_payment_ts );
 
 				$wps_customer_id = wps_sfw_get_meta_data( $id, 'wps_customer_id', true );
-				$user = get_user_by( 'id', $wps_customer_id );
-				$parent_order = wc_get_order( $parent_order_id );
-				$payment_type = $parent_order ? $parent_order->get_payment_method_title() : '';
-				$user_nicename = isset( $user->user_login ) ? $user->user_login : '';
+				$user            = get_user_by( 'id', $wps_customer_id );
+				$parent_order    = wc_get_order( $parent_order_id );
+				$payment_type    = $parent_order ? $parent_order->get_payment_method_title() : '';
+				$user_nicename   = isset( $user->user_login ) ? $user->user_login : '';
 
 				$wps_subscriptions_data[] = array(
 					'subscription_id'           => $id,
@@ -646,7 +646,7 @@ class Subscriptions_For_Woocommerce_Admin_Subscription_List extends WP_List_Tabl
 	}
 }
 if ( isset( $_GET['wps_subscription_view_renewal_order'] ) && isset( $_GET['wps_subscription_id'] ) && isset( $_GET['_wpnonce'] ) && ! empty( $_GET['_wpnonce'] ) && defined( 'WOOCOMMERCE_SUBSCRIPTIONS_PRO_DIR_PATH' ) ) {
-	$wps_status   = sanitize_text_field( wp_unslash( $_GET['wps_subscription_view_renewal_order'] ) );
+	$wps_status      = sanitize_text_field( wp_unslash( $_GET['wps_subscription_view_renewal_order'] ) );
 	$subscription_id = sanitize_text_field( wp_unslash( $_GET['wps_subscription_id'] ) );
 	if ( wps_sfw_check_valid_subscription( $subscription_id ) ) {
 		global $wps_subscription_id;

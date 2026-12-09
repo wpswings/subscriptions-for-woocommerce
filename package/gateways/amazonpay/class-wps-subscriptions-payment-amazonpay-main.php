@@ -59,12 +59,12 @@ if ( ! class_exists( 'Wps_Subscriptions_Payment_Amazonpay_Main' ) ) {
 				if ( 0 == $wps_recurring_total ) {
 
 					foreach ( WC()->cart->get_cart() as $cart_item ) {
-						$product_id = $cart_item['product_id'];
+						$product_id       = $cart_item['product_id'];
 						$_wps_sfw_product = wps_sfw_get_meta_data( $product_id, '_wps_sfw_product', true );
 
 						if ( 'yes' == $_wps_sfw_product ) {
 							$wps_sfw_subscription_initial_signup_price = wps_sfw_get_meta_data( $product_id, 'wps_sfw_subscription_initial_signup_price', true );
-							$wps_sfw_subscription_free_trial_number = wps_sfw_get_meta_data( $product_id, 'wps_sfw_subscription_free_trial_number', true );
+							$wps_sfw_subscription_free_trial_number    = wps_sfw_get_meta_data( $product_id, 'wps_sfw_subscription_free_trial_number', true );
 							if ( 0 == $wps_recurring_total && empty( $wps_sfw_subscription_initial_signup_price ) && $wps_sfw_subscription_free_trial_number > 0 ) {
 								$error = true;
 							}
@@ -74,7 +74,7 @@ if ( ! class_exists( 'Wps_Subscriptions_Payment_Amazonpay_Main' ) ) {
 			}
 
 			if ( $error ) {
-				 wc_add_notice( __( 'Amazon pay will not work for subscription if your order total is 0. Choose Another Payment Method ', 'subscriptions-for-woocommerce' ), 'error' );
+				wc_add_notice( __( 'Amazon pay will not work for subscription if your order total is 0. Choose Another Payment Method ', 'subscriptions-for-woocommerce' ), 'error' );
 			}
 		}
 
@@ -87,9 +87,9 @@ if ( ! class_exists( 'Wps_Subscriptions_Payment_Amazonpay_Main' ) ) {
 		 * @return void
 		 */
 		public function wps_sfw_propagate_status_update_to_related_callback( $_order, $charge_permission_id, $charge_permission_status ) {
-			$order = $_order;
-			$order_id = $order->get_id();
-			$parent_order = $order;
+			$order               = $_order;
+			$order_id            = $order->get_id();
+			$parent_order        = $order;
 			$wps_subscription_id = wps_sfw_get_meta_data( $order_id, 'wps_subscription_id', true );
 			if ( wps_sfw_check_valid_subscription( $wps_subscription_id ) ) {
 
@@ -139,7 +139,7 @@ if ( ! class_exists( 'Wps_Subscriptions_Payment_Amazonpay_Main' ) ) {
 		 */
 		public function wps_recurring_checkout_session_update( $payload, $checkout_session_id, $order, $doing_classic_payment ) {
 
-			$order_id = $order->get_id();
+			$order_id            = $order->get_id();
 			$wps_subscription_id = wps_sfw_get_meta_data( $order_id, 'wps_subscription_id', true );
 			if ( wps_sfw_check_valid_subscription( $wps_subscription_id ) ) {
 
@@ -165,11 +165,11 @@ if ( ! class_exists( 'Wps_Subscriptions_Payment_Amazonpay_Main' ) ) {
 				}
 
 				$wps_sfw_subscription_interval = wps_sfw_get_meta_data( $wps_subscription_id, 'wps_sfw_subscription_interval', true );
-				$wps_sfw_subscription_number = wps_sfw_get_meta_data( $wps_subscription_id, 'wps_sfw_subscription_number', true );
+				$wps_sfw_subscription_number   = wps_sfw_get_meta_data( $wps_subscription_id, 'wps_sfw_subscription_number', true );
 
 				$wps_sfw_subscription_interval = ucfirst( $wps_sfw_subscription_interval );
 
-				$settings = WC_Amazon_Payments_Advanced_API::get_settings();
+				$settings     = WC_Amazon_Payments_Advanced_API::get_settings();
 				$redirect_url = null;
 				if ( is_null( $redirect_url ) ) {
 					if ( function_exists( 'is_checkout_pay_page' ) && is_checkout_pay_page() ) {
@@ -188,7 +188,7 @@ if ( ! class_exists( 'Wps_Subscriptions_Payment_Amazonpay_Main' ) ) {
 				foreach ( WC()->cart->get_cart() as $cart_item ) {
 					$wps_recurring_total += $cart_item['line_total'] + $cart_item['line_tax'];
 				}
-				$check_shipping = get_option( 'wsp_allow_shipping_subscription', '' );
+				$check_shipping      = get_option( 'wsp_allow_shipping_subscription', '' );
 				$wps_shipping_charge = 0;
 				if ( 'on' === $check_shipping && apply_filters( 'wsp_sfw_check_pro_plugin', false ) ) {
 					$order_shipping = $order->get_items( 'shipping' );
@@ -210,40 +210,40 @@ if ( ! class_exists( 'Wps_Subscriptions_Payment_Amazonpay_Main' ) ) {
 				$wps_recurring_total = wc_format_decimal( $wps_recurring_total, '' );
 
 				$payload = array(
-					'storeId' => $settings['store_id'],
-					'platformId' => 'A1BVJDFFHQ7US4',
-					'webCheckoutDetails' => array(
-						'checkoutMode' => 'ProcessOrder',
+					'storeId'              => $settings['store_id'],
+					'platformId'           => 'A1BVJDFFHQ7US4',
+					'webCheckoutDetails'   => array(
+						'checkoutMode'            => 'ProcessOrder',
 						'checkoutResultReturnUrl' => site_url() . '/checkout/order-pay/' . $order_id . '/?pay_for_order=true&key=' . $order->get_order_key() . '&amazon_payments_advanced=true&amazon_return_classic=1',
 					),
 					'chargePermissionType' => 'Recurring',
-					'recurringMetadata' => array(
+					'recurringMetadata'    => array(
 						'frequency' => array(
-							'unit' => $wps_sfw_subscription_interval,
+							'unit'  => $wps_sfw_subscription_interval,
 							'value' => $wps_sfw_subscription_number,
 						),
 
-						'amount' => array(
-							'amount' => $wps_recurring_total,
+						'amount'    => array(
+							'amount'       => $wps_recurring_total,
 							'currencyCode' => 'USD',
 						),
 
 					),
 
-					'paymentDetails' => array(
-						'paymentIntent' => 'AuthorizeWithCapture',
+					'paymentDetails'       => array(
+						'paymentIntent'                 => 'AuthorizeWithCapture',
 						'canHandlePendingAuthorization' => '',
-						'chargeAmount' => array(
-							'amount' => $wps_recurring_total,
+						'chargeAmount'                  => array(
+							'amount'       => $wps_recurring_total,
 							'currencyCode' => 'USD',
 						),
 
 					),
 
-					'merchantMetadata' => array(
+					'merchantMetadata'     => array(
 						'merchantReferenceId' => $order_id,
-						'customInformation' => 'Created by WC_Gateway_Amazon_Pay/2.4.1 (Platform=WooCommerce/7.8.1)',
-						'merchantStoreName' => $site_name,
+						'customInformation'   => 'Created by WC_Gateway_Amazon_Pay/2.4.1 (Platform=WooCommerce/7.8.1)',
+						'merchantStoreName'   => $site_name,
 					),
 				);
 				return $payload;
@@ -260,7 +260,7 @@ if ( ! class_exists( 'Wps_Subscriptions_Payment_Amazonpay_Main' ) ) {
 		 * @param object   $response Response from the API.
 		 */
 		public function wps_sfw_copy_meta_to_sub( $order, $response ) {
-			$order_id = $order->get_id();
+			$order_id            = $order->get_id();
 			$wps_subscription_id = wps_sfw_get_meta_data( $order_id, 'wps_subscription_id', true );
 			if ( wps_sfw_check_valid_subscription( $wps_subscription_id ) ) {
 
@@ -312,7 +312,7 @@ if ( ! class_exists( 'Wps_Subscriptions_Payment_Amazonpay_Main' ) ) {
 		public function wps_sfw_cancel_amazon_pay_subscription( $wps_subscription_id, $status ) {
 
 			if ( OrderUtil::custom_orders_table_usage_is_enabled() ) {
-				$subscription = new WPS_Subscription( $wps_subscription_id );
+				$subscription       = new WPS_Subscription( $wps_subscription_id );
 				$wps_payment_method = $subscription->get_payment_method();
 			} else {
 				$wps_payment_method = get_post_meta( $wps_subscription_id, '_payment_method', true );
@@ -340,10 +340,10 @@ if ( ! class_exists( 'Wps_Subscriptions_Payment_Amazonpay_Main' ) ) {
 					return;
 				}
 
-				$perm_status = wc_apa()->get_gateway()->get_cached_charge_permission_status( $renewal_order, true );
-				$currency = wc_apa_get_order_prop( $renewal_order, 'order_currency' );
-				$order_id        = $renewal_order->get_id();
-				$can_do_async         = ( 'async' === WC_Amazon_Payments_Advanced_API::get_settings( 'authorization_mode' ) );
+				$perm_status  = wc_apa()->get_gateway()->get_cached_charge_permission_status( $renewal_order, true );
+				$currency     = wc_apa_get_order_prop( $renewal_order, 'order_currency' );
+				$order_id     = $renewal_order->get_id();
+				$can_do_async = ( 'async' === WC_Amazon_Payments_Advanced_API::get_settings( 'authorization_mode' ) );
 
 				$charge_permission_id = wps_sfw_get_meta_data( $subscription_id, 'amazon_charge_permission_id', true );
 
