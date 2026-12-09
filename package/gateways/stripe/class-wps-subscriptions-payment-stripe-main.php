@@ -65,7 +65,7 @@ if ( ! class_exists( 'Wps_Subscriptions_Payment_Stripe_Main' ) ) {
 					array( 'Version' => 'Version' ),
 					'plugin'
 				);
-				$version = isset( $plugin_data['Version'] ) ? $plugin_data['Version'] : null;
+				$version     = isset( $plugin_data['Version'] ) ? $plugin_data['Version'] : null;
 			}
 			if ( $version ) {
 				if ( version_compare( $version, '9.6.0', '>=' ) ) {
@@ -103,12 +103,12 @@ if ( ! class_exists( 'Wps_Subscriptions_Payment_Stripe_Main' ) ) {
 		public function wps_sfw_cancel_stripe_subscription( $wps_subscription_id, $status ) {
 
 			if ( OrderUtil::custom_orders_table_usage_is_enabled() ) {
-				$subscription = new WPS_Subscription( $wps_subscription_id );
+				$subscription       = new WPS_Subscription( $wps_subscription_id );
 				$wps_payment_method = $subscription->get_payment_method();
 			} else {
 				$wps_payment_method = get_post_meta( $wps_subscription_id, '_payment_method', true );
 			}
-			
+
 			if ( 'stripe' == $wps_payment_method && 'Cancel' == $status ) {
 				wps_sfw_send_email_for_cancel_susbcription( $wps_subscription_id );
 				wps_sfw_update_meta_data( $wps_subscription_id, 'wps_subscription_status', 'cancelled' );
@@ -567,7 +567,7 @@ if ( ! class_exists( 'Wps_Subscriptions_Payment_Stripe_Main' ) ) {
 
 			$order_id = $order->get_id();
 
-			$is_renewal      = 'yes' === wps_sfw_get_meta_data( $order_id, 'wps_sfw_renewal_order', true );
+			$is_renewal       = 'yes' === wps_sfw_get_meta_data( $order_id, 'wps_sfw_renewal_order', true );
 			$has_subscription = function_exists( 'wps_sfw_order_has_subscription' ) && wps_sfw_order_has_subscription( $order_id );
 
 			$is_parent_order = $has_subscription && ! $is_renewal;
@@ -665,8 +665,8 @@ if ( ! class_exists( 'Wps_Subscriptions_Payment_Stripe_Main' ) ) {
 		/**
 		 * Force stripe to Save payment information to my account for future purchases.
 		 *
-		 * @param bool  $force_save_source Should we force save payment source.
-		 * @param int   $order_id Order ID.
+		 * @param bool $force_save_source Should we force save payment source.
+		 * @param int  $order_id Order ID.
 		 */
 		public function wps_sfw_wc_stripe_force_save_source_new( $force_save_source, $order_id ) {
 			if ( wps_sfw_is_cart_has_subscription_product() || ( $order_id && wps_sfw_order_has_subscription( $order_id ) ) ) {

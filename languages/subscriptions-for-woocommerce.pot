@@ -1,8 +1,8 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: Subscriptions For WooCommerce 2.1.0\n"
-"POT-Creation-Date: 2026-11-19 13:34+0530\n"
+"Project-Id-Version: Subscriptions For WooCommerce 2.1.3\n"
+"POT-Creation-Date: 2026-12-03 16:36+0530\n"
 "PO-Revision-Date: 2023-10-03 13:22+0530\n"
 "Last-Translator: \n"
 "Language-Team: Wp Swings\n"
@@ -114,7 +114,7 @@ msgid "Subscriptions For WooCommerce"
 msgstr ""
 
 #: admin/class-subscriptions-for-woocommerce-admin.php:501
-#: admin/class-subscriptions-for-woocommerce-admin.php:1654
+#: admin/class-subscriptions-for-woocommerce-admin.php:1653
 msgid "Master Control"
 msgstr ""
 
@@ -142,22 +142,22 @@ msgstr ""
 
 #: admin/class-subscriptions-for-woocommerce-admin.php:514
 #: admin/class-subscriptions-for-woocommerce-admin.php:674
-#: admin/class-subscriptions-for-woocommerce-admin.php:1666
+#: admin/class-subscriptions-for-woocommerce-admin.php:1665
 #: admin/partials/subscriptions-for-woocommerce-welcome.php:54
 #: admin/partials/wps-subscriptions-ai-settings.php:55
-#: includes/class-subscriptions-for-woocommerce.php:1926
-#: includes/class-subscriptions-for-woocommerce.php:1957
+#: includes/class-subscriptions-for-woocommerce.php:1924
+#: includes/class-subscriptions-for-woocommerce.php:1955
 msgid "Enabled"
 msgstr ""
 
 #: admin/class-subscriptions-for-woocommerce-admin.php:515
 #: admin/class-subscriptions-for-woocommerce-admin.php:675
-#: admin/class-subscriptions-for-woocommerce-admin.php:1667
+#: admin/class-subscriptions-for-woocommerce-admin.php:1666
 #: admin/partials/membership/access-rules-card.php:179
 #: admin/partials/subscriptions-for-woocommerce-welcome.php:55
 #: admin/partials/wps-subscriptions-ai-settings.php:55
-#: includes/class-subscriptions-for-woocommerce.php:1928
-#: includes/class-subscriptions-for-woocommerce.php:1959
+#: includes/class-subscriptions-for-woocommerce.php:1926
+#: includes/class-subscriptions-for-woocommerce.php:1957
 msgid "Disabled"
 msgstr ""
 
@@ -170,12 +170,12 @@ msgid "All recurring orders are paused until you enable the plugin again."
 msgstr ""
 
 #: admin/class-subscriptions-for-woocommerce-admin.php:522
-#: admin/class-subscriptions-for-woocommerce-admin.php:1674
+#: admin/class-subscriptions-for-woocommerce-admin.php:1673
 msgid "Storefront Labels"
 msgstr ""
 
 #: admin/class-subscriptions-for-woocommerce-admin.php:523
-#: admin/class-subscriptions-for-woocommerce-admin.php:1675
+#: admin/class-subscriptions-for-woocommerce-admin.php:1674
 msgid "Button Text"
 msgstr ""
 
@@ -352,8 +352,8 @@ msgstr ""
 
 #: admin/class-subscriptions-for-woocommerce-admin.php:637
 #: admin/class-subscriptions-for-woocommerce-admin.php:656
-#: admin/class-subscriptions-for-woocommerce-admin.php:1710
-#: includes/class-subscriptions-for-woocommerce.php:1991
+#: admin/class-subscriptions-for-woocommerce-admin.php:1709
+#: includes/class-subscriptions-for-woocommerce.php:1989
 msgid "Save Settings"
 msgstr ""
 
@@ -436,34 +436,34 @@ msgid "Subscription Settings"
 msgstr ""
 
 #: admin/class-subscriptions-for-woocommerce-admin.php:958
-#: admin/class-subscriptions-for-woocommerce-admin.php:1833
+#: admin/class-subscriptions-for-woocommerce-admin.php:1832
 msgid "Subscriptions Per Interval"
 msgstr ""
 
 #: admin/class-subscriptions-for-woocommerce-admin.php:960
-#: admin/class-subscriptions-for-woocommerce-admin.php:1835
+#: admin/class-subscriptions-for-woocommerce-admin.php:1834
 msgid "Enter subscription interval"
 msgstr ""
 
 #: admin/class-subscriptions-for-woocommerce-admin.php:967
-#: admin/class-subscriptions-for-woocommerce-admin.php:1842
+#: admin/class-subscriptions-for-woocommerce-admin.php:1841
 msgid ""
 "Choose the subscriptions time interval for the product \"for example 10 "
 "days\""
 msgstr ""
 
 #: admin/class-subscriptions-for-woocommerce-admin.php:973
-#: admin/class-subscriptions-for-woocommerce-admin.php:1848
+#: admin/class-subscriptions-for-woocommerce-admin.php:1847
 msgid "Subscriptions Expiry Interval"
 msgstr ""
 
 #: admin/class-subscriptions-for-woocommerce-admin.php:975
-#: admin/class-subscriptions-for-woocommerce-admin.php:1850
+#: admin/class-subscriptions-for-woocommerce-admin.php:1849
 msgid "Enter subscription expiry"
 msgstr ""
 
 #: admin/class-subscriptions-for-woocommerce-admin.php:982
-#: admin/class-subscriptions-for-woocommerce-admin.php:1857
+#: admin/class-subscriptions-for-woocommerce-admin.php:1856
 msgid ""
 "Choose the subscriptions expiry time interval for the product \"leave empty "
 "for unlimited\""
@@ -474,8 +474,6 @@ msgid "Initial Signup fee"
 msgstr ""
 
 #: admin/class-subscriptions-for-woocommerce-admin.php:990
-#: node_modules/prettier/plugins/acorn.js:3
-#: node_modules/terser/dist/bundle.min.js:1
 msgid "("
 msgstr ""
 
@@ -506,261 +504,261 @@ msgstr ""
 msgid "Attach LearnPress Courses"
 msgstr ""
 
-#: admin/class-subscriptions-for-woocommerce-admin.php:1448
+#: admin/class-subscriptions-for-woocommerce-admin.php:1447
 msgid "Verification Successful"
 msgstr ""
 
-#: admin/class-subscriptions-for-woocommerce-admin.php:1590
+#: admin/class-subscriptions-for-woocommerce-admin.php:1589
 msgid "NEW"
 msgstr ""
 
-#: admin/class-subscriptions-for-woocommerce-admin.php:1594
+#: admin/class-subscriptions-for-woocommerce-admin.php:1593
 msgid "Membership is now built into Subscriptions for WooCommerce"
 msgstr ""
 
-#: admin/class-subscriptions-for-woocommerce-admin.php:1597
+#: admin/class-subscriptions-for-woocommerce-admin.php:1596
 msgid ""
 "Create membership plans, manage members, and restrict content right from "
 "your subscriptions dashboard."
 msgstr ""
 
-#: admin/class-subscriptions-for-woocommerce-admin.php:1601
+#: admin/class-subscriptions-for-woocommerce-admin.php:1600
 #: admin/membership/class-wps-membership-plans-admin.php:81
 msgid "Manage Membership"
 msgstr ""
 
-#: admin/class-subscriptions-for-woocommerce-admin.php:1604
-#: admin/partials/subscriptions-for-woocommerce-admin-dashboard.php:166
+#: admin/class-subscriptions-for-woocommerce-admin.php:1603
+#: admin/partials/subscriptions-for-woocommerce-admin-dashboard.php:169
 msgid "Dismiss"
 msgstr ""
 
-#: admin/class-subscriptions-for-woocommerce-admin.php:1655
+#: admin/class-subscriptions-for-woocommerce-admin.php:1654
 msgid "Subscription Box Status"
 msgstr ""
 
-#: admin/class-subscriptions-for-woocommerce-admin.php:1656
+#: admin/class-subscriptions-for-woocommerce-admin.php:1655
 msgid ""
 "Enable bundled subscription-box products and control their storefront "
 "behavior."
 msgstr ""
 
-#: admin/class-subscriptions-for-woocommerce-admin.php:1659
+#: admin/class-subscriptions-for-woocommerce-admin.php:1658
 msgid "Enable Subscription Box Feature"
 msgstr ""
 
-#: admin/class-subscriptions-for-woocommerce-admin.php:1661
+#: admin/class-subscriptions-for-woocommerce-admin.php:1660
 msgid "Enable this to Create and Sell Subscription Box"
 msgstr ""
 
-#: admin/class-subscriptions-for-woocommerce-admin.php:1662
+#: admin/class-subscriptions-for-woocommerce-admin.php:1661
 msgid ""
 "Turn this on to create subscription-box products and sell curated recurring "
 "bundles."
 msgstr ""
 
-#: admin/class-subscriptions-for-woocommerce-admin.php:1668
+#: admin/class-subscriptions-for-woocommerce-admin.php:1667
 msgid ""
 "Subscription box products can now be configured and sold in your catalog."
 msgstr ""
 
-#: admin/class-subscriptions-for-woocommerce-admin.php:1669
+#: admin/class-subscriptions-for-woocommerce-admin.php:1668
 msgid ""
 "Subscription box controls remain unavailable until this feature is enabled."
 msgstr ""
 
-#: admin/class-subscriptions-for-woocommerce-admin.php:1676
+#: admin/class-subscriptions-for-woocommerce-admin.php:1675
 msgid ""
 "Control the copy customers see when purchasing subscription-box products."
 msgstr ""
 
-#: admin/class-subscriptions-for-woocommerce-admin.php:1679
+#: admin/class-subscriptions-for-woocommerce-admin.php:1678
 msgid "Add To Cart Text For Subscription Box"
 msgstr ""
 
-#: admin/class-subscriptions-for-woocommerce-admin.php:1681
+#: admin/class-subscriptions-for-woocommerce-admin.php:1680
 msgid ""
 "Use this option to change add to cart button text For Subscription Box "
 "Product."
 msgstr ""
 
-#: admin/class-subscriptions-for-woocommerce-admin.php:1682
+#: admin/class-subscriptions-for-woocommerce-admin.php:1681
 msgid ""
 "Shown on subscription-box product pages in place of the default add to cart "
 "label."
 msgstr ""
 
-#: admin/class-subscriptions-for-woocommerce-admin.php:1686
+#: admin/class-subscriptions-for-woocommerce-admin.php:1685
 msgid "Subscription Box Add to cart button text"
 msgstr ""
 
-#: admin/class-subscriptions-for-woocommerce-admin.php:1689
+#: admin/class-subscriptions-for-woocommerce-admin.php:1688
 msgid "Place Order Text For Subscription Box"
 msgstr ""
 
-#: admin/class-subscriptions-for-woocommerce-admin.php:1691
+#: admin/class-subscriptions-for-woocommerce-admin.php:1690
 msgid ""
 "Use this option to change place order button text For Subscription Box "
 "Product."
 msgstr ""
 
-#: admin/class-subscriptions-for-woocommerce-admin.php:1692
+#: admin/class-subscriptions-for-woocommerce-admin.php:1691
 msgid "Shown on checkout when the cart contains a subscription-box item."
 msgstr ""
 
-#: admin/class-subscriptions-for-woocommerce-admin.php:1696
+#: admin/class-subscriptions-for-woocommerce-admin.php:1695
 msgid "Subscription Box Place order button text"
 msgstr ""
 
-#: admin/class-subscriptions-for-woocommerce-admin.php:1700
+#: admin/class-subscriptions-for-woocommerce-admin.php:1699
 msgid "To Create Multiple Subscription Box Feature Need Use Pro Version"
 msgstr ""
 
-#: admin/class-subscriptions-for-woocommerce-admin.php:1739
-#: admin/partials/subscriptions-for-woocommerce-admin-dashboard.php:82
-#: includes/class-subscriptions-for-woocommerce.php:1451
+#: admin/class-subscriptions-for-woocommerce-admin.php:1738
+#: admin/partials/subscriptions-for-woocommerce-admin-dashboard.php:85
+#: includes/class-subscriptions-for-woocommerce.php:1449
 msgid "Subscription Box"
 msgstr ""
 
-#: admin/class-subscriptions-for-woocommerce-admin.php:1758
+#: admin/class-subscriptions-for-woocommerce-admin.php:1757
 msgid "Subscription Box Settings"
 msgstr ""
 
-#: admin/class-subscriptions-for-woocommerce-admin.php:1817
+#: admin/class-subscriptions-for-woocommerce-admin.php:1816
 msgid "Subscriptions Setting For Box"
 msgstr ""
 
-#: admin/class-subscriptions-for-woocommerce-admin.php:1822
+#: admin/class-subscriptions-for-woocommerce-admin.php:1821
 msgid "Subscriptions Box Price"
 msgstr ""
 
-#: admin/class-subscriptions-for-woocommerce-admin.php:1824
+#: admin/class-subscriptions-for-woocommerce-admin.php:1823
 msgid "Enter subscription Box price"
 msgstr ""
 
-#: admin/class-subscriptions-for-woocommerce-admin.php:1828
+#: admin/class-subscriptions-for-woocommerce-admin.php:1827
 msgid "Manage subscription box Price through all selected products"
 msgstr ""
 
-#: admin/class-subscriptions-for-woocommerce-admin.php:1864
+#: admin/class-subscriptions-for-woocommerce-admin.php:1863
 msgid "Setup For Subscription Box"
 msgstr ""
 
-#: admin/class-subscriptions-for-woocommerce-admin.php:1944
+#: admin/class-subscriptions-for-woocommerce-admin.php:1943
 msgid "Box Step Label"
 msgstr ""
 
-#: admin/class-subscriptions-for-woocommerce-admin.php:1949
+#: admin/class-subscriptions-for-woocommerce-admin.php:1948
 msgid "Enter step label"
 msgstr ""
 
-#: admin/class-subscriptions-for-woocommerce-admin.php:1954
+#: admin/class-subscriptions-for-woocommerce-admin.php:1953
 msgid "Apply Subscription Box To"
 msgstr ""
 
-#: admin/class-subscriptions-for-woocommerce-admin.php:1960
+#: admin/class-subscriptions-for-woocommerce-admin.php:1959
 msgid "Specific Products"
 msgstr ""
 
-#: admin/class-subscriptions-for-woocommerce-admin.php:1963
+#: admin/class-subscriptions-for-woocommerce-admin.php:1962
 msgid "Specific Categories"
 msgstr ""
 
-#: admin/class-subscriptions-for-woocommerce-admin.php:1970
+#: admin/class-subscriptions-for-woocommerce-admin.php:1969
 msgid "Select Products"
 msgstr ""
 
-#: admin/class-subscriptions-for-woocommerce-admin.php:1977
+#: admin/class-subscriptions-for-woocommerce-admin.php:1976
 msgid "Search for a product…"
 msgstr ""
 
-#: admin/class-subscriptions-for-woocommerce-admin.php:1985
+#: admin/class-subscriptions-for-woocommerce-admin.php:1984
 msgid "Select Categories"
 msgstr ""
 
-#: admin/class-subscriptions-for-woocommerce-admin.php:1992
+#: admin/class-subscriptions-for-woocommerce-admin.php:1991
 msgid "Search for categories…"
 msgstr ""
 
-#: admin/class-subscriptions-for-woocommerce-admin.php:2000
+#: admin/class-subscriptions-for-woocommerce-admin.php:1999
 msgid "Minimum Number of Product Allow in this step"
 msgstr ""
 
-#: admin/class-subscriptions-for-woocommerce-admin.php:2002
+#: admin/class-subscriptions-for-woocommerce-admin.php:2001
 msgid "Enter minimum number"
 msgstr ""
 
-#: admin/class-subscriptions-for-woocommerce-admin.php:2006
+#: admin/class-subscriptions-for-woocommerce-admin.php:2005
 msgid "Maximum Number of Product Allow in this step"
 msgstr ""
 
-#: admin/class-subscriptions-for-woocommerce-admin.php:2008
+#: admin/class-subscriptions-for-woocommerce-admin.php:2007
 msgid "Enter maximum number"
 msgstr ""
 
-#: admin/class-subscriptions-for-woocommerce-admin.php:2020
+#: admin/class-subscriptions-for-woocommerce-admin.php:2019
 msgid "Add Step"
 msgstr ""
 
-#: admin/class-subscriptions-for-woocommerce-admin.php:2034
-#: admin/partials/subscriptions-for-woocommerce-admin-dashboard.php:266
+#: admin/class-subscriptions-for-woocommerce-admin.php:2033
+#: admin/partials/subscriptions-for-woocommerce-admin-dashboard.php:269
 msgid "Upgrade To Subscription For WooCommerce Pro"
 msgstr ""
 
-#: admin/class-subscriptions-for-woocommerce-admin.php:2051
-#: admin/partials/subscriptions-for-woocommerce-admin-dashboard.php:276
+#: admin/class-subscriptions-for-woocommerce-admin.php:2050
+#: admin/partials/subscriptions-for-woocommerce-admin-dashboard.php:279
 msgid ""
 "Subscriptions for WooCommerce Pro plugin add a recurring business model to "
 "your online store, allowing you to provide subscription-based products & "
 "services with simple and variable options"
 msgstr ""
 
-#: admin/class-subscriptions-for-woocommerce-admin.php:2061
-#: admin/partials/subscriptions-for-woocommerce-admin-dashboard.php:91
-#: admin/partials/subscriptions-for-woocommerce-admin-dashboard.php:283
+#: admin/class-subscriptions-for-woocommerce-admin.php:2060
+#: admin/partials/subscriptions-for-woocommerce-admin-dashboard.php:94
+#: admin/partials/subscriptions-for-woocommerce-admin-dashboard.php:286
 msgid "Upgrade"
 msgstr ""
 
-#: admin/class-subscriptions-for-woocommerce-admin.php:2262
+#: admin/class-subscriptions-for-woocommerce-admin.php:2261
 msgid "Subscription And Renewal Supported"
 msgstr ""
 
-#: admin/class-subscriptions-for-woocommerce-admin.php:2284
-#: admin/class-subscriptions-for-woocommerce-admin.php:2289
-#: includes/class-subscriptions-for-woocommerce.php:1592
-#: includes/class-subscriptions-for-woocommerce.php:1595
-#: includes/class-subscriptions-for-woocommerce.php:1598
+#: admin/class-subscriptions-for-woocommerce-admin.php:2283
+#: admin/class-subscriptions-for-woocommerce-admin.php:2288
+#: includes/class-subscriptions-for-woocommerce.php:1590
+#: includes/class-subscriptions-for-woocommerce.php:1593
+#: includes/class-subscriptions-for-woocommerce.php:1596
 msgid "Yes"
 msgstr ""
 
-#: admin/class-subscriptions-for-woocommerce-admin.php:2286
-#: admin/class-subscriptions-for-woocommerce-admin.php:2291
-#: includes/class-subscriptions-for-woocommerce.php:1592
-#: includes/class-subscriptions-for-woocommerce.php:1595
-#: includes/class-subscriptions-for-woocommerce.php:1598
+#: admin/class-subscriptions-for-woocommerce-admin.php:2285
+#: admin/class-subscriptions-for-woocommerce-admin.php:2290
+#: includes/class-subscriptions-for-woocommerce.php:1590
+#: includes/class-subscriptions-for-woocommerce.php:1593
+#: includes/class-subscriptions-for-woocommerce.php:1596
 msgid "No"
 msgstr ""
 
-#: admin/class-subscriptions-for-woocommerce-admin.php:2314
+#: admin/class-subscriptions-for-woocommerce-admin.php:2313
 msgid "Subscription Relationship"
 msgstr ""
 
-#: admin/class-subscriptions-for-woocommerce-admin.php:2335
+#: admin/class-subscriptions-for-woocommerce-admin.php:2334
 msgid "Retry Renewal Payment"
 msgstr ""
 
-#: admin/class-subscriptions-for-woocommerce-admin.php:2352
+#: admin/class-subscriptions-for-woocommerce-admin.php:2351
 msgid "Retry failed: no linked subscription found."
 msgstr ""
 
-#: admin/class-subscriptions-for-woocommerce-admin.php:2356
+#: admin/class-subscriptions-for-woocommerce-admin.php:2355
 msgid "Retry renewal payment triggered by admin."
 msgstr ""
 
-#: admin/class-subscriptions-for-woocommerce-admin.php:2374
+#: admin/class-subscriptions-for-woocommerce-admin.php:2373
 msgid "Parent Order"
 msgstr ""
 
-#: admin/class-subscriptions-for-woocommerce-admin.php:2378
+#: admin/class-subscriptions-for-woocommerce-admin.php:2377
 #: public/class-subscriptions-for-woocommerce-public.php:2275
 #: public/class-subscriptions-for-woocommerce-public.php:2289
 msgid "Renewal Order"
@@ -937,7 +935,7 @@ msgid "Unknown plan"
 msgstr ""
 
 #: admin/class-wps-ai-settings.php:56
-#: admin/partials/subscriptions-for-woocommerce-admin-dashboard.php:87
+#: admin/partials/subscriptions-for-woocommerce-admin-dashboard.php:90
 msgid "AI Settings"
 msgstr ""
 
@@ -1134,11 +1132,15 @@ msgid "Next Payment Date"
 msgstr ""
 
 #: admin/partials/class-subscriptions-for-woocommerce-admin-subscription-list.php:63
+msgid "Renewal Day"
+msgstr ""
+
+#: admin/partials/class-subscriptions-for-woocommerce-admin-subscription-list.php:64
 msgid "Subscription Expiry Date"
 msgstr ""
 
-#: admin/partials/class-subscriptions-for-woocommerce-admin-subscription-list.php:87
-#: admin/partials/class-subscriptions-for-woocommerce-admin-subscription-list.php:218
+#: admin/partials/class-subscriptions-for-woocommerce-admin-subscription-list.php:88
+#: admin/partials/class-subscriptions-for-woocommerce-admin-subscription-list.php:220
 #: admin/partials/membership/class-wps-members-list-table.php:99
 #: admin/partials/membership/class-wps-members-list-table.php:213
 #: admin/partials/membership/members-tab.php:105
@@ -1147,41 +1149,41 @@ msgstr ""
 msgid "Cancel"
 msgstr ""
 
-#: admin/partials/class-subscriptions-for-woocommerce-admin-subscription-list.php:110
+#: admin/partials/class-subscriptions-for-woocommerce-admin-subscription-list.php:111
 #: admin/partials/membership/class-wps-members-list-table.php:100
 #: admin/partials/membership/class-wps-members-list-table.php:219
 #: admin/partials/membership/user-profile-memberships.php:63
 msgid "Reactivate"
 msgstr ""
 
-#: admin/partials/class-subscriptions-for-woocommerce-admin-subscription-list.php:140
+#: admin/partials/class-subscriptions-for-woocommerce-admin-subscription-list.php:141
 #: admin/partials/membership/class-wps-members-list-table.php:538
 msgid "Manual"
 msgstr ""
 
-#: admin/partials/class-subscriptions-for-woocommerce-admin-subscription-list.php:184
+#: admin/partials/class-subscriptions-for-woocommerce-admin-subscription-list.php:186
 msgid "Subscriptions Deleted Successfully"
 msgstr ""
 
-#: admin/partials/class-subscriptions-for-woocommerce-admin-subscription-list.php:201
+#: admin/partials/class-subscriptions-for-woocommerce-admin-subscription-list.php:203
 msgid "Subscriptions Cancelled Successfully"
 msgstr ""
 
-#: admin/partials/class-subscriptions-for-woocommerce-admin-subscription-list.php:217
+#: admin/partials/class-subscriptions-for-woocommerce-admin-subscription-list.php:219
 #: admin/partials/membership/class-wps-membership-plans-list-table.php:95
 #: admin/partials/membership/class-wps-membership-plans-list-table.php:218
 msgid "Delete"
 msgstr ""
 
-#: admin/partials/class-subscriptions-for-woocommerce-admin-subscription-list.php:491
+#: admin/partials/class-subscriptions-for-woocommerce-admin-subscription-list.php:614
 msgid "Filter by Status"
 msgstr ""
 
-#: admin/partials/class-subscriptions-for-woocommerce-admin-subscription-list.php:493
+#: admin/partials/class-subscriptions-for-woocommerce-admin-subscription-list.php:616
 msgid "All Statuses"
 msgstr ""
 
-#: admin/partials/class-subscriptions-for-woocommerce-admin-subscription-list.php:494
+#: admin/partials/class-subscriptions-for-woocommerce-admin-subscription-list.php:617
 #: admin/partials/membership/class-wps-members-list-table.php:484
 #: admin/partials/membership/class-wps-membership-plans-list-table.php:123
 #: admin/partials/membership/class-wps-membership-plans-list-table.php:357
@@ -1195,7 +1197,7 @@ msgstr ""
 msgid "Active"
 msgstr ""
 
-#: admin/partials/class-subscriptions-for-woocommerce-admin-subscription-list.php:495
+#: admin/partials/class-subscriptions-for-woocommerce-admin-subscription-list.php:618
 #: admin/partials/membership/class-wps-members-list-table.php:485
 #: admin/partials/wps-ai-health-widget.php:61
 #: emails/templates/wps-membership-onhold-email.php:46
@@ -1203,7 +1205,7 @@ msgstr ""
 msgid "On Hold"
 msgstr ""
 
-#: admin/partials/class-subscriptions-for-woocommerce-admin-subscription-list.php:496
+#: admin/partials/class-subscriptions-for-woocommerce-admin-subscription-list.php:619
 #: admin/partials/membership/class-wps-members-list-table.php:486
 #: admin/partials/wps-membership-analytics.php:143
 #: emails/templates/wps-membership-cancelled-email.php:46
@@ -1214,13 +1216,13 @@ msgstr ""
 msgid "Cancelled"
 msgstr ""
 
-#: admin/partials/class-subscriptions-for-woocommerce-admin-subscription-list.php:497
+#: admin/partials/class-subscriptions-for-woocommerce-admin-subscription-list.php:620
 #: public/partials/templates/myaccount/wps-show-subscription-details-aurora.php:20
 #: public/partials/templates/myaccount/wps-subscriptions-aurora.php:21
 msgid "Pending"
 msgstr ""
 
-#: admin/partials/class-subscriptions-for-woocommerce-admin-subscription-list.php:498
+#: admin/partials/class-subscriptions-for-woocommerce-admin-subscription-list.php:621
 #: admin/partials/membership/class-wps-members-list-table.php:488
 #: public/partials/membership/myaccount-memberships.php:45
 #: public/partials/templates/myaccount/wps-show-subscription-details-aurora.php:17
@@ -1228,7 +1230,7 @@ msgstr ""
 msgid "Paused"
 msgstr ""
 
-#: admin/partials/class-subscriptions-for-woocommerce-admin-subscription-list.php:499
+#: admin/partials/class-subscriptions-for-woocommerce-admin-subscription-list.php:622
 #: admin/partials/membership/class-wps-members-list-table.php:487
 #: emails/templates/wps-membership-expired-email.php:46
 #: public/partials/membership/myaccount-memberships.php:41
@@ -1237,22 +1239,40 @@ msgstr ""
 msgid "Expired"
 msgstr ""
 
-#: admin/partials/class-subscriptions-for-woocommerce-admin-subscription-list.php:501
+#: admin/partials/class-subscriptions-for-woocommerce-admin-subscription-list.php:624
+msgid "Filter by Renewal Day"
+msgstr ""
+
+#: admin/partials/class-subscriptions-for-woocommerce-admin-subscription-list.php:626
+msgid "All Renewal Days"
+msgstr ""
+
+#: admin/partials/class-subscriptions-for-woocommerce-admin-subscription-list.php:631
+#, php-format
+msgid "Day %d"
+msgstr ""
+
+#: admin/partials/class-subscriptions-for-woocommerce-admin-subscription-list.php:636
+#: admin/partials/class-subscriptions-for-woocommerce-admin-subscription-list.php:637
+msgid "Next payment on"
+msgstr ""
+
+#: admin/partials/class-subscriptions-for-woocommerce-admin-subscription-list.php:638
 #: admin/partials/wps-membership-analytics.php:112
 msgid "Apply"
 msgstr ""
 
-#: admin/partials/class-subscriptions-for-woocommerce-admin-subscription-list.php:503
+#: admin/partials/class-subscriptions-for-woocommerce-admin-subscription-list.php:640
 msgid "Clear"
 msgstr ""
 
-#: admin/partials/class-subscriptions-for-woocommerce-admin-subscription-list.php:522
-#: admin/partials/subscriptions-for-woocommerce-admin-dashboard.php:128
+#: admin/partials/class-subscriptions-for-woocommerce-admin-subscription-list.php:659
+#: admin/partials/subscriptions-for-woocommerce-admin-dashboard.php:131
 #: public/class-subscriptions-for-woocommerce-public.php:1133
 msgid "Subscriptions"
 msgstr ""
 
-#: admin/partials/class-subscriptions-for-woocommerce-admin-subscription-list.php:537
+#: admin/partials/class-subscriptions-for-woocommerce-admin-subscription-list.php:674
 msgid "Search Order"
 msgstr ""
 
@@ -2060,300 +2080,300 @@ msgstr ""
 msgid "JSON response example:"
 msgstr ""
 
-#: admin/partials/subscriptions-for-woocommerce-admin-dashboard.php:51
+#: admin/partials/subscriptions-for-woocommerce-admin-dashboard.php:54
 #, php-format
 msgid "v%1$s %2$s"
 msgstr ""
 
-#: admin/partials/subscriptions-for-woocommerce-admin-dashboard.php:53
+#: admin/partials/subscriptions-for-woocommerce-admin-dashboard.php:56
 #: admin/partials/subscriptions-for-woocommerce-subscriptions-free-vs-pro.php:53
 #: includes/membership/class-wps-membership-block-editor.php:119
 msgid "Pro"
 msgstr ""
 
-#: admin/partials/subscriptions-for-woocommerce-admin-dashboard.php:53
+#: admin/partials/subscriptions-for-woocommerce-admin-dashboard.php:56
 msgid "Lite"
 msgstr ""
 
-#: admin/partials/subscriptions-for-woocommerce-admin-dashboard.php:57
-#: includes/class-subscriptions-for-woocommerce.php:1432
+#: admin/partials/subscriptions-for-woocommerce-admin-dashboard.php:60
+#: includes/class-subscriptions-for-woocommerce.php:1430
 msgid "General Settings"
 msgstr ""
 
-#: admin/partials/subscriptions-for-woocommerce-admin-dashboard.php:61
+#: admin/partials/subscriptions-for-woocommerce-admin-dashboard.php:64
 #: admin/partials/subscriptions-for-woocommerce-overview.php:52
-#: includes/class-subscriptions-for-woocommerce.php:1427
+#: includes/class-subscriptions-for-woocommerce.php:1425
 msgid "Overview"
 msgstr ""
 
-#: admin/partials/subscriptions-for-woocommerce-admin-dashboard.php:62
+#: admin/partials/subscriptions-for-woocommerce-admin-dashboard.php:65
 msgid "Subscription tools built for recurring commerce"
 msgstr ""
 
-#: admin/partials/subscriptions-for-woocommerce-admin-dashboard.php:63
+#: admin/partials/subscriptions-for-woocommerce-admin-dashboard.php:66
 msgid ""
 "Review the product, featured capabilities, and the core setup path before "
 "configuring the plugin."
 msgstr ""
 
-#: admin/partials/subscriptions-for-woocommerce-admin-dashboard.php:66
-#: admin/partials/subscriptions-for-woocommerce-admin-dashboard.php:127
+#: admin/partials/subscriptions-for-woocommerce-admin-dashboard.php:69
+#: admin/partials/subscriptions-for-woocommerce-admin-dashboard.php:130
 #: subscriptions-for-woocommerce.php:392
 msgid "Settings"
 msgstr ""
 
-#: admin/partials/subscriptions-for-woocommerce-admin-dashboard.php:67
+#: admin/partials/subscriptions-for-woocommerce-admin-dashboard.php:70
 msgid "General"
 msgstr ""
 
-#: admin/partials/subscriptions-for-woocommerce-admin-dashboard.php:68
+#: admin/partials/subscriptions-for-woocommerce-admin-dashboard.php:71
 msgid ""
 "Control the base subscription behavior, storefront labels, payment setup, "
 "and the default recurring workflow."
 msgstr ""
 
-#: admin/partials/subscriptions-for-woocommerce-admin-dashboard.php:71
+#: admin/partials/subscriptions-for-woocommerce-admin-dashboard.php:74
 msgid "Operations"
 msgstr ""
 
-#: admin/partials/subscriptions-for-woocommerce-admin-dashboard.php:72
-#: includes/class-subscriptions-for-woocommerce.php:1439
+#: admin/partials/subscriptions-for-woocommerce-admin-dashboard.php:75
+#: includes/class-subscriptions-for-woocommerce.php:1437
 msgid "Subscription Table"
 msgstr ""
 
-#: admin/partials/subscriptions-for-woocommerce-admin-dashboard.php:73
+#: admin/partials/subscriptions-for-woocommerce-admin-dashboard.php:76
 msgid ""
 "Monitor subscriptions, review statuses, and manage the operational flow for "
 "renewal records from a single table."
 msgstr ""
 
-#: admin/partials/subscriptions-for-woocommerce-admin-dashboard.php:76
+#: admin/partials/subscriptions-for-woocommerce-admin-dashboard.php:79
 msgid "Integrations"
 msgstr ""
 
-#: admin/partials/subscriptions-for-woocommerce-admin-dashboard.php:77
-#: includes/class-subscriptions-for-woocommerce.php:1444
+#: admin/partials/subscriptions-for-woocommerce-admin-dashboard.php:80
+#: includes/class-subscriptions-for-woocommerce.php:1442
 msgid "API Settings"
 msgstr ""
 
-#: admin/partials/subscriptions-for-woocommerce-admin-dashboard.php:78
+#: admin/partials/subscriptions-for-woocommerce-admin-dashboard.php:81
 msgid ""
 "Configure API access, credentials, and integration-specific behavior used by "
 "subscription workflows."
 msgstr ""
 
-#: admin/partials/subscriptions-for-woocommerce-admin-dashboard.php:81
+#: admin/partials/subscriptions-for-woocommerce-admin-dashboard.php:84
 msgid "Merchandising"
 msgstr ""
 
-#: admin/partials/subscriptions-for-woocommerce-admin-dashboard.php:83
+#: admin/partials/subscriptions-for-woocommerce-admin-dashboard.php:86
 msgid ""
 "Configure bundled subscription-box behavior, product selection flow, and "
 "customer-facing presentation."
 msgstr ""
 
-#: admin/partials/subscriptions-for-woocommerce-admin-dashboard.php:86
+#: admin/partials/subscriptions-for-woocommerce-admin-dashboard.php:89
 #: admin/partials/wps-subscriptions-ai-settings.php:41
 msgid "AI"
 msgstr ""
 
-#: admin/partials/subscriptions-for-woocommerce-admin-dashboard.php:88
+#: admin/partials/subscriptions-for-woocommerce-admin-dashboard.php:91
 msgid ""
 "Configure the shared AI provider, request limits, and feature toggles used "
 "by subscription AI workflows."
 msgstr ""
 
-#: admin/partials/subscriptions-for-woocommerce-admin-dashboard.php:92
-#: includes/class-subscriptions-for-woocommerce.php:1459
+#: admin/partials/subscriptions-for-woocommerce-admin-dashboard.php:95
+#: includes/class-subscriptions-for-woocommerce.php:1457
 msgid "Advanced Settings"
 msgstr ""
 
-#: admin/partials/subscriptions-for-woocommerce-admin-dashboard.php:93
+#: admin/partials/subscriptions-for-woocommerce-admin-dashboard.php:96
 msgid ""
 "Review advanced subscription capabilities available in the pro layer and "
 "decide which workflows need to be unlocked."
 msgstr ""
 
-#: admin/partials/subscriptions-for-woocommerce-admin-dashboard.php:96
+#: admin/partials/subscriptions-for-woocommerce-admin-dashboard.php:99
 #: admin/partials/wps-membership-analytics.php:105
 msgid "Compare"
 msgstr ""
 
-#: admin/partials/subscriptions-for-woocommerce-admin-dashboard.php:97
-#: includes/class-subscriptions-for-woocommerce.php:1466
+#: admin/partials/subscriptions-for-woocommerce-admin-dashboard.php:100
+#: includes/class-subscriptions-for-woocommerce.php:1464
 msgid "Free Vs Pro"
 msgstr ""
 
-#: admin/partials/subscriptions-for-woocommerce-admin-dashboard.php:98
+#: admin/partials/subscriptions-for-woocommerce-admin-dashboard.php:101
 msgid ""
 "Compare the free and pro layers to understand which subscription workflows "
 "and management tools are included."
 msgstr ""
 
-#: admin/partials/subscriptions-for-woocommerce-admin-dashboard.php:101
+#: admin/partials/subscriptions-for-woocommerce-admin-dashboard.php:104
 msgid "Diagnostics"
 msgstr ""
 
-#: admin/partials/subscriptions-for-woocommerce-admin-dashboard.php:102
-#: includes/class-subscriptions-for-woocommerce.php:1473
+#: admin/partials/subscriptions-for-woocommerce-admin-dashboard.php:105
+#: includes/class-subscriptions-for-woocommerce.php:1471
 msgid "System Status"
 msgstr ""
 
-#: admin/partials/subscriptions-for-woocommerce-admin-dashboard.php:103
+#: admin/partials/subscriptions-for-woocommerce-admin-dashboard.php:106
 msgid ""
 "Inspect environment details, active services, and platform information used "
 "to debug subscription issues quickly."
 msgstr ""
 
-#: admin/partials/subscriptions-for-woocommerce-admin-dashboard.php:106
-#: admin/partials/subscriptions-for-woocommerce-admin-dashboard.php:107
-#: includes/class-subscriptions-for-woocommerce.php:1478
+#: admin/partials/subscriptions-for-woocommerce-admin-dashboard.php:109
+#: admin/partials/subscriptions-for-woocommerce-admin-dashboard.php:110
+#: includes/class-subscriptions-for-woocommerce.php:1476
 msgid "Developer"
 msgstr ""
 
-#: admin/partials/subscriptions-for-woocommerce-admin-dashboard.php:108
+#: admin/partials/subscriptions-for-woocommerce-admin-dashboard.php:111
 msgid ""
 "Access developer utilities, implementation notes, and plugin-level "
 "integration tools for custom workflows."
 msgstr ""
 
-#: admin/partials/subscriptions-for-woocommerce-admin-dashboard.php:111
+#: admin/partials/subscriptions-for-woocommerce-admin-dashboard.php:114
 msgid "Pro Settings"
 msgstr ""
 
-#: admin/partials/subscriptions-for-woocommerce-admin-dashboard.php:112
+#: admin/partials/subscriptions-for-woocommerce-admin-dashboard.php:115
 msgid "Advance Settings"
 msgstr ""
 
-#: admin/partials/subscriptions-for-woocommerce-admin-dashboard.php:113
+#: admin/partials/subscriptions-for-woocommerce-admin-dashboard.php:116
 msgid ""
 "Manage advanced pro-level customer controls, retry flows, upgrade paths, and "
 "extended recurring behavior."
 msgstr ""
 
-#: admin/partials/subscriptions-for-woocommerce-admin-dashboard.php:116
+#: admin/partials/subscriptions-for-woocommerce-admin-dashboard.php:119
 msgid "Insights"
 msgstr ""
 
-#: admin/partials/subscriptions-for-woocommerce-admin-dashboard.php:117
+#: admin/partials/subscriptions-for-woocommerce-admin-dashboard.php:120
 msgid "Report"
 msgstr ""
 
-#: admin/partials/subscriptions-for-woocommerce-admin-dashboard.php:118
+#: admin/partials/subscriptions-for-woocommerce-admin-dashboard.php:121
 msgid ""
 "Track subscription revenue, renewals, churn, ARR, and product-level "
 "reporting from the shared admin experience."
 msgstr ""
 
-#: admin/partials/subscriptions-for-woocommerce-admin-dashboard.php:121
-#: admin/partials/subscriptions-for-woocommerce-admin-dashboard.php:122
+#: admin/partials/subscriptions-for-woocommerce-admin-dashboard.php:124
+#: admin/partials/subscriptions-for-woocommerce-admin-dashboard.php:125
 msgid "License"
 msgstr ""
 
-#: admin/partials/subscriptions-for-woocommerce-admin-dashboard.php:123
+#: admin/partials/subscriptions-for-woocommerce-admin-dashboard.php:126
 msgid ""
 "Validate the pro license, unlock premium capabilities, and keep the "
 "recurring commerce toolset active."
 msgstr ""
 
-#: admin/partials/subscriptions-for-woocommerce-admin-dashboard.php:129
+#: admin/partials/subscriptions-for-woocommerce-admin-dashboard.php:132
 msgid ""
 "Manage plugin settings and subscription workflow controls from the shared "
 "admin dashboard."
 msgstr ""
 
-#: admin/partials/subscriptions-for-woocommerce-admin-dashboard.php:141
-#: admin/partials/subscriptions-for-woocommerce-admin-dashboard.php:185
+#: admin/partials/subscriptions-for-woocommerce-admin-dashboard.php:144
+#: admin/partials/subscriptions-for-woocommerce-admin-dashboard.php:188
 msgid "Settings saved !"
 msgstr ""
 
-#: admin/partials/subscriptions-for-woocommerce-admin-dashboard.php:160
+#: admin/partials/subscriptions-for-woocommerce-admin-dashboard.php:163
 msgid "NEW LAYOUT"
 msgstr ""
 
-#: admin/partials/subscriptions-for-woocommerce-admin-dashboard.php:162
+#: admin/partials/subscriptions-for-woocommerce-admin-dashboard.php:165
 msgid ""
 "A redesigned subscription workspace is now available across your recurring "
 "commerce flows"
 msgstr ""
 
-#: admin/partials/subscriptions-for-woocommerce-admin-dashboard.php:163
+#: admin/partials/subscriptions-for-woocommerce-admin-dashboard.php:166
 msgid ""
 "Configure core settings, pro extensions, reports, and support resources from "
 "one consistent admin experience."
 msgstr ""
 
-#: admin/partials/subscriptions-for-woocommerce-admin-dashboard.php:170
+#: admin/partials/subscriptions-for-woocommerce-admin-dashboard.php:173
 msgid "PRO ACTIVE"
 msgstr ""
 
-#: admin/partials/subscriptions-for-woocommerce-admin-dashboard.php:170
+#: admin/partials/subscriptions-for-woocommerce-admin-dashboard.php:173
 msgid "LITE ACTIVE"
 msgstr ""
 
-#: admin/partials/subscriptions-for-woocommerce-admin-dashboard.php:175
+#: admin/partials/subscriptions-for-woocommerce-admin-dashboard.php:178
 msgid ""
 "WooCommerce Subscriptions Pro is extending the shared admin experience with "
 "advanced settings, reports, and license management."
 msgstr ""
 
-#: admin/partials/subscriptions-for-woocommerce-admin-dashboard.php:176
+#: admin/partials/subscriptions-for-woocommerce-admin-dashboard.php:179
 msgid ""
 "Activate the pro plugin to unlock advanced subscription controls, customer "
 "self-management tools, and recurring commerce reports."
 msgstr ""
 
-#: admin/partials/subscriptions-for-woocommerce-admin-dashboard.php:197
+#: admin/partials/subscriptions-for-woocommerce-admin-dashboard.php:200
 msgid "Menu"
 msgstr ""
 
-#: admin/partials/subscriptions-for-woocommerce-admin-dashboard.php:300
+#: admin/partials/subscriptions-for-woocommerce-admin-dashboard.php:303
 msgid "Read Documentation"
 msgstr ""
 
-#: admin/partials/subscriptions-for-woocommerce-admin-dashboard.php:334
+#: admin/partials/subscriptions-for-woocommerce-admin-dashboard.php:337
 msgid "Need help with this plugin?"
 msgstr ""
 
-#: admin/partials/subscriptions-for-woocommerce-admin-dashboard.php:336
+#: admin/partials/subscriptions-for-woocommerce-admin-dashboard.php:339
 msgid "Watch Video"
 msgstr ""
 
-#: admin/partials/subscriptions-for-woocommerce-admin-dashboard.php:337
+#: admin/partials/subscriptions-for-woocommerce-admin-dashboard.php:340
 #: subscriptions-for-woocommerce.php:417
 msgid "Documentation"
 msgstr ""
 
-#: admin/partials/subscriptions-for-woocommerce-admin-dashboard.php:338
+#: admin/partials/subscriptions-for-woocommerce-admin-dashboard.php:341
 #: subscriptions-for-woocommerce.php:421
 msgid "Support"
 msgstr ""
 
-#: admin/partials/subscriptions-for-woocommerce-admin-dashboard.php:344
+#: admin/partials/subscriptions-for-woocommerce-admin-dashboard.php:347
 msgid "Still facing problems?"
 msgstr ""
 
-#: admin/partials/subscriptions-for-woocommerce-admin-dashboard.php:345
+#: admin/partials/subscriptions-for-woocommerce-admin-dashboard.php:348
 msgid ""
 "We are ready to resolve workflow, styling, and integration issues across "
 "your store setup."
 msgstr ""
 
-#: admin/partials/subscriptions-for-woocommerce-admin-dashboard.php:346
+#: admin/partials/subscriptions-for-woocommerce-admin-dashboard.php:349
 msgid "Contact Us"
 msgstr ""
 
-#: admin/partials/subscriptions-for-woocommerce-admin-dashboard.php:350
+#: admin/partials/subscriptions-for-woocommerce-admin-dashboard.php:353
 msgid "Explore more plugins"
 msgstr ""
 
-#: admin/partials/subscriptions-for-woocommerce-admin-dashboard.php:351
+#: admin/partials/subscriptions-for-woocommerce-admin-dashboard.php:354
 msgid ""
 "Discover additional commerce and automation plugins from the same product "
 "family."
 msgstr ""
 
-#: admin/partials/subscriptions-for-woocommerce-admin-dashboard.php:352
+#: admin/partials/subscriptions-for-woocommerce-admin-dashboard.php:355
 msgid "View More Plugins"
 msgstr ""
 
@@ -2676,6 +2696,10 @@ msgstr ""
 
 #: admin/partials/subscriptions-for-woocommerce-subscriptions-free-vs-pro.php:266
 msgid "One Time Subscription"
+msgstr ""
+
+#: admin/partials/subscriptions-for-woocommerce-subscriptions-free-vs-pro.php:271
+msgid "Upcoming Renewals & Failed Renewals View"
 msgstr ""
 
 #: admin/partials/subscriptions-for-woocommerce-system-status.php:26
@@ -3138,7 +3162,7 @@ msgstr ""
 #: emails/class-subscriptions-for-woocommerce-cancel-subscription-email.php:151
 #: emails/class-subscriptions-for-woocommerce-expired-subscription-email.php:136
 #: emails/class-subscriptions-for-woocommerce-onhold-active-subscription-email.php:148
-#: emails/class-wps-membership-activated-email.php:212
+#: emails/class-wps-membership-activated-email.php:232
 #: emails/class-wps-membership-cancelled-email.php:208
 #: emails/class-wps-membership-expired-email.php:209
 #: emails/class-wps-membership-onhold-email.php:208
@@ -3149,7 +3173,7 @@ msgstr ""
 #: emails/class-subscriptions-for-woocommerce-cancel-subscription-email.php:153
 #: emails/class-subscriptions-for-woocommerce-expired-subscription-email.php:138
 #: emails/class-subscriptions-for-woocommerce-onhold-active-subscription-email.php:150
-#: emails/class-wps-membership-activated-email.php:214
+#: emails/class-wps-membership-activated-email.php:234
 #: emails/class-wps-membership-cancelled-email.php:210
 #: emails/class-wps-membership-expired-email.php:211
 #: emails/class-wps-membership-onhold-email.php:210
@@ -3170,7 +3194,7 @@ msgstr ""
 #: emails/class-subscriptions-for-woocommerce-cancel-subscription-email.php:166
 #: emails/class-subscriptions-for-woocommerce-expired-subscription-email.php:151
 #: emails/class-subscriptions-for-woocommerce-onhold-active-subscription-email.php:154
-#: emails/class-wps-membership-activated-email.php:218
+#: emails/class-wps-membership-activated-email.php:238
 #: emails/class-wps-membership-cancelled-email.php:214
 #: emails/class-wps-membership-expired-email.php:215
 #: emails/class-wps-membership-onhold-email.php:214
@@ -3189,7 +3213,7 @@ msgstr ""
 #: emails/class-subscriptions-for-woocommerce-expired-subscription-email.php:161
 #: emails/class-subscriptions-for-woocommerce-onhold-active-subscription-email.php:162
 #: emails/class-subscriptions-for-woocommerce-onhold-active-subscription-email.php:164
-#: emails/class-wps-membership-activated-email.php:225
+#: emails/class-wps-membership-activated-email.php:245
 #: emails/class-wps-membership-cancelled-email.php:221
 #: emails/class-wps-membership-expired-email.php:222
 #: emails/class-wps-membership-onhold-email.php:221
@@ -3199,7 +3223,7 @@ msgstr ""
 #: emails/class-subscriptions-for-woocommerce-cancel-subscription-email.php:182
 #: emails/class-subscriptions-for-woocommerce-expired-subscription-email.php:167
 #: emails/class-subscriptions-for-woocommerce-onhold-active-subscription-email.php:170
-#: emails/class-wps-membership-activated-email.php:232
+#: emails/class-wps-membership-activated-email.php:252
 #: emails/class-wps-membership-cancelled-email.php:228
 #: emails/class-wps-membership-expired-email.php:229
 #: emails/class-wps-membership-onhold-email.php:228
@@ -3245,7 +3269,7 @@ msgid "Subscription On-Hold Active"
 msgstr ""
 
 #: emails/class-wps-membership-activated-email.php:34
-#: emails/class-wps-membership-activated-email.php:133
+#: emails/class-wps-membership-activated-email.php:153
 msgid "Membership Activated"
 msgstr ""
 
@@ -3253,18 +3277,18 @@ msgstr ""
 msgid "Sent when a user's membership becomes active."
 msgstr ""
 
-#: emails/class-wps-membership-activated-email.php:123
+#: emails/class-wps-membership-activated-email.php:143
 msgid "Your membership has been activated — {site_title}"
 msgstr ""
 
-#: emails/class-wps-membership-activated-email.php:199
+#: emails/class-wps-membership-activated-email.php:219
 #: emails/class-wps-membership-cancelled-email.php:193
 #: emails/class-wps-membership-expired-email.php:194
 #: emails/class-wps-membership-onhold-email.php:193
 msgid "Example Plan"
 msgstr ""
 
-#: emails/class-wps-membership-activated-email.php:200
+#: emails/class-wps-membership-activated-email.php:220
 #: emails/class-wps-membership-cancelled-email.php:195
 #: emails/class-wps-membership-expired-email.php:196
 #: emails/class-wps-membership-onhold-email.php:195
@@ -3791,80 +3815,80 @@ msgstr ""
 msgid "Invalid form submission."
 msgstr ""
 
-#: includes/class-subscriptions-for-woocommerce.php:623
+#: includes/class-subscriptions-for-woocommerce.php:621
 msgid "No Renewal"
 msgstr ""
 
-#: includes/class-subscriptions-for-woocommerce.php:1501
+#: includes/class-subscriptions-for-woocommerce.php:1499
 #, php-format
 msgid ""
 "Unable to locate file at location \"%s\". Some features may not work "
 "properly in this plugin. Please contact us!"
 msgstr ""
 
-#: includes/class-subscriptions-for-woocommerce.php:1568
+#: includes/class-subscriptions-for-woocommerce.php:1566
 msgid "N/A (phpversion function does not exist)"
 msgstr ""
 
-#: includes/class-subscriptions-for-woocommerce.php:1577
+#: includes/class-subscriptions-for-woocommerce.php:1575
 msgid "N/A (make sure exec function is enabled)"
 msgstr ""
 
-#: includes/class-subscriptions-for-woocommerce.php:1580
+#: includes/class-subscriptions-for-woocommerce.php:1578
 msgid "N/A (ABSPATH constant not defined)"
 msgstr ""
 
-#: includes/class-subscriptions-for-woocommerce.php:1583
+#: includes/class-subscriptions-for-woocommerce.php:1581
 msgid "N/A (php_uname function does not exist)"
 msgstr ""
 
-#: includes/class-subscriptions-for-woocommerce.php:1586
+#: includes/class-subscriptions-for-woocommerce.php:1584
 msgid "N/A (get_bloginfo function does not exist)"
 msgstr ""
 
-#: includes/class-subscriptions-for-woocommerce.php:1589
+#: includes/class-subscriptions-for-woocommerce.php:1587
 msgid "N/A (get_option function does not exist)"
 msgstr ""
 
-#: includes/class-subscriptions-for-woocommerce.php:1601
+#: includes/class-subscriptions-for-woocommerce.php:1599
 msgid "N/A (count_users function does not exist)"
 msgstr ""
 
-#: includes/class-subscriptions-for-woocommerce.php:1607
-#: includes/class-subscriptions-for-woocommerce.php:1613
-#: includes/class-subscriptions-for-woocommerce.php:1616
-#: includes/class-subscriptions-for-woocommerce.php:1644
-#: includes/class-subscriptions-for-woocommerce.php:1647
+#: includes/class-subscriptions-for-woocommerce.php:1605
+#: includes/class-subscriptions-for-woocommerce.php:1611
+#: includes/class-subscriptions-for-woocommerce.php:1614
+#: includes/class-subscriptions-for-woocommerce.php:1642
+#: includes/class-subscriptions-for-woocommerce.php:1645
 msgid "N/A (ini_get function does not exist)"
 msgstr ""
 
-#: includes/class-subscriptions-for-woocommerce.php:1610
-#: includes/class-subscriptions-for-woocommerce.php:1651
+#: includes/class-subscriptions-for-woocommerce.php:1608
+#: includes/class-subscriptions-for-woocommerce.php:1649
 msgid "N/A"
 msgstr ""
 
-#: includes/class-subscriptions-for-woocommerce.php:1628
+#: includes/class-subscriptions-for-woocommerce.php:1626
 msgid "N/A (gethostname function does not exist)"
 msgstr ""
 
-#: includes/class-subscriptions-for-woocommerce.php:1631
-#: includes/class-subscriptions-for-woocommerce.php:1640
+#: includes/class-subscriptions-for-woocommerce.php:1629
+#: includes/class-subscriptions-for-woocommerce.php:1638
 msgid "N/A (make sure exec is enabled)"
 msgstr ""
 
-#: includes/class-subscriptions-for-woocommerce.php:1930
+#: includes/class-subscriptions-for-woocommerce.php:1928
 msgid "This setting is active."
 msgstr ""
 
-#: includes/class-subscriptions-for-woocommerce.php:1932
+#: includes/class-subscriptions-for-woocommerce.php:1930
 msgid "This setting is inactive."
 msgstr ""
 
-#: includes/class-subscriptions-for-woocommerce.php:1961
+#: includes/class-subscriptions-for-woocommerce.php:1959
 msgid "This setting is enabled."
 msgstr ""
 
-#: includes/class-subscriptions-for-woocommerce.php:1963
+#: includes/class-subscriptions-for-woocommerce.php:1961
 msgid "This setting is disabled."
 msgstr ""
 
@@ -4360,13 +4384,13 @@ msgstr ""
 msgid "Plan slug is required."
 msgstr ""
 
-#: includes/membership/functions-user-membership.php:480
+#: includes/membership/functions-user-membership.php:483
 #, php-format
 msgid "Invalid membership status: %s"
 msgstr ""
 
-#: includes/membership/functions-user-membership.php:489
-#: includes/membership/functions-user-membership.php:544
+#: includes/membership/functions-user-membership.php:492
+#: includes/membership/functions-user-membership.php:547
 msgid "Membership not found."
 msgstr ""
 
@@ -4449,521 +4473,6 @@ msgstr ""
 
 #: includes/subscriptions-for-woocommerce-common-function.php:1300
 msgid "Invalid subscription request."
-msgstr ""
-
-#: node_modules/@wordpress/eslint-plugin/node_modules/prettier/parser-glimmer.js:1
-#: node_modules/@wordpress/scripts/node_modules/prettier/parser-glimmer.js:1
-msgid "Broken"
-msgstr ""
-
-#: node_modules/@wordpress/eslint-plugin/node_modules/prettier/parser-typescript.js:1
-#: node_modules/@wordpress/scripts/node_modules/prettier/parser-typescript.js:1
-msgid "Error in decoding base64VLQFormatDecode, past the mapping string"
-msgstr ""
-
-#: node_modules/@wordpress/eslint-plugin/node_modules/prettier/parser-typescript.js:1
-#: node_modules/@wordpress/scripts/node_modules/prettier/parser-typescript.js:1
-msgid "Invalid character in VLQ"
-msgstr ""
-
-#: node_modules/@wordpress/eslint-plugin/node_modules/prettier/parser-typescript.js:1
-#: node_modules/@wordpress/scripts/node_modules/prettier/parser-typescript.js:1
-msgid "Elapsed:: "
-msgstr ""
-
-#: node_modules/@wordpress/eslint-plugin/node_modules/prettier/parser-typescript.js:1
-#: node_modules/@wordpress/scripts/node_modules/prettier/parser-typescript.js:1
-msgid "Project: "
-msgstr ""
-
-#: node_modules/@wordpress/eslint-plugin/node_modules/prettier/parser-typescript.js:1
-#: node_modules/@wordpress/scripts/node_modules/prettier/parser-typescript.js:1
-msgid " TS"
-msgstr ""
-
-#: node_modules/@wordpress/eslint-plugin/node_modules/prettier/parser-typescript.js:1
-#: node_modules/@wordpress/scripts/node_modules/prettier/parser-typescript.js:1
-msgid "insertSpaceAfterOpeningAndBeforeClosingNonemptyBraces"
-msgstr ""
-
-#: node_modules/@wordpress/eslint-plugin/node_modules/prettier/parser-typescript.js:1
-#: node_modules/@wordpress/scripts/node_modules/prettier/parser-typescript.js:1
-#, javascript-format
-msgid "parserOptions.project (excluding ignored) matched projects: %s"
-msgstr ""
-
-#: node_modules/domexception/node_modules/webidl-conversions/lib/index.js:105
-msgid "is not a finite number"
-msgstr ""
-
-#: node_modules/domexception/node_modules/webidl-conversions/lib/index.js:172
-#: node_modules/domexception/node_modules/webidl-conversions/lib/index.js:188
-msgid "is not a finite floating-point value"
-msgstr ""
-
-#: node_modules/domexception/node_modules/webidl-conversions/lib/index.js:198
-msgid "is outside the range of a single-precision floating-point value"
-msgstr ""
-
-#: node_modules/domexception/node_modules/webidl-conversions/lib/index.js:228
-msgid "is a symbol, which cannot be converted to a string"
-msgstr ""
-
-#: node_modules/domexception/node_modules/webidl-conversions/lib/index.js:239
-msgid "is not a valid ByteString"
-msgstr ""
-
-#: node_modules/domexception/node_modules/webidl-conversions/lib/index.js:276
-msgid "is not an object"
-msgstr ""
-
-#: node_modules/domexception/node_modules/webidl-conversions/lib/index.js:288
-msgid "is not a function"
-msgstr ""
-
-#: node_modules/domexception/node_modules/webidl-conversions/lib/index.js:308
-#: node_modules/domexception/node_modules/webidl-conversions/lib/index.js:343
-msgid "is not a view on an ArrayBuffer object"
-msgstr ""
-
-#: node_modules/domexception/node_modules/webidl-conversions/lib/index.js:320
-msgid "is not a view on an DataView object"
-msgstr ""
-
-#: node_modules/domexception/node_modules/webidl-conversions/lib/index.js:351
-msgid "is not an ArrayBuffer object or a view on one"
-msgstr ""
-
-#: node_modules/gulp-cli/node_modules/yargs-parser/index.js:302
-#: node_modules/localtunnel/node_modules/yargs-parser/build/lib/yargs-parser.js:428
-#: node_modules/localtunnel/node_modules/yargs-parser/build/lib/yargs-parser.js:442
-#: node_modules/localtunnel/node_modules/yargs-parser/build/lib/yargs-parser.js:495
-#: node_modules/stylelint/node_modules/yargs-parser/build/lib/yargs-parser.js:428
-#: node_modules/stylelint/node_modules/yargs-parser/build/lib/yargs-parser.js:442
-#: node_modules/stylelint/node_modules/yargs-parser/build/lib/yargs-parser.js:495
-#: node_modules/webpack-cli/node_modules/yargs-parser/index.js:367
-#: node_modules/yargs-parser/index.js:382
-#: node_modules/yargs-parser/index.js:392
-#: node_modules/yargs-parser/index.js:446
-#, javascript-format
-msgid "Not enough arguments following: %s"
-msgstr ""
-
-#: node_modules/gulp-cli/node_modules/yargs-parser/index.js:450
-#: node_modules/localtunnel/node_modules/yargs-parser/build/lib/yargs-parser.js:634
-#: node_modules/stylelint/node_modules/yargs-parser/build/lib/yargs-parser.js:634
-#: node_modules/webpack-cli/node_modules/yargs-parser/index.js:541
-#: node_modules/yargs-parser/index.js:591
-#, javascript-format
-msgid "Invalid JSON config file: %s"
-msgstr ""
-
-#: node_modules/gulp-cli/node_modules/yargs/lib/usage.js:169
-#: node_modules/localtunnel/node_modules/yargs/build/lib/usage.js:193
-#: node_modules/webpack-cli/node_modules/yargs/lib/usage.js:203
-#: node_modules/yargs/build/lib/usage.js:198
-msgid "Commands:"
-msgstr ""
-
-#: node_modules/gulp-cli/node_modules/yargs/lib/usage.js:177
-#: node_modules/gulp-cli/node_modules/yargs/lib/usage.js:407
-#: node_modules/localtunnel/node_modules/yargs/build/lib/usage.js:473
-#: node_modules/webpack-cli/node_modules/yargs/lib/usage.js:223
-#: node_modules/webpack-cli/node_modules/yargs/lib/usage.js:458
-#: node_modules/yargs/build/lib/usage.js:457
-msgid "default:"
-msgstr ""
-
-#: node_modules/gulp-cli/node_modules/yargs/lib/usage.js:179
-#: node_modules/localtunnel/node_modules/yargs/build/lib/usage.js:213
-#: node_modules/webpack-cli/node_modules/yargs/lib/usage.js:225
-#: node_modules/yargs/build/lib/usage.js:215
-msgid "aliases:"
-msgstr ""
-
-#: node_modules/gulp-cli/node_modules/yargs/lib/usage.js:241
-#: node_modules/localtunnel/node_modules/yargs/build/lib/usage.js:311
-#: node_modules/webpack-cli/node_modules/yargs/lib/usage.js:288
-#: node_modules/yargs/build/lib/usage.js:290
-msgid "boolean"
-msgstr ""
-
-#: node_modules/gulp-cli/node_modules/yargs/lib/usage.js:242
-#: node_modules/localtunnel/node_modules/yargs/build/lib/usage.js:313
-#: node_modules/webpack-cli/node_modules/yargs/lib/usage.js:289
-#: node_modules/yargs/build/lib/usage.js:292
-msgid "count"
-msgstr ""
-
-#: node_modules/gulp-cli/node_modules/yargs/lib/usage.js:243
-#: node_modules/gulp-cli/node_modules/yargs/lib/usage.js:244
-#: node_modules/localtunnel/node_modules/yargs/build/lib/usage.js:315
-#: node_modules/localtunnel/node_modules/yargs/build/lib/usage.js:317
-#: node_modules/prettier/plugins/acorn.js:3
-#: node_modules/terser/dist/bundle.min.js:1
-#: node_modules/webpack-cli/node_modules/yargs/lib/usage.js:290
-#: node_modules/webpack-cli/node_modules/yargs/lib/usage.js:291
-#: node_modules/yargs/build/lib/usage.js:294
-#: node_modules/yargs/build/lib/usage.js:296
-msgid "string"
-msgstr ""
-
-#: node_modules/gulp-cli/node_modules/yargs/lib/usage.js:245
-#: node_modules/localtunnel/node_modules/yargs/build/lib/usage.js:319
-#: node_modules/webpack-cli/node_modules/yargs/lib/usage.js:292
-#: node_modules/yargs/build/lib/usage.js:298
-msgid "array"
-msgstr ""
-
-#: node_modules/gulp-cli/node_modules/yargs/lib/usage.js:246
-#: node_modules/localtunnel/node_modules/yargs/build/lib/usage.js:321
-#: node_modules/webpack-cli/node_modules/yargs/lib/usage.js:293
-#: node_modules/yargs/build/lib/usage.js:300
-msgid "number"
-msgstr ""
-
-#: node_modules/gulp-cli/node_modules/yargs/lib/usage.js:250
-#: node_modules/localtunnel/node_modules/yargs/build/lib/usage.js:330
-#: node_modules/webpack-cli/node_modules/yargs/lib/usage.js:297
-#: node_modules/yargs/build/lib/usage.js:307
-msgid "required"
-msgstr ""
-
-#: node_modules/gulp-cli/node_modules/yargs/lib/usage.js:251
-#: node_modules/localtunnel/node_modules/yargs/build/lib/usage.js:332
-#: node_modules/webpack-cli/node_modules/yargs/lib/usage.js:298
-#: node_modules/yargs/build/lib/usage.js:308
-msgid "choices:"
-msgstr ""
-
-#: node_modules/gulp-cli/node_modules/yargs/lib/usage.js:270
-#: node_modules/localtunnel/node_modules/yargs/build/lib/usage.js:351
-#: node_modules/webpack-cli/node_modules/yargs/lib/usage.js:317
-#: node_modules/yargs/build/lib/usage.js:321
-msgid "Examples:"
-msgstr ""
-
-#: node_modules/gulp-cli/node_modules/yargs/lib/usage.js:385
-#: node_modules/localtunnel/node_modules/yargs/build/lib/usage.js:456
-#: node_modules/webpack-cli/node_modules/yargs/lib/usage.js:436
-#: node_modules/yargs/build/lib/usage.js:438
-msgid "generated-value"
-msgstr ""
-
-#: node_modules/gulp-cli/node_modules/yargs/lib/validation.js:26
-#: node_modules/gulp-cli/node_modules/yargs/lib/validation.js:49
-#: node_modules/webpack-cli/node_modules/yargs/lib/validation.js:29
-#: node_modules/webpack-cli/node_modules/yargs/lib/validation.js:52
-#, javascript-format
-msgid "Not enough non-option arguments: got %s, need at least %s"
-msgstr ""
-
-#: node_modules/gulp-cli/node_modules/yargs/lib/validation.js:37
-#: node_modules/webpack-cli/node_modules/yargs/lib/validation.js:40
-#, javascript-format
-msgid "Too many non-option arguments: got %s, maximum of %s"
-msgstr ""
-
-#: node_modules/gulp-cli/node_modules/yargs/lib/validation.js:185
-#: node_modules/localtunnel/node_modules/yargs/build/lib/validation.js:160
-#: node_modules/webpack-cli/node_modules/yargs/lib/validation.js:147
-#: node_modules/yargs/build/lib/validation.js:155
-msgid "Invalid values:"
-msgstr ""
-
-#: node_modules/gulp-cli/node_modules/yargs/lib/validation.js:188
-#: node_modules/localtunnel/node_modules/yargs/build/lib/validation.js:162
-#: node_modules/webpack-cli/node_modules/yargs/lib/validation.js:150
-#: node_modules/yargs/build/lib/validation.js:157
-#, javascript-format
-msgid "Argument: %s, Given: %s, Choices: %s"
-msgstr ""
-
-#: node_modules/gulp-cli/node_modules/yargs/lib/validation.js:218
-#: node_modules/localtunnel/node_modules/yargs/build/lib/yargs-factory.js:174
-#: node_modules/webpack-cli/node_modules/yargs/lib/validation.js:180
-#: node_modules/yargs/build/lib/validation.js:181
-#, javascript-format
-msgid "Argument check failed: %s"
-msgstr ""
-
-#: node_modules/gulp-cli/node_modules/yargs/lib/validation.js:283
-#: node_modules/localtunnel/node_modules/yargs/build/lib/validation.js:221
-#: node_modules/webpack-cli/node_modules/yargs/lib/validation.js:256
-#: node_modules/yargs/build/lib/validation.js:248
-msgid "Implications failed:"
-msgstr ""
-
-#: node_modules/gulp-cli/node_modules/yargs/lib/validation.js:313
-#: node_modules/localtunnel/node_modules/yargs/build/lib/validation.js:255
-#: node_modules/webpack-cli/node_modules/yargs/lib/validation.js:295
-#: node_modules/yargs/build/lib/validation.js:284
-#, javascript-format
-msgid "Arguments %s and %s are mutually exclusive"
-msgstr ""
-
-#: node_modules/gulp-cli/node_modules/yargs/lib/validation.js:332
-#: node_modules/localtunnel/node_modules/yargs/build/lib/validation.js:274
-#: node_modules/webpack-cli/node_modules/yargs/lib/validation.js:316
-#: node_modules/yargs/build/lib/validation.js:303
-#, javascript-format
-msgid "Did you mean %s?"
-msgstr ""
-
-#: node_modules/localtunnel/node_modules/yargs-parser/build/lib/yargs-parser.js:419
-#: node_modules/stylelint/node_modules/yargs-parser/build/lib/yargs-parser.js:419
-#: node_modules/yargs-parser/index.js:372
-#, javascript-format
-msgid "Argument unexpected for: %s"
-msgstr ""
-
-#: node_modules/localtunnel/node_modules/yargs-parser/build/lib/yargs-parser.js:963
-#: node_modules/stylelint/node_modules/yargs-parser/build/lib/yargs-parser.js:963
-#: node_modules/yargs-parser/index.js:941
-#, javascript-format
-msgid "Invalid configuration: %s, opts.count excludes opts.array."
-msgstr ""
-
-#: node_modules/localtunnel/node_modules/yargs-parser/build/lib/yargs-parser.js:967
-#: node_modules/stylelint/node_modules/yargs-parser/build/lib/yargs-parser.js:967
-#: node_modules/yargs-parser/index.js:944
-#, javascript-format
-msgid "Invalid configuration: %s, opts.count excludes opts.narg."
-msgstr ""
-
-#: node_modules/localtunnel/node_modules/yargs/build/lib/usage.js:90
-#: node_modules/webpack-cli/node_modules/yargs/lib/usage.js:92
-#: node_modules/yargs/build/lib/usage.js:90
-msgid "Positionals:"
-msgstr ""
-
-#: node_modules/localtunnel/node_modules/yargs/build/lib/usage.js:184
-#: node_modules/localtunnel/node_modules/yargs/build/lib/usage.js:187
-#: node_modules/webpack-cli/node_modules/yargs/lib/usage.js:192
-#: node_modules/webpack-cli/node_modules/yargs/lib/usage.js:194
-#: node_modules/yargs/build/lib/usage.js:187
-#: node_modules/yargs/build/lib/usage.js:190
-msgid "command"
-msgstr ""
-
-#: node_modules/localtunnel/node_modules/yargs/build/lib/usage.js:211
-#: node_modules/yargs/build/lib/usage.js:213
-msgid "default"
-msgstr ""
-
-#: node_modules/localtunnel/node_modules/yargs/build/lib/usage.js:217
-#: node_modules/localtunnel/node_modules/yargs/build/lib/usage.js:323
-#: node_modules/yargs/build/lib/usage.js:219
-#: node_modules/yargs/build/lib/usage.js:302
-#, javascript-format
-msgid "deprecated: %s"
-msgstr ""
-
-#: node_modules/localtunnel/node_modules/yargs/build/lib/usage.js:220
-#: node_modules/localtunnel/node_modules/yargs/build/lib/usage.js:324
-#: node_modules/yargs/build/lib/usage.js:222
-#: node_modules/yargs/build/lib/usage.js:303
-msgid "deprecated"
-msgstr ""
-
-#: node_modules/localtunnel/node_modules/yargs/build/lib/usage.js:239
-#: node_modules/yargs/build/lib/usage.js:241
-msgid "Options:"
-msgstr ""
-
-#: node_modules/playwright-core/lib/vite/dashboard/assets/index-CyWAfh-p.js:8
-msgid "onChange"
-msgid_plural "change"
-msgstr[0] ""
-msgstr[1] ""
-
-#: node_modules/playwright-core/lib/vite/dashboard/assets/index-CyWAfh-p.js:8
-msgid "onSelect"
-msgid_plural "select"
-msgstr[0] ""
-msgstr[1] ""
-
-#: node_modules/playwright-core/lib/vite/dashboard/assets/index-CyWAfh-p.js:8
-msgid "action"
-msgid_plural "action"
-msgstr[0] ""
-msgstr[1] ""
-
-#: node_modules/prettier/plugins/acorn.js:3
-#: node_modules/terser/dist/bundle.min.js:1
-msgid "num"
-msgstr ""
-
-#: node_modules/prettier/plugins/acorn.js:3
-#: node_modules/terser/dist/bundle.min.js:1
-msgid "regexp"
-msgstr ""
-
-#: node_modules/prettier/plugins/acorn.js:3
-#: node_modules/terser/dist/bundle.min.js:1
-msgid "name"
-msgstr ""
-
-#: node_modules/prettier/plugins/acorn.js:3
-msgid "privateId"
-msgstr ""
-
-#: node_modules/prettier/plugins/acorn.js:3
-#: node_modules/terser/dist/bundle.min.js:1
-msgid "eof"
-msgstr ""
-
-#: node_modules/prettier/plugins/acorn.js:3
-#: node_modules/terser/dist/bundle.min.js:1
-msgid "["
-msgstr ""
-
-#: node_modules/prettier/plugins/acorn.js:3
-#: node_modules/terser/dist/bundle.min.js:1
-msgid "]"
-msgstr ""
-
-#: node_modules/prettier/plugins/acorn.js:3
-#: node_modules/terser/dist/bundle.min.js:1
-msgid "{"
-msgstr ""
-
-#: node_modules/prettier/plugins/acorn.js:3
-#: node_modules/terser/dist/bundle.min.js:1
-msgid "}"
-msgstr ""
-
-#: node_modules/prettier/plugins/acorn.js:3
-#: node_modules/terser/dist/bundle.min.js:1
-msgid ")"
-msgstr ""
-
-#: node_modules/prettier/plugins/acorn.js:3
-#: node_modules/terser/dist/bundle.min.js:1
-msgid ","
-msgstr ""
-
-#: node_modules/prettier/plugins/acorn.js:3
-#: node_modules/terser/dist/bundle.min.js:1
-msgid ";"
-msgstr ""
-
-#: node_modules/prettier/plugins/acorn.js:3
-#: node_modules/terser/dist/bundle.min.js:1
-msgid ":"
-msgstr ""
-
-#: node_modules/prettier/plugins/acorn.js:3
-#: subscriptions-for-woocommerce.php:814
-msgid "."
-msgstr ""
-
-#: node_modules/prettier/plugins/acorn.js:3
-msgid "?"
-msgstr ""
-
-#: node_modules/prettier/plugins/acorn.js:3
-msgid "?."
-msgstr ""
-
-#: node_modules/prettier/plugins/acorn.js:3
-msgid "=>"
-msgstr ""
-
-#: node_modules/prettier/plugins/acorn.js:3
-msgid "template"
-msgstr ""
-
-#: node_modules/prettier/plugins/acorn.js:3
-msgid "invalidTemplate"
-msgstr ""
-
-#: node_modules/prettier/plugins/acorn.js:3
-msgid "..."
-msgstr ""
-
-#: node_modules/prettier/plugins/acorn.js:3
-msgid "`"
-msgstr ""
-
-#: node_modules/prettier/plugins/acorn.js:3
-msgid "${"
-msgstr ""
-
-#: node_modules/prettier/plugins/acorn.js:3
-msgid "="
-msgstr ""
-
-#: node_modules/prettier/plugins/acorn.js:3
-msgid "_="
-msgstr ""
-
-#: node_modules/prettier/plugins/acorn.js:3
-msgid "++/--"
-msgstr ""
-
-#: node_modules/prettier/plugins/acorn.js:3
-msgid "!/~"
-msgstr ""
-
-#: node_modules/prettier/plugins/acorn.js:3
-msgid "+/-"
-msgstr ""
-
-#: node_modules/prettier/plugins/acorn.js:3
-msgid "**"
-msgstr ""
-
-#: node_modules/prettier/plugins/angular.js:1
-msgid "Cannot "
-msgstr ""
-
-#: node_modules/prettier/plugins/angular.js:1
-msgid "Cannot add the same private member more than once"
-msgstr ""
-
-#: node_modules/prettier/standalone.js:9
-msgid " \t"
-msgstr ""
-
-#: node_modules/prettier/standalone.js:9
-msgid ",; \t"
-msgstr ""
-
-#: node_modules/terser/dist/bundle.min.js:1
-msgid "big_int"
-msgstr ""
-
-#: node_modules/terser/dist/bundle.min.js:1
-msgid "template_head"
-msgstr ""
-
-#: node_modules/terser/dist/bundle.min.js:1
-msgid "comment2"
-msgstr ""
-
-#: node_modules/terser/dist/bundle.min.js:1
-msgid "operator"
-msgstr ""
-
-#: node_modules/terser/dist/bundle.min.js:1
-msgid "expand"
-msgstr ""
-
-#: node_modules/terser/dist/bundle.min.js:1
-msgid "punc"
-msgstr ""
-
-#: node_modules/terser/dist/bundle.min.js:1
-msgid "arrow"
-msgstr ""
-
-#: node_modules/terser/dist/bundle.min.js:1
-msgid "atom"
-msgstr ""
-
-#: node_modules/terser/dist/bundle.min.js:1
-msgid "keyword"
 msgstr ""
 
 #: onboarding/templates/subscriptions-for-woocommerce-deactivation-template.php:37
@@ -5092,41 +4601,111 @@ msgstr ""
 msgid "Something went wrong"
 msgstr ""
 
-#: package/gateways/stripe-sepa/class-wps-subscriptions-payment-stripe-sepa.php:120
+#: package/gateways/stripe-sepa/class-wps-subscriptions-payment-stripe-sepa-main.php:55
+msgid ""
+"Stripe SEPA renewal payment could not be attempted: the WooCommerce Stripe "
+"Gateway plugin is not active or is not supported."
+msgstr ""
+
+#: package/gateways/stripe-sepa/class-wps-subscriptions-payment-stripe-sepa.php:131
 #: package/gateways/stripe/class-wps-subscriptions-payment-stripe.php:162
 #, php-format
 msgid ""
 "Sorry, the minimum allowed order total is %1$s to use this payment method."
 msgstr ""
 
-#: package/gateways/stripe-sepa/class-wps-subscriptions-payment-stripe-sepa.php:139
-#: package/gateways/stripe/class-wps-subscriptions-payment-stripe.php:190
+#: package/gateways/stripe-sepa/class-wps-subscriptions-payment-stripe-sepa.php:150
+#: package/gateways/stripe/class-wps-subscriptions-payment-stripe.php:195
 msgid "Customer not found"
 msgstr ""
 
-#: package/gateways/stripe-sepa/class-wps-subscriptions-payment-stripe-sepa.php:168
-#: package/gateways/stripe/class-wps-subscriptions-payment-stripe.php:215
+#: package/gateways/stripe-sepa/class-wps-subscriptions-payment-stripe-sepa.php:181
+#: package/gateways/stripe/class-wps-subscriptions-payment-stripe.php:249
 msgid ""
 "Sorry, we are unable to process your payment at this time. Please retry "
 "later."
 msgstr ""
 
-#: package/gateways/stripe-sepa/class-wps-subscriptions-payment-stripe-sepa.php:177
-#: package/gateways/stripe/class-wps-subscriptions-payment-stripe.php:223
+#: package/gateways/stripe-sepa/class-wps-subscriptions-payment-stripe-sepa.php:190
+#: package/gateways/stripe/class-wps-subscriptions-payment-stripe.php:257
 msgid "This transaction requires authentication."
 msgstr ""
 
-#: package/gateways/stripe-sepa/class-wps-subscriptions-payment-stripe-sepa.php:184
-#: package/gateways/stripe/class-wps-subscriptions-payment-stripe.php:230
+#: package/gateways/stripe-sepa/class-wps-subscriptions-payment-stripe-sepa.php:197
+#: package/gateways/stripe/class-wps-subscriptions-payment-stripe.php:264
 #, php-format
 msgid "Stripe charge awaiting authentication by user: %s."
 msgstr ""
 
-#: package/gateways/stripe/class-wps-subscriptions-payment-stripe-main.php:365
+#: package/gateways/stripe-sepa/class-wps-subscriptions-payment-stripe-sepa.php:212
+#, php-format
+msgid "Stripe SEPA renewal payment failed: %s"
+msgstr ""
+
+#: package/gateways/stripe/class-wps-subscriptions-payment-stripe-main.php:369
 #, php-format
 msgid ""
 "Future subscription renewals will be charged to Stripe payment method %1$s, "
 "used to pay renewal order #%2$s."
+msgstr ""
+
+#: package/gateways/stripe/class-wps-subscriptions-payment-stripe-main.php:497
+#, php-format
+msgid ""
+"Future renewals of subscription #%2$s will be charged to Stripe payment "
+"method %1$s, saved by the customer in My Account."
+msgstr ""
+
+#: package/gateways/stripe/class-wps-subscriptions-payment-stripe.php:227
+#, php-format
+msgid ""
+"Stripe payment method %1$s was detached from the customer. Trying the "
+"customer's default saved card %2$s instead."
+msgstr ""
+
+#: package/gateways/stripe/class-wps-subscriptions-payment-stripe.php:244
+#: package/gateways/stripe/class-wps-subscriptions-payment-stripe.php:344
+#, php-format
+msgid ""
+"Future subscription renewals will be charged to Stripe payment method %1$s, "
+"the customer's default saved card used for renewal order #%2$s."
+msgstr ""
+
+#: package/gateways/stripe/class-wps-subscriptions-payment-stripe.php:327
+#, php-format
+msgid ""
+"Stripe payment method %1$s is no longer attached to the customer. Using the "
+"customer's default saved card %2$s for this renewal."
+msgstr ""
+
+#: package/gateways/stripe/class-wps-subscriptions-payment-stripe.php:364
+#, php-format
+msgid ""
+"Stripe payment method %s was detached from the customer and no default saved "
+"card is available. The card has been cleared from the order to prevent "
+"repeated failed renewal attempts. Update the payment method to resume "
+"renewals."
+msgstr ""
+
+#: package/gateways/stripe/class-wps-subscriptions-payment-stripe.php:447
+msgid ""
+"The card saved for this subscription is no longer available. Please add a "
+"new card or pay this renewal manually."
+msgstr ""
+
+#: package/gateways/stripe/class-wps-subscriptions-payment-stripe.php:451
+#, php-format
+msgid ""
+"Renewal payment failed: Stripe payment method %1$s was detached from the "
+"customer, and charging the customer's default saved card also failed: %2$s"
+msgstr ""
+
+#: package/gateways/stripe/class-wps-subscriptions-payment-stripe.php:454
+#, php-format
+msgid ""
+"Renewal payment failed: Stripe payment method %s was detached from the "
+"customer and the customer has no other saved card. Automatic retries are "
+"stopped until the customer updates their payment method."
 msgstr ""
 
 #: package/gateways/woocybs/class-wps-subscriptions-payment-woocybs-main.php:154
@@ -5899,4 +5478,8 @@ msgstr ""
 
 #: subscriptions-for-woocommerce.php:814
 msgid "WooCommerce Subscripiton Pro"
+msgstr ""
+
+#: subscriptions-for-woocommerce.php:814
+msgid "."
 msgstr ""

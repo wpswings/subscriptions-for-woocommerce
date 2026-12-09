@@ -180,24 +180,21 @@ if ( ! class_exists( 'Wps_Subscriptions_Payment_Stripe' ) ) {
 						$wps_sfw_src_id     = ( $prepared_source && isset( $prepared_source->source ) ) ? $prepared_source->source : '';
 						$wps_sfw_src_type   = is_object( $wps_sfw_src_obj ) ? ( isset( $wps_sfw_src_obj->type ) ? $wps_sfw_src_obj->type : ( isset( $wps_sfw_src_obj->object ) ? $wps_sfw_src_obj->object : 'unknown' ) ) : 'none';
 						$wps_sfw_src_status = ( is_object( $wps_sfw_src_obj ) && isset( $wps_sfw_src_obj->status ) ) ? $wps_sfw_src_obj->status : 'n/a';
-						
 
 						if ( ! $prepared_source ) {
-							
+
 							throw new WC_Stripe_Exception( WC_Stripe_Helper::get_localized_messages()['missing'] );
 						}
 
 						$source_object = $prepared_source->source_object;
 
 						if ( ! $prepared_source->customer ) {
-							
+
 							throw new WC_Stripe_Exception(
 								'Failed to process renewal for order ' . $renewal_order->get_id() . '. Stripe customer id is missing in the order',
 								__( 'Customer not found', 'subscriptions-for-woocommerce' )
 							);
 						}
-
-						
 
 						/*
 						 * If we're doing a retry and source is chargeable, we need to pass
@@ -211,8 +208,6 @@ if ( ! class_exists( 'Wps_Subscriptions_Payment_Stripe' ) ) {
 							// Passing empty source will charge customer default.
 							$prepared_source->source = '';
 						}
-
-						
 
 						$response                   = $this->create_and_confirm_intent_for_off_session( $renewal_order, $prepared_source, $amount );
 						$is_authentication_required = $this->is_authentication_required_for_payment( $response );
@@ -276,7 +271,7 @@ if ( ! class_exists( 'Wps_Subscriptions_Payment_Stripe' ) ) {
 							$this->process_response( ( ! empty( $latest_charge ) ) ? $latest_charge : $response, $renewal_order );
 						}
 					} catch ( WC_Stripe_Exception $e ) {
-						
+
 						do_action( 'wc_gateway_stripe_process_payment_error', $e, $renewal_order );
 
 						$wps_wsp_stripe_message = method_exists( $e, 'getLocalizedMessage' ) ? $e->getLocalizedMessage() : $e->getMessage();
@@ -326,9 +321,9 @@ if ( ! class_exists( 'Wps_Subscriptions_Payment_Stripe' ) ) {
 			$fallback_source = $this->wps_sfw_get_default_stripe_source( $renewal_order, $parent_order, $prepared_source );
 
 			if ( $fallback_source ) {
-				/* translators: 1: detached Stripe payment method ID, 2: fallback Stripe payment method ID */
 				$renewal_order->add_order_note(
 					sprintf(
+						/* translators: 1: detached Stripe payment method ID, 2: fallback Stripe payment method ID */
 						__( 'Stripe payment method %1$s is no longer attached to the customer. Using the customer\'s default saved card %2$s for this renewal.', 'subscriptions-for-woocommerce' ),
 						$detached_pm_id,
 						$fallback_source->source
@@ -343,9 +338,9 @@ if ( ! class_exists( 'Wps_Subscriptions_Payment_Stripe' ) ) {
 						$order_helper->update_stripe_customer_id( $parent_order, $fallback_source->customer );
 					}
 					$parent_order->save();
-					/* translators: 1: Stripe payment method ID, 2: renewal order number */
 					$parent_order->add_order_note(
 						sprintf(
+							/* translators: 1: Stripe payment method ID, 2: renewal order number */
 							__( 'Future subscription renewals will be charged to Stripe payment method %1$s, the customer\'s default saved card used for renewal order #%2$s.', 'subscriptions-for-woocommerce' ),
 							$fallback_source->source,
 							$renewal_order->get_order_number()
@@ -363,9 +358,9 @@ if ( ! class_exists( 'Wps_Subscriptions_Payment_Stripe' ) ) {
 				$order_helper = WC_Stripe_Order_Helper::get_instance();
 				$order_helper->update_stripe_source_id( $parent_order, '' );
 				$parent_order->save();
-				/* translators: %s: detached Stripe payment method ID */
 				$parent_order->add_order_note(
 					sprintf(
+						/* translators: %s: detached Stripe payment method ID */
 						__( 'Stripe payment method %s was detached from the customer and no default saved card is available. The card has been cleared from the order to prevent repeated failed renewal attempts. Update the payment method to resume renewals.', 'subscriptions-for-woocommerce' ),
 						$detached_pm_id
 					)

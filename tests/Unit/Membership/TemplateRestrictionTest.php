@@ -22,7 +22,11 @@
  */
 class TemplateRestrictionTest extends WP_UnitTestCase {
 
-	/** @var int User ID for test fixtures. */
+	/**
+	 * User ID for test fixtures.
+	 *
+	 * @var int
+	 */
 	private $user_id;
 
 	/**
@@ -212,7 +216,10 @@ class TemplateRestrictionTest extends WP_UnitTestCase {
 
 		$out = $pro->build_teaser(
 			$post,
-			array( 'teaser_mode' => 'words', 'teaser_words' => 3 )
+			array(
+				'teaser_mode'  => 'words',
+				'teaser_words' => 3,
+			)
 		);
 
 		$this->assertStringContainsString( 'alpha', $out );
@@ -236,7 +243,13 @@ class TemplateRestrictionTest extends WP_UnitTestCase {
 
 		$this->assertSame(
 			'',
-			$pro->build_teaser( $post, array( 'teaser_mode' => 'words', 'teaser_words' => 0 ) )
+			$pro->build_teaser(
+				$post,
+				array(
+					'teaser_mode'  => 'words',
+					'teaser_words' => 0,
+				)
+			)
 		);
 	}
 
@@ -252,7 +265,13 @@ class TemplateRestrictionTest extends WP_UnitTestCase {
 
 		$this->assertSame(
 			'',
-			$pro->build_teaser( $post, array( 'teaser_mode' => 'words', 'teaser_words' => 10 ) )
+			$pro->build_teaser(
+				$post,
+				array(
+					'teaser_mode'  => 'words',
+					'teaser_words' => 10,
+				)
+			)
 		);
 	}
 
@@ -271,7 +290,10 @@ class TemplateRestrictionTest extends WP_UnitTestCase {
 		$pro  = new WPS_Template_Restriction();
 
 		$out = $pro->build_message_html(
-			array( 'plans' => array( 'gold' ), 'behavior' => 'template' ),
+			array(
+				'plans'    => array( 'gold' ),
+				'behavior' => 'template',
+			),
 			$post,
 			0
 		);
@@ -294,7 +316,10 @@ class TemplateRestrictionTest extends WP_UnitTestCase {
 		$pro  = new WPS_Template_Restriction();
 
 		$out = $pro->build_message_html(
-			array( 'plans' => array( 'gold' ), 'behavior' => 'template' ),
+			array(
+				'plans'    => array( 'gold' ),
+				'behavior' => 'template',
+			),
 			$post,
 			$this->user_id
 		);

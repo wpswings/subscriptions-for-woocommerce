@@ -40,4 +40,4 @@ if ( file_exists( $file ) && pathinfo( $file, PATHINFO_EXTENSION ) === 'php' ) {
 
 // Fall back to WordPress's front controller (handles all rewrites).
 chdir( $root );
-include $root . '/index.php';
+require $root . '/index.php';

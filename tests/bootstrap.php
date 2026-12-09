@@ -37,7 +37,7 @@ if ( ! defined( 'WP_TESTS_PHPUNIT_POLYFILLS_PATH' ) ) {
 if ( ! file_exists( "$_tests_dir/includes/functions.php" ) ) {
 	// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 	echo "Could not find {$_tests_dir}/includes/functions.php." . PHP_EOL;
-	echo "Run: bash tests/bin/install-wp-tests.sh <db> <user> <pass> <socket> latest true" . PHP_EOL;
+	echo 'Run: bash tests/bin/install-wp-tests.sh <db> <user> <pass> <socket> latest true' . PHP_EOL;
 	exit( 1 );
 }
 

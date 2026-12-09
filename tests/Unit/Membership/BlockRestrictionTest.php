@@ -18,7 +18,11 @@
  */
 class BlockRestrictionTest extends WP_UnitTestCase {
 
-	/** @var int User ID for test fixtures. */
+	/**
+	 * User ID for test fixtures.
+	 *
+	 * @var int
+	 */
 	private $user_id;
 
 	/**
@@ -160,7 +164,12 @@ class BlockRestrictionTest extends WP_UnitTestCase {
 		}
 
 		wp_set_current_user( $this->user_id );
-		$out = $this->render( array( 'wpsRestricted' => true, 'wpsRequiredPlans' => array( 'gold' ) ) );
+		$out = $this->render(
+			array(
+				'wpsRestricted'    => true,
+				'wpsRequiredPlans' => array( 'gold' ),
+			)
+		);
 		$this->assertStringNotContainsString( 'Secret', $out );
 	}
 
@@ -177,7 +186,12 @@ class BlockRestrictionTest extends WP_UnitTestCase {
 		wps_create_user_membership( $this->user_id, array( 'plan_slug' => 'gold' ) );
 		wp_set_current_user( $this->user_id );
 
-		$out = $this->render( array( 'wpsRestricted' => true, 'wpsRequiredPlans' => array( 'gold' ) ) );
+		$out = $this->render(
+			array(
+				'wpsRestricted'    => true,
+				'wpsRequiredPlans' => array( 'gold' ),
+			)
+		);
 		$this->assertSame( '<p>Secret</p>', $out );
 	}
 
@@ -194,7 +208,12 @@ class BlockRestrictionTest extends WP_UnitTestCase {
 		wps_create_user_membership( $this->user_id, array( 'plan_slug' => 'silver' ) );
 		wp_set_current_user( $this->user_id );
 
-		$out = $this->render( array( 'wpsRestricted' => true, 'wpsRequiredPlans' => array( 'gold' ) ) );
+		$out = $this->render(
+			array(
+				'wpsRestricted'    => true,
+				'wpsRequiredPlans' => array( 'gold' ),
+			)
+		);
 		$this->assertStringNotContainsString( 'Secret', $out );
 	}
 
@@ -274,7 +293,10 @@ class BlockRestrictionTest extends WP_UnitTestCase {
 		wp_set_current_user( $this->user_id );
 
 		$out = $this->render(
-			array( 'wpsRestricted' => true, 'wpsRequiredPlans' => array( 'gold', 'silver' ) )
+			array(
+				'wpsRestricted'    => true,
+				'wpsRequiredPlans' => array( 'gold', 'silver' ),
+			)
 		);
 		$this->assertSame( '<p>Secret</p>', $out );
 	}
@@ -293,7 +315,10 @@ class BlockRestrictionTest extends WP_UnitTestCase {
 		wp_set_current_user( $this->user_id );
 
 		$out = $this->render(
-			array( 'wpsRestricted' => true, 'wpsRequiredPlans' => array( 'gold', 'silver' ) )
+			array(
+				'wpsRestricted'    => true,
+				'wpsRequiredPlans' => array( 'gold', 'silver' ),
+			)
 		);
 		$this->assertSame( '<p>Secret</p>', $out );
 	}
@@ -313,7 +338,10 @@ class BlockRestrictionTest extends WP_UnitTestCase {
 		wp_set_current_user( $this->user_id );
 
 		$out = $this->render(
-			array( 'wpsRestricted' => true, 'wpsRequiredPlans' => array( 'gold', 'silver' ) )
+			array(
+				'wpsRestricted'    => true,
+				'wpsRequiredPlans' => array( 'gold', 'silver' ),
+			)
 		);
 		$this->assertSame( '<p>Secret</p>', $out );
 	}
@@ -332,7 +360,10 @@ class BlockRestrictionTest extends WP_UnitTestCase {
 		wp_set_current_user( $this->user_id );
 
 		$out = $this->render(
-			array( 'wpsRestricted' => true, 'wpsRequiredPlans' => array( 'gold', 'silver' ) )
+			array(
+				'wpsRestricted'    => true,
+				'wpsRequiredPlans' => array( 'gold', 'silver' ),
+			)
 		);
 		$this->assertStringNotContainsString( 'Secret', $out );
 	}
@@ -358,7 +389,10 @@ class BlockRestrictionTest extends WP_UnitTestCase {
 		wp_set_current_user( $this->user_id );
 
 		$out = $this->render(
-			array( 'wpsRestricted' => true, 'wpsRequiredPlans' => array( 'gold', 'silver' ) )
+			array(
+				'wpsRestricted'    => true,
+				'wpsRequiredPlans' => array( 'gold', 'silver' ),
+			)
 		);
 		$this->assertStringNotContainsString( 'Secret', $out );
 	}
@@ -376,7 +410,12 @@ class BlockRestrictionTest extends WP_UnitTestCase {
 		$admin = $this->factory->user->create( array( 'role' => 'administrator' ) );
 		wp_set_current_user( $admin );
 
-		$out = $this->render( array( 'wpsRestricted' => true, 'wpsRequiredPlans' => array( 'gold' ) ) );
+		$out = $this->render(
+			array(
+				'wpsRestricted'    => true,
+				'wpsRequiredPlans' => array( 'gold' ),
+			)
+		);
 		$this->assertSame( '<p>Secret</p>', $out );
 	}
 }

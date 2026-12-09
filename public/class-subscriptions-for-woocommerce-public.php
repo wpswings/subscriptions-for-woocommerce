@@ -106,7 +106,7 @@ class Subscriptions_For_Woocommerce_Public {
 	public function __construct( $plugin_name, $version ) {
 
 		$this->plugin_name = $plugin_name;
-		$this->version = $version;
+		$this->version     = $version;
 	}
 
 	/**
@@ -183,18 +183,18 @@ class Subscriptions_For_Woocommerce_Public {
 			$this->plugin_name,
 			'sfw_public_param',
 			array(
-				'ajaxurl' => admin_url( 'admin-ajax.php' ),
-				'cart_url' => wc_get_cart_url(),
-				'sfw_public_nonce'    => wp_create_nonce( 'wps_sfw_public_nonce' ),
+				'ajaxurl'          => admin_url( 'admin-ajax.php' ),
+				'cart_url'         => wc_get_cart_url(),
+				'sfw_public_nonce' => wp_create_nonce( 'wps_sfw_public_nonce' ),
 			)
 		);
 
 		wp_enqueue_script( $this->plugin_name );
 
 		if ( is_cart() || is_checkout() ) {
-			$text = null;
-			$has_subscription = false;
-			$has_subscription_box = false;
+			$text                  = null;
+			$has_subscription      = false;
+			$has_subscription_box  = false;
 			$subscription_box_text = '';
 
 			if ( ! empty( WC()->cart->cart_contents ) ) {
@@ -207,7 +207,7 @@ class Subscriptions_For_Woocommerce_Public {
 						$has_subscription = true;
 					}
 					if ( method_exists( $product, 'get_type' ) && 'subscription_box' === $product->get_type() ) {
-						$has_subscription_box = true;
+						$has_subscription_box  = true;
 						$subscription_box_text = (string) get_option( 'wps_sfw_subscription_box_place_order_button_text', '' );
 					}
 				}
@@ -234,9 +234,9 @@ class Subscriptions_For_Woocommerce_Public {
 				'wps_sfw_wc_blocks',
 				'sfw_public_block',
 				array(
-					'ajaxurl' => admin_url( 'admin-ajax.php' ),
+					'ajaxurl'                 => admin_url( 'admin-ajax.php' ),
 					'place_order_button_text' => $text,
-					'sfw_public_nonce'    => wp_create_nonce( 'wps_sfw_public_nonce' ),
+					'sfw_public_nonce'        => wp_create_nonce( 'wps_sfw_public_nonce' ),
 				)
 			);
 			wp_enqueue_script( 'wps_sfw_wc_blocks' );
@@ -260,9 +260,9 @@ class Subscriptions_For_Woocommerce_Public {
 		if ( 'variable' === $product_type ) {
 			return $price;
 		}
-		$product_id = $product->get_id();
+		$product_id                            = $product->get_id();
 		$wps_sfw_manage_subscription_box_price = wps_sfw_get_meta_data( $product_id, 'wps_sfw_manage_subscription_box_price', true );
-		$is_pro = apply_filters( 'wsp_sfw_check_pro_plugin', false );
+		$is_pro                                = apply_filters( 'wsp_sfw_check_pro_plugin', false );
 		if ( 'subscription_box' == $product_type && 'on' == $wps_sfw_manage_subscription_box_price && $is_pro ) {
 			return '';
 		}
@@ -276,7 +276,7 @@ class Subscriptions_For_Woocommerce_Public {
 	 * This function is used to show subscription price and interval on subscription product page.
 	 *
 	 * @name wps_sfw_subscription_product_get_price_html
-	 * @param mixed $price price.
+	 * @param mixed  $price price.
 	 * @param string $product product.
 	 * @param array  $cart_item cart_item.
 	 * @since    1.0.0
@@ -284,10 +284,10 @@ class Subscriptions_For_Woocommerce_Public {
 	public function wps_sfw_subscription_product_get_price_html( $price, $product, $cart_item = array() ) {
 
 		if ( is_object( $product ) ) {
-			$product_id = $product->get_id();
-			$wps_sfw_subscription_number = wps_sfw_get_meta_data( $product_id, 'wps_sfw_subscription_number', true );
+			$product_id                         = $product->get_id();
+			$wps_sfw_subscription_number        = wps_sfw_get_meta_data( $product_id, 'wps_sfw_subscription_number', true );
 			$wps_sfw_subscription_expiry_number = wps_sfw_get_meta_data( $product_id, 'wps_sfw_subscription_expiry_number', true );
-			$wps_sfw_subscription_interval = wps_sfw_get_meta_data( $product_id, 'wps_sfw_subscription_interval', true );
+			$wps_sfw_subscription_interval      = wps_sfw_get_meta_data( $product_id, 'wps_sfw_subscription_interval', true );
 
 			if ( isset( $wps_sfw_subscription_number ) && ! empty( $wps_sfw_subscription_number ) ) {
 				$wps_price_html = wps_sfw_get_time_interval_for_price( $wps_sfw_subscription_number, $wps_sfw_subscription_interval );
@@ -349,7 +349,7 @@ class Subscriptions_For_Woocommerce_Public {
 	 */
 	public function wps_sfw_get_free_trial_period_html( $product_id, $price ) {
 
-		$wps_sfw_subscription_free_trial_number = wps_sfw_get_meta_data( $product_id, 'wps_sfw_subscription_free_trial_number', true );
+		$wps_sfw_subscription_free_trial_number   = wps_sfw_get_meta_data( $product_id, 'wps_sfw_subscription_free_trial_number', true );
 		$wps_sfw_subscription_free_trial_interval = wps_sfw_get_meta_data( $product_id, 'wps_sfw_subscription_free_trial_interval', true );
 		if ( isset( $wps_sfw_subscription_free_trial_number ) && ! empty( $wps_sfw_subscription_free_trial_number ) ) {
 			$wps_price_html = wps_sfw_get_time_interval( $wps_sfw_subscription_free_trial_number, $wps_sfw_subscription_free_trial_interval );
@@ -474,15 +474,15 @@ class Subscriptions_For_Woocommerce_Public {
 		if ( isset( $cart_item['data'] ) && wps_sfw_check_product_is_subscription( $cart_item['data'] ) ) {
 			$product_id = $cart_item['product_id'];
 
-			$line_data = $this->wps_sfw_calculate_recurring_price( $cart_item, false );
-			$price = $line_data['line_total'];
+			$line_data   = $this->wps_sfw_calculate_recurring_price( $cart_item, false );
+			$price       = $line_data['line_total'];
 			$include_tax = get_option( 'woocommerce_prices_include_tax' );
 			if ( 'yes' === $include_tax ) {
 				$price = $price + $line_data['line_tax'];
 			}
 			$price = $price / $cart_item['quantity'];
 
-			$price = apply_filters( 'wps_sfw_recurring_price_info', $price, $cart_item, $product_id );
+			$price         = apply_filters( 'wps_sfw_recurring_price_info', $price, $cart_item, $product_id );
 			$product_price = wc_price( wc_get_price_to_display( $cart_item['data'], array( 'price' => $price ) ) );
 			// Use for role base pricing.
 			$product_price = apply_filters( 'wps_rbpfw_cart_price', $product_price, $cart_item );
@@ -490,17 +490,17 @@ class Subscriptions_For_Woocommerce_Public {
 		} else {
 			// subscription box.
 			$product_id = $cart_item['data']->get_id();
-			$product = wc_get_product( $product_id );
+			$product    = wc_get_product( $product_id );
 			if ( $product && $product->get_type() == 'subscription_box' ) {
 
-				$line_data = $this->wps_sfw_calculate_recurring_price( $cart_item, true );
+				$line_data      = $this->wps_sfw_calculate_recurring_price( $cart_item, true );
 				$renewal_amount = $line_data['line_total'] + $line_data['line_tax'] + $line_data['shipping_fee'];
 
 				$product_price = wc_price( wc_get_price_to_display( $cart_item['data'], array( 'price' => $renewal_amount ) ) );
 
-				$subscription_number = isset( $cart_item['wps_sfw_subscription_number'] ) ? $cart_item['wps_sfw_subscription_number'] : '';
-				$subscription_expiry_number = isset( $cart_item['wps_sfw_subscription_expiry_number'] ) ? $cart_item['wps_sfw_subscription_expiry_number'] : '';
-				$subscription_interval = isset( $cart_item['wps_sfw_subscription_interval'] ) ? $cart_item['wps_sfw_subscription_interval'] : '';
+				$subscription_number          = isset( $cart_item['wps_sfw_subscription_number'] ) ? $cart_item['wps_sfw_subscription_number'] : '';
+				$subscription_expiry_number   = isset( $cart_item['wps_sfw_subscription_expiry_number'] ) ? $cart_item['wps_sfw_subscription_expiry_number'] : '';
+				$subscription_interval        = isset( $cart_item['wps_sfw_subscription_interval'] ) ? $cart_item['wps_sfw_subscription_interval'] : '';
 				$subscription_expiry_interval = isset( $cart_item['wps_sfw_subscription_expiry_interval'] ) ? $cart_item['wps_sfw_subscription_expiry_interval'] : '';
 
 				$wps_price = wps_sfw_get_time_interval_for_price( $subscription_number, $subscription_interval );
@@ -538,7 +538,7 @@ class Subscriptions_For_Woocommerce_Public {
 			foreach ( $cart->cart_contents as $key => $cart_data ) {
 				if ( wps_sfw_check_product_is_subscription( $cart_data['data'] ) ) {
 
-					$product_id = $cart_data['data']->get_id();
+					$product_id                = $cart_data['data']->get_id();
 					$wps_sfw_free_trial_number = $this->wps_sfw_get_subscription_trial_period_number( $product_id );
 
 					if ( isset( $wps_sfw_free_trial_number ) && ! empty( $wps_sfw_free_trial_number ) ) {
@@ -576,7 +576,7 @@ class Subscriptions_For_Woocommerce_Public {
 
 					$product_id = $cart_data['data']->get_id();
 					// Add signup fee.
-					$product_id = isset( $cart_data['variation_id'] ) && $cart_data['variation_id'] ? $cart_data['variation_id'] : $cart_data['product_id'];
+					$product_id             = isset( $cart_data['variation_id'] ) && $cart_data['variation_id'] ? $cart_data['variation_id'] : $cart_data['product_id'];
 					$wps_sfw_get_signup_fee = $this->wps_sfw_get_subscription_initial_signup_price( $product_id );
 					$wps_sfw_get_signup_fee = is_numeric( $wps_sfw_get_signup_fee ) ? (float) $wps_sfw_get_signup_fee : 0;
 					if ( $wps_sfw_get_signup_fee && apply_filters( 'wps_sfw_allow_signup_fee', true, $cart_data ) ) {
@@ -651,17 +651,17 @@ class Subscriptions_For_Woocommerce_Public {
 
 					$show_price = $line_data['line_total'] + $line_data['line_tax'];
 
-					$wps_recurring_data['wps_recurring_total'] = $show_price;
+					$wps_recurring_data['wps_recurring_total']      = $show_price;
 					$wps_recurring_data['wps_show_recurring_total'] = $show_price;
-					$wps_recurring_data['product_id'] = $product_id;
-					$wps_recurring_data['product_name'] = $cart_item['data']->get_name();
-					$wps_recurring_data['product_qty'] = $cart_item['quantity'];
+					$wps_recurring_data['product_id']               = $product_id;
+					$wps_recurring_data['product_name']             = $cart_item['data']->get_name();
+					$wps_recurring_data['product_qty']              = $cart_item['quantity'];
 
-					$wps_recurring_data['line_tax_data'] = $line_data['line_tax_data'];
-					$wps_recurring_data['line_subtotal'] = $line_data['line_subtotal'];
+					$wps_recurring_data['line_tax_data']     = $line_data['line_tax_data'];
+					$wps_recurring_data['line_subtotal']     = $line_data['line_subtotal'];
 					$wps_recurring_data['line_subtotal_tax'] = $line_data['line_subtotal_tax'];
-					$wps_recurring_data['line_total'] = $line_data['line_total'];
-					$wps_recurring_data['line_tax'] = $line_data['line_tax'];
+					$wps_recurring_data['line_total']        = $line_data['line_total'];
+					$wps_recurring_data['line_tax']          = $line_data['line_tax'];
 
 					$wps_recurring_data['cart_price'] = $price;
 
@@ -706,12 +706,12 @@ class Subscriptions_For_Woocommerce_Public {
 
 		$wps_recurring_data = array();
 
-		$wps_sfw_subscription_number = wps_sfw_get_meta_data( $product_id, 'wps_sfw_subscription_number', true );
+		$wps_sfw_subscription_number   = wps_sfw_get_meta_data( $product_id, 'wps_sfw_subscription_number', true );
 		$wps_sfw_subscription_interval = wps_sfw_get_meta_data( $product_id, 'wps_sfw_subscription_interval', true );
 
-		$wps_recurring_data['wps_sfw_subscription_number'] = $wps_sfw_subscription_number;
+		$wps_recurring_data['wps_sfw_subscription_number']   = $wps_sfw_subscription_number;
 		$wps_recurring_data['wps_sfw_subscription_interval'] = $wps_sfw_subscription_interval;
-		$wps_sfw_subscription_expiry_number = wps_sfw_get_meta_data( $product_id, 'wps_sfw_subscription_expiry_number', true );
+		$wps_sfw_subscription_expiry_number                  = wps_sfw_get_meta_data( $product_id, 'wps_sfw_subscription_expiry_number', true );
 
 		if ( isset( $wps_sfw_subscription_expiry_number ) && ! empty( $wps_sfw_subscription_expiry_number ) ) {
 			$wps_recurring_data['wps_sfw_subscription_expiry_number'] = $wps_sfw_subscription_expiry_number;
@@ -754,8 +754,8 @@ class Subscriptions_For_Woocommerce_Public {
 	 */
 	public function wps_sfw_create_subscription( $order, $posted_data, $wps_recurring_data, $cart_item ) {
 		if ( ! empty( $order ) ) {
-			$order_id = $order->get_id();
-			$current_date  = current_time( 'timestamp' );
+			$order_id     = $order->get_id();
+			$current_date = current_time( 'timestamp' );
 
 			// subscription box.
 			wps_sfw_add_attached_product_for_subscription_box( $order_id );
@@ -767,8 +767,8 @@ class Subscriptions_For_Woocommerce_Public {
 				'wps_schedule_start' => $current_date,
 			);
 
-			$wps_args = wp_parse_args( $wps_recurring_data, $wps_default_args );
-			$get_wps_payment_method = null;
+			$wps_args                     = wp_parse_args( $wps_recurring_data, $wps_default_args );
+			$get_wps_payment_method       = null;
 			$get_wps_payment_method_title = null;
 			if ( isset( $posted_data['payment_method'] ) && $posted_data['payment_method'] ) {
 				$wps_enabled_gateways = WC()->payment_gateways->get_available_payment_gateways();
@@ -780,18 +780,18 @@ class Subscriptions_For_Woocommerce_Public {
 					$wps_args['_payment_method_title'] = $wps_payment_method->get_title();
 				}
 			}
-			$wps_args['wps_order_currency'] = $order->get_currency();
+			$wps_args['wps_order_currency']      = $order->get_currency();
 			$wps_args['wps_subscription_status'] = 'pending';
 
 			$wps_args = apply_filters( 'wps_sfw_new_subscriptions_data', $wps_args );
 			// translators: post title date parsed by strftime.
-			$post_title_date = gmdate( _x( '%1$b %2$d, %Y @ %I:%M %p', 'subscription post title. "Subscriptions order - <this>"', 'subscriptions-for-woocommerce' ) );
-			$wps_subscription_data = array();
-			$wps_subscription_data['post_type']     = 'wps_subscriptions';
+			$post_title_date                    = gmdate( _x( '%1$b %2$d, %Y @ %I:%M %p', 'subscription post title. "Subscriptions order - <this>"', 'subscriptions-for-woocommerce' ) );
+			$wps_subscription_data              = array();
+			$wps_subscription_data['post_type'] = 'wps_subscriptions';
 
-			$wps_subscription_data['post_status']   = 'wc-wps_renewal';
-			$wps_subscription_data['post_author']   = 1;
-			$wps_subscription_data['post_parent']   = $order_id;
+			$wps_subscription_data['post_status'] = 'wc-wps_renewal';
+			$wps_subscription_data['post_author'] = 1;
+			$wps_subscription_data['post_parent'] = $order_id;
 			/* translators: %s: post title date */
 			$wps_subscription_data['post_title']    = sprintf( _x( 'WPS Subscription &ndash; %s', 'Subscription post title', 'subscriptions-for-woocommerce' ), $post_title_date );
 			$wps_subscription_data['post_date_gmt'] = $order->get_date_created()->date( 'Y-m-d H:i:s' );
@@ -826,7 +826,7 @@ class Subscriptions_For_Woocommerce_Public {
 			/*if free trial*/
 			$_product = $cart_item['data'];
 
-			$billing_details = $order->get_address( 'billing' );
+			$billing_details  = $order->get_address( 'billing' );
 			$shipping_details = $order->get_address( 'shipping' );
 
 			$new_order->set_address( $billing_details, 'billing' );
@@ -926,8 +926,8 @@ class Subscriptions_For_Woocommerce_Public {
 	 * @since    1.0.1
 	 */
 	public function wps_sfw_set_customer_address( $wps_subscription ) {
-		$wps_sfw_billing_country = $wps_subscription->get_billing_country();
-		$wps_sfw_billing_state = $wps_subscription->get_billing_state();
+		$wps_sfw_billing_country  = $wps_subscription->get_billing_country();
+		$wps_sfw_billing_state    = $wps_subscription->get_billing_state();
 		$wps_sfw_billing_postcode = $wps_subscription->get_billing_postcode();
 		if ( $wps_sfw_billing_country ) {
 			WC()->customer->set_billing_country( $wps_sfw_billing_country );
@@ -949,7 +949,7 @@ class Subscriptions_For_Woocommerce_Public {
 	 */
 	public function wps_sfw_set_customer_address_for_payment( $wps_subscription ) {
 		$wps_subscription_billing_country  = $wps_subscription->get_billing_country();
-		$wps_subscription_billing_state  = $wps_subscription->get_billing_state();
+		$wps_subscription_billing_state    = $wps_subscription->get_billing_state();
 		$wps_subscription_billing_postcode = $wps_subscription->get_billing_postcode();
 		$wps_subscription_billing_city     = $wps_subscription->get_billing_postcode();
 
@@ -981,7 +981,7 @@ class Subscriptions_For_Woocommerce_Public {
 		if ( ! isset( $_POST['wps_change_change_payment'] ) && empty( $_POST['wps_change_change_payment'] ) ) {
 			return;
 		}
-		$subscription_id = absint( $_POST['wps_change_change_payment'] );
+		$subscription_id  = absint( $_POST['wps_change_change_payment'] );
 		$wps_subscription = wc_get_order( $subscription_id );
 
 		ob_start();
@@ -1131,7 +1131,7 @@ class Subscriptions_For_Woocommerce_Public {
 		$logout = $items['customer-logout'];
 		unset( $items['customer-logout'] );
 		$items['wps_subscriptions'] = __( 'Subscriptions', 'subscriptions-for-woocommerce' );
-		$items['customer-logout'] = $logout;
+		$items['customer-logout']   = $logout;
 
 		return $items;
 	}
@@ -1146,7 +1146,7 @@ class Subscriptions_For_Woocommerce_Public {
 	public function wps_sfw_subscription_dashboard_content( $wps_current_page = 1 ) {
 
 		global $wpdb;
-		$user_id = get_current_user_id();
+		$user_id          = get_current_user_id();
 		$user_id          = absint( $user_id );
 		$is_hpos          = OrderUtil::custom_orders_table_usage_is_enabled();
 		$wps_per_page     = get_option( 'posts_per_page', 10 );
@@ -1154,16 +1154,16 @@ class Subscriptions_For_Woocommerce_Public {
 		$offset           = ( $wps_current_page - 1 ) * $wps_per_page;
 
 		if ( $is_hpos ) {
-			$table      = $wpdb->prefix . 'wc_orders';
-			$meta_table = $wpdb->prefix . 'wc_orders_meta';
-			$id_field   = 'id';
-			$type_field = 'type';
+			$table          = $wpdb->prefix . 'wc_orders';
+			$meta_table     = $wpdb->prefix . 'wc_orders_meta';
+			$id_field       = 'id';
+			$type_field     = 'type';
 			$order_id_field = 'order_id';
 		} else {
-			$table      = $wpdb->prefix . 'posts';
-			$meta_table = $wpdb->prefix . 'postmeta';
-			$id_field   = 'ID';
-			$type_field = 'post_type';
+			$table          = $wpdb->prefix . 'posts';
+			$meta_table     = $wpdb->prefix . 'postmeta';
+			$id_field       = 'ID';
+			$type_field     = 'post_type';
 			$order_id_field = 'post_id';
 		}
 
@@ -1177,7 +1177,7 @@ class Subscriptions_For_Woocommerce_Public {
 			AND {$table}.{$type_field} = 'wps_subscriptions'
 		";
 
-		$total_count = $wpdb->get_var( $wpdb->prepare( $sql_count, $user_id ) ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
+		$total_count   = $wpdb->get_var( $wpdb->prepare( $sql_count, $user_id ) ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
 		$wps_num_pages = ceil( $total_count / $wps_per_page );
 
 		// Paginated query.
@@ -1209,12 +1209,12 @@ class Subscriptions_For_Woocommerce_Public {
 		wc_get_template(
 			$this->wps_sfw_get_subscription_list_template(),
 			array(
-				'wps_subscriptions' => $subscription_ids,
+				'wps_subscriptions'        => $subscription_ids,
 				'wps_all_subscription_ids' => $wps_all_subscription_ids,
-				'wps_total_count'   => $total_count,
-				'wps_current_page'  => $wps_current_page,
-				'wps_num_pages' => $wps_num_pages,
-				'paginate'      => true,
+				'wps_total_count'          => $total_count,
+				'wps_current_page'         => $wps_current_page,
+				'wps_num_pages'            => $wps_num_pages,
+				'paginate'                 => true,
 			),
 			'',
 			SUBSCRIPTIONS_FOR_WOOCOMMERCE_DIR_PATH . 'public/partials/templates/'
@@ -1254,7 +1254,7 @@ class Subscriptions_For_Woocommerce_Public {
 		}
 
 		if ( isset( $susbcription ) && ! empty( $susbcription ) ) {
-			$price = $susbcription->get_total();
+			$price         = $susbcription->get_total();
 			$wps_curr_args = array(
 				'currency' => $susbcription->get_currency(),
 			);
@@ -1265,13 +1265,13 @@ class Subscriptions_For_Woocommerce_Public {
 
 		$price = apply_filters( 'wps_sfw_sub_recurring_total_my_account_page', $price, $subscription_id );
 
-		$price = wc_price( $price, $wps_curr_args );
-		$wps_recurring_number = wps_sfw_get_meta_data( $subscription_id, 'wps_sfw_subscription_number', true );
+		$price                  = wc_price( $price, $wps_curr_args );
+		$wps_recurring_number   = wps_sfw_get_meta_data( $subscription_id, 'wps_sfw_subscription_number', true );
 		$wps_recurring_interval = wps_sfw_get_meta_data( $subscription_id, 'wps_sfw_subscription_interval', true );
-		$wps_price_html = wps_sfw_get_time_interval_for_price( $wps_recurring_number, $wps_recurring_interval );
+		$wps_price_html         = wps_sfw_get_time_interval_for_price( $wps_recurring_number, $wps_recurring_interval );
 
 		/* translators: %s: subscription interval */
-		$price .= sprintf( esc_html( ' / %s ' ), $wps_price_html );
+		$price                  .= sprintf( esc_html( ' / %s ' ), $wps_price_html );
 		$wps_subscription_status = wps_sfw_get_meta_data( $subscription_id, 'wps_subscription_status', true );
 		if ( 'cancelled' === $wps_subscription_status ) {
 			$price = '---';
@@ -1403,15 +1403,15 @@ class Subscriptions_For_Woocommerce_Public {
 		if ( $old_status != $new_status ) {
 			if ( 'completed' == $new_status || 'processing' == $new_status ) {
 				$wps_has_susbcription = wps_sfw_get_meta_data( $order_id, 'wps_sfw_order_has_subscription', true );
-				$is_activated = wps_sfw_get_meta_data( $order_id, 'wps_sfw_subscription_activated', true );
+				$is_activated         = wps_sfw_get_meta_data( $order_id, 'wps_sfw_subscription_activated', true );
 
 				if ( 'yes' == $wps_has_susbcription && 'yes' !== $is_activated ) {
 
 					if ( OrderUtil::custom_orders_table_usage_is_enabled() ) {
-						$args = array(
-							'number' => 1,
-							'return' => 'ids',
-							'type'   => 'wps_subscriptions',
+						$args              = array(
+							'number'     => 1,
+							'return'     => 'ids',
+							'type'       => 'wps_subscriptions',
 							'meta_query' => array(
 								'relation' => 'AND',
 								array(
@@ -1426,11 +1426,11 @@ class Subscriptions_For_Woocommerce_Public {
 						);
 						$wps_subscriptions = wc_get_orders( $args );
 					} else {
-						$args = array(
+						$args              = array(
 							'numberposts' => -1,
 							'post_type'   => 'wps_subscriptions',
-							'post_status'   => 'wc-wps_renewal',
-							'meta_query' => array(
+							'post_status' => 'wc-wps_renewal',
+							'meta_query'  => array(
 								'relation' => 'AND',
 								array(
 									'key'   => 'wps_parent_order',
@@ -1494,7 +1494,7 @@ class Subscriptions_For_Woocommerce_Public {
 			} elseif ( 'failed' == $new_status || 'pending' == $new_status || 'wps_renewal' == $new_status ) {
 				// Renewal order handling.
 				$subscription_id = wps_sfw_get_meta_data( $order_id, 'wps_sfw_subscription', true );
-				$renewal_order = wps_sfw_get_meta_data( $order_id, 'wps_sfw_renewal_order', true );
+				$renewal_order   = wps_sfw_get_meta_data( $order_id, 'wps_sfw_renewal_order', true );
 				if ( $subscription_id && 'yes' == $renewal_order ) {
 					wps_sfw_update_meta_data( $subscription_id, 'wps_subscription_status', 'on-hold' );
 				}
@@ -1511,8 +1511,8 @@ class Subscriptions_For_Woocommerce_Public {
 	 * @since 1.0.0
 	 */
 	public function wps_sfw_check_next_payment_date( $subscription_id, $wps_next_payment_date ) {
-		$wps_sfw_subscription_number = wps_sfw_get_meta_data( $subscription_id, 'wps_sfw_subscription_number', true );
-		$wps_sfw_subscription_expiry_number = wps_sfw_get_meta_data( $subscription_id, 'wps_sfw_subscription_expiry_number', true );
+		$wps_sfw_subscription_number            = wps_sfw_get_meta_data( $subscription_id, 'wps_sfw_subscription_number', true );
+		$wps_sfw_subscription_expiry_number     = wps_sfw_get_meta_data( $subscription_id, 'wps_sfw_subscription_expiry_number', true );
 		$wps_sfw_subscription_free_trial_number = wps_sfw_get_meta_data( $subscription_id, 'wps_sfw_subscription_free_trial_number', true );
 
 		if ( empty( $wps_sfw_subscription_free_trial_number ) ) {
@@ -1578,7 +1578,7 @@ class Subscriptions_For_Woocommerce_Public {
 	 * @since 1.0.0
 	 */
 	public function wps_sfw_woocommerce_cart_needs_payment( $wps_needs_payment, $cart ) {
-		$wps_is_payment = false;
+		$wps_is_payment            = false;
 		$wps_cart_has_subscription = false;
 		if ( $wps_needs_payment ) {
 			return $wps_needs_payment;
@@ -1589,8 +1589,8 @@ class Subscriptions_For_Woocommerce_Public {
 
 				if ( wps_sfw_check_product_is_subscription( $cart_item['data'] ) ) {
 					$wps_cart_has_subscription = true;
-					$product_id = $cart_item['data']->get_id();
-					$wps_free_trial_length = wps_sfw_get_meta_data( $product_id, 'wps_sfw_subscription_free_trial_number', true );
+					$product_id                = $cart_item['data']->get_id();
+					$wps_free_trial_length     = wps_sfw_get_meta_data( $product_id, 'wps_sfw_subscription_free_trial_number', true );
 					if ( $wps_free_trial_length > 0 ) {
 						$wps_is_payment = true;
 						break;
@@ -1626,9 +1626,9 @@ class Subscriptions_For_Woocommerce_Public {
 				if ( 'yes' == $wps_has_susbcription ) {
 
 					if ( OrderUtil::custom_orders_table_usage_is_enabled() ) {
-						$args = array(
-							'return' => 'ids',
-							'type'   => 'wps_subscriptions',
+						$args              = array(
+							'return'     => 'ids',
+							'type'       => 'wps_subscriptions',
 							'meta_query' => array(
 								'relation' => 'AND',
 								array(
@@ -1643,11 +1643,11 @@ class Subscriptions_For_Woocommerce_Public {
 						);
 						$wps_subscriptions = wc_get_orders( $args );
 					} else {
-						$args = array(
+						$args              = array(
 							'numberposts' => -1,
 							'post_type'   => 'wps_subscriptions',
-							'post_status'   => 'wc-wps_renewal',
-							'meta_query' => array(
+							'post_status' => 'wc-wps_renewal',
+							'meta_query'  => array(
 								'relation' => 'AND',
 								array(
 									'key'   => 'wps_parent_order',
@@ -1697,9 +1697,9 @@ class Subscriptions_For_Woocommerce_Public {
 			$parent_order = wps_sfw_get_meta_data( $order_id, 'wps_sfw_parent_order_id', true );
 
 			if ( OrderUtil::custom_orders_table_usage_is_enabled() ) {
-				$args = array(
-					'return' => 'ids',
-					'type'   => 'wps_subscriptions',
+				$args              = array(
+					'return'     => 'ids',
+					'type'       => 'wps_subscriptions',
 					'meta_query' => array(
 						'relation' => 'AND',
 						array(
@@ -1714,11 +1714,11 @@ class Subscriptions_For_Woocommerce_Public {
 				);
 				$wps_subscriptions = wc_get_orders( $args );
 			} else {
-				$args = array(
+				$args              = array(
 					'numberposts' => -1,
 					'post_type'   => 'wps_subscriptions',
-					'post_status'   => 'wc-wps_renewal',
-					'meta_query' => array(
+					'post_status' => 'wc-wps_renewal',
+					'meta_query'  => array(
 						'relation' => 'AND',
 						array(
 							'key'   => 'wps_parent_order',
@@ -1776,7 +1776,7 @@ class Subscriptions_For_Woocommerce_Public {
 					if ( ! $wps_skip_creating_subscription ) {
 						continue;
 					}
-					$line_data = $this->wps_sfw_calculate_recurring_price( $cart_item, true );
+					$line_data      = $this->wps_sfw_calculate_recurring_price( $cart_item, true );
 					$renewal_amount = $line_data['line_total'] + $line_data['line_tax'] + $line_data['shipping_fee'];
 					$product_price  = wc_price( wc_get_price_to_display( $cart_item['data'], array( 'price' => $renewal_amount ) ) );
 					$renewal_amount = $this->wps_sfw_subscription_product_get_price_html( $product_price, $cart_item['data'], $cart_item );
@@ -1807,17 +1807,17 @@ class Subscriptions_For_Woocommerce_Public {
 				} else {
 					// subscription box.
 					$product_id = $cart_item['data']->get_id();
-					$product = wc_get_product( $product_id );
+					$product    = wc_get_product( $product_id );
 					if ( $product && $product->get_type() == 'subscription_box' ) {
 
-						$line_data = $this->wps_sfw_calculate_recurring_price( $cart_item, true );
+						$line_data      = $this->wps_sfw_calculate_recurring_price( $cart_item, true );
 						$renewal_amount = $line_data['line_total'] + $line_data['line_tax'] + $line_data['shipping_fee'];
 
 						$product_price = wc_price( wc_get_price_to_display( $cart_item['data'], array( 'price' => $renewal_amount ) ) );
 
-						$subscription_number = isset( $cart_item['wps_sfw_subscription_number'] ) ? $cart_item['wps_sfw_subscription_number'] : '';
-						$subscription_expiry_number = isset( $cart_item['wps_sfw_subscription_expiry_number'] ) ? $cart_item['wps_sfw_subscription_expiry_number'] : '';
-						$subscription_interval = isset( $cart_item['wps_sfw_subscription_interval'] ) ? $cart_item['wps_sfw_subscription_interval'] : '';
+						$subscription_number          = isset( $cart_item['wps_sfw_subscription_number'] ) ? $cart_item['wps_sfw_subscription_number'] : '';
+						$subscription_expiry_number   = isset( $cart_item['wps_sfw_subscription_expiry_number'] ) ? $cart_item['wps_sfw_subscription_expiry_number'] : '';
+						$subscription_interval        = isset( $cart_item['wps_sfw_subscription_interval'] ) ? $cart_item['wps_sfw_subscription_interval'] : '';
 						$subscription_expiry_interval = isset( $cart_item['wps_sfw_subscription_expiry_interval'] ) ? $cart_item['wps_sfw_subscription_expiry_interval'] : '';
 
 						$wps_price = wps_sfw_get_time_interval_for_price( $subscription_number, $subscription_interval );
@@ -1867,7 +1867,7 @@ class Subscriptions_For_Woocommerce_Public {
 		$include_tax = get_option( 'woocommerce_prices_include_tax' );
 
 		$line_subtotal_tax = 0;
-		$line_tax = 0;
+		$line_tax          = 0;
 
 		// Get the only item price from the cart.
 		if ( 'yes' === $include_tax ) {
@@ -1881,8 +1881,8 @@ class Subscriptions_For_Woocommerce_Public {
 		$qty = $cart_item['quantity'];
 
 		// Make sure you have correct line data if coupon applied on the cart.
-		$is_coupon_applied = false;
-		$is_initital_discount = false;
+		$is_coupon_applied           = false;
+		$is_initital_discount        = false;
 		$is_recurring_coupon_applied = false;
 
 		$coupons = WC()->cart->get_applied_coupons();
@@ -1914,7 +1914,7 @@ class Subscriptions_For_Woocommerce_Public {
 			$get_membershipprice = wps_sfw_get_meta_data( $product_id, 'wps_membership_plan_price', true );
 			if ( ! empty( $get_membershipprice ) ) {
 				$line_subtotal = $get_membershipprice * $cart_item['quantity'];
-				$line_total = $get_membershipprice * $cart_item['quantity'];
+				$line_total    = $get_membershipprice * $cart_item['quantity'];
 			}
 		}
 
@@ -1928,19 +1928,19 @@ class Subscriptions_For_Woocommerce_Public {
 		if ( function_exists( 'wps_sfw_is_woocommerce_tax_enabled' ) && wps_sfw_is_woocommerce_tax_enabled() ) {
 			if ( 'yes' === $include_tax ) {
 				$line_subtotal_tax = WC_Tax::get_tax_total( WC_Tax::calc_inclusive_tax( $line_subtotal, $tax_rates ) );
-				$line_tax     = WC_Tax::get_tax_total( WC_Tax::calc_inclusive_tax( $line_total, $tax_rates ) );
+				$line_tax          = WC_Tax::get_tax_total( WC_Tax::calc_inclusive_tax( $line_total, $tax_rates ) );
 
 				$line_total    = $line_total - $line_tax;
 				$line_subtotal = $line_subtotal - $line_subtotal_tax;
 			} else {
 				$line_subtotal_tax = WC_Tax::get_tax_total( WC_Tax::calc_exclusive_tax( $line_subtotal, $tax_rates ) );
-				$line_tax     = WC_Tax::get_tax_total( WC_Tax::calc_exclusive_tax( $line_total, $tax_rates ) );
+				$line_tax          = WC_Tax::get_tax_total( WC_Tax::calc_exclusive_tax( $line_total, $tax_rates ) );
 			}
 		}
 
 		if ( $is_coupon_applied ) {
 			$line_total = $line_subtotal;
-			$line_tax = $line_subtotal_tax;
+			$line_tax   = $line_subtotal_tax;
 		}
 
 		// Prepare the line data.
@@ -1948,7 +1948,7 @@ class Subscriptions_For_Woocommerce_Public {
 			'subtotal' => array( $line_subtotal_tax ),
 			'total'    => array( $line_tax ),
 		);
-		$line_data = array(
+		$line_data     = array(
 			'line_total'        => $line_total,
 			'line_subtotal'     => $line_subtotal,
 			'line_tax'          => $line_tax,
@@ -1988,9 +1988,9 @@ class Subscriptions_For_Woocommerce_Public {
 					if ( ! $wps_skip_creating_subscription ) {
 						continue;
 					}
-					$line_data = $this->wps_sfw_calculate_recurring_price( $cart_item, true );
+					$line_data      = $this->wps_sfw_calculate_recurring_price( $cart_item, true );
 					$renewal_amount = $line_data['line_total'] + $line_data['line_tax'] + $line_data['shipping_fee'];
-					$product_price = wc_price( wc_get_price_to_display( $cart_item['data'], array( 'price' => $renewal_amount ) ) );
+					$product_price  = wc_price( wc_get_price_to_display( $cart_item['data'], array( 'price' => $renewal_amount ) ) );
 
 					$renewal_amount = $this->wps_sfw_subscription_product_get_price_html( $product_price, $cart_item['data'], $cart_item );
 
@@ -1998,7 +1998,7 @@ class Subscriptions_For_Woocommerce_Public {
 
 					$product_name = '<a href="' . esc_url( $product_permalink ) . '" target="_blank">' . esc_html( $cart_item['data']->get_name() ) . '</a><br>';
 					$product_name = apply_filters( 'wps_sfw_product_name_modification_checkout', $product_name, $cart_item );
-					$content .=
+					$content     .=
 						'<div class="wps_recurring_bifurcation_wrapper"><tr class="order-total wps_wsp_recurring_total_tr">
 						<th><h4>' . esc_attr__( 'Renewal For', 'subscriptions-for-woocommerce' ) . ' ' . wp_kses_post( $product_name ) . '</h4></th>
 						<td>
@@ -2014,16 +2014,16 @@ class Subscriptions_For_Woocommerce_Public {
 				} else {
 					// subscription box.
 					$product_id = $cart_item['data']->get_id();
-					$product = wc_get_product( $product_id );
+					$product    = wc_get_product( $product_id );
 					if ( $product && $product->get_type() == 'subscription_box' ) {
-						$line_data = $this->wps_sfw_calculate_recurring_price( $cart_item, true );
+						$line_data      = $this->wps_sfw_calculate_recurring_price( $cart_item, true );
 						$renewal_amount = $line_data['line_total'] + $line_data['line_tax'] + $line_data['shipping_fee'];
 
 						$product_price = wc_price( wc_get_price_to_display( $cart_item['data'], array( 'price' => $renewal_amount ) ) );
 
-						$subscription_number = isset( $cart_item['wps_sfw_subscription_number'] ) ? $cart_item['wps_sfw_subscription_number'] : '';
-						$subscription_expiry_number = isset( $cart_item['wps_sfw_subscription_expiry_number'] ) ? $cart_item['wps_sfw_subscription_expiry_number'] : '';
-						$subscription_interval = isset( $cart_item['wps_sfw_subscription_interval'] ) ? $cart_item['wps_sfw_subscription_interval'] : '';
+						$subscription_number          = isset( $cart_item['wps_sfw_subscription_number'] ) ? $cart_item['wps_sfw_subscription_number'] : '';
+						$subscription_expiry_number   = isset( $cart_item['wps_sfw_subscription_expiry_number'] ) ? $cart_item['wps_sfw_subscription_expiry_number'] : '';
+						$subscription_interval        = isset( $cart_item['wps_sfw_subscription_interval'] ) ? $cart_item['wps_sfw_subscription_interval'] : '';
 						$subscription_expiry_interval = isset( $cart_item['wps_sfw_subscription_expiry_interval'] ) ? $cart_item['wps_sfw_subscription_expiry_interval'] : '';
 
 						$wps_price = wps_sfw_get_time_interval_for_price( $subscription_number, $subscription_interval );
@@ -2034,7 +2034,7 @@ class Subscriptions_For_Woocommerce_Public {
 
 						$product_name = esc_html( $cart_item['data']->get_name() ) . '<br>';
 						$product_name = apply_filters( 'wps_sfw_product_name_modification_checkout', $product_name, $cart_item );
-						$content .=
+						$content     .=
 							'<div class="wps_recurring_bifurcation_wrapper"><tr class="order-total wps_wsp_recurring_total_tr">
 						<th><h4>' . esc_attr__( 'Renewal For', 'subscriptions-for-woocommerce' ) . ' ' . wp_kses_post( $product_name ) . '</h4></th>
 						<td>
@@ -2075,10 +2075,10 @@ class Subscriptions_For_Woocommerce_Public {
 		$price   = null;
 		$product = $cart_item['data'];
 		if ( is_object( $product ) ) {
-			$product_id = $product->get_id();
-			$wps_sfw_subscription_number = wps_sfw_get_meta_data( $product_id, 'wps_sfw_subscription_number', true );
-			$wps_sfw_subscription_expiry_number = wps_sfw_get_meta_data( $product_id, 'wps_sfw_subscription_expiry_number', true );
-			$wps_sfw_subscription_interval = wps_sfw_get_meta_data( $product_id, 'wps_sfw_subscription_interval', true );
+			$product_id                             = $product->get_id();
+			$wps_sfw_subscription_number            = wps_sfw_get_meta_data( $product_id, 'wps_sfw_subscription_number', true );
+			$wps_sfw_subscription_expiry_number     = wps_sfw_get_meta_data( $product_id, 'wps_sfw_subscription_expiry_number', true );
+			$wps_sfw_subscription_interval          = wps_sfw_get_meta_data( $product_id, 'wps_sfw_subscription_interval', true );
 			$wps_sfw_subscription_free_trial_number = wps_sfw_get_meta_data( $product_id, 'wps_sfw_subscription_free_trial_number', true );
 
 			if ( ! empty( $wps_sfw_subscription_free_trial_number ) && ! $cart_item['data']->get_price() && $product_id && wc_get_product( $product_id ) ) {
@@ -2161,17 +2161,17 @@ class Subscriptions_For_Woocommerce_Public {
 
 					$show_price = $line_data['line_total'] + $line_data['line_tax'];
 
-					$wps_recurring_data['wps_recurring_total'] = $show_price;
+					$wps_recurring_data['wps_recurring_total']      = $show_price;
 					$wps_recurring_data['wps_show_recurring_total'] = $show_price;
-					$wps_recurring_data['product_id'] = $product_id;
-					$wps_recurring_data['product_name'] = $cart_item['data']->get_name();
-					$wps_recurring_data['product_qty'] = $cart_item['quantity'];
+					$wps_recurring_data['product_id']               = $product_id;
+					$wps_recurring_data['product_name']             = $cart_item['data']->get_name();
+					$wps_recurring_data['product_qty']              = $cart_item['quantity'];
 
-					$wps_recurring_data['line_tax_data'] = $line_data['line_tax_data'];
-					$wps_recurring_data['line_subtotal'] = $line_data['line_subtotal'];
+					$wps_recurring_data['line_tax_data']     = $line_data['line_tax_data'];
+					$wps_recurring_data['line_subtotal']     = $line_data['line_subtotal'];
 					$wps_recurring_data['line_subtotal_tax'] = $line_data['line_subtotal_tax'];
-					$wps_recurring_data['line_total'] = $line_data['line_total'];
-					$wps_recurring_data['line_tax'] = $line_data['line_tax'];
+					$wps_recurring_data['line_total']        = $line_data['line_total'];
+					$wps_recurring_data['line_tax']          = $line_data['line_tax'];
 
 					$wps_recurring_data['cart_price'] = $line_data['line_total'] + $line_data['line_tax'];
 
@@ -2229,7 +2229,7 @@ class Subscriptions_For_Woocommerce_Public {
 	public function wps_sfw_cancel_manual_subscription( $wps_subscription_id, $status ) {
 
 		if ( OrderUtil::custom_orders_table_usage_is_enabled() ) {
-			$subscription = new WPS_Subscription( $wps_subscription_id );
+			$subscription       = new WPS_Subscription( $wps_subscription_id );
 			$wps_payment_method = $subscription->get_payment_method();
 		} else {
 			$wps_payment_method = get_post_meta( $wps_subscription_id, '_payment_method', true );
@@ -2334,8 +2334,8 @@ class Subscriptions_For_Woocommerce_Public {
 		if ( current_user_can( 'manage_options' ) || current_user_can( 'manage_woocommerce' ) || is_admin() || ! class_exists( 'LP_Model_User_Can_View_Course_Item' ) ) {
 			return $view;
 		}
-		$course = learn_press_get_the_course();
-		$current_course_id = $course->get_id();
+		$course               = learn_press_get_the_course();
+		$current_course_id    = $course->get_id();
 		$all_attached_courses = get_option( 'wps_learnpress_course', array() );
 		$attached_product_ids = array();
 		if ( empty( array_filter( $all_attached_courses, fn( $values ) => is_array( $values ) && in_array( $current_course_id, $values ) ) ) ) {
@@ -2345,7 +2345,7 @@ class Subscriptions_For_Woocommerce_Public {
 			$all_attached_courses = array_filter( $all_attached_courses, fn( $values ) => is_array( $values ) && in_array( $current_course_id, $values ) );
 			$attached_product_ids = array_keys( $all_attached_courses );
 		}
-		$user_id = $user->get_id();
+		$user_id      = $user->get_id();
 		$hpos_enabled = OrderUtil::custom_orders_table_usage_is_enabled();
 
 		$args = array(
@@ -2358,14 +2358,14 @@ class Subscriptions_For_Woocommerce_Public {
 			),
 		);
 		if ( $hpos_enabled ) {
-			$args['type'] = 'wps_subscriptions';
-			$args['return'] = 'ids';
+			$args['type']      = 'wps_subscriptions';
+			$args['return']    = 'ids';
 			$wps_subscriptions = wc_get_orders( $args );
 		} else {
-			$args['post_type'] = 'wps_subscriptions';
+			$args['post_type']   = 'wps_subscriptions';
 			$args['post_status'] = 'wc-wps_renewal';
 			$args['numberposts'] = -1;
-			$wps_subscriptions = get_posts( $args );
+			$wps_subscriptions   = get_posts( $args );
 		}
 		$message = '';
 		if ( ! empty( $wps_subscriptions ) ) {
@@ -2379,20 +2379,20 @@ class Subscriptions_For_Woocommerce_Public {
 				if ( empty( $courses ) ) {
 					$courses = array();
 				}
-				$status  = wps_sfw_get_meta_data( $subcription_id, 'wps_subscription_status', true );
+				$status = wps_sfw_get_meta_data( $subcription_id, 'wps_subscription_status', true );
 				if ( is_array( $courses ) && in_array( $current_course_id, $courses ) && 'active' !== $status ) {
-					$message = '<div class="lp-warning" style="padding: 10px; background: #ffcccc; border-left: 5px solid red; margin-bottom: 15px;">';
-					$message .= '<strong>' . esc_attr__( 'Your subscription is not active', 'subscriptions-for-woocommerce' ) . '.</strong> ' . esc_attr__( 'Please renew or purchase a subscription to access this course', 'subscriptions-for-woocommerce' ) . ':<br>';
+					$message           = '<div class="lp-warning" style="padding: 10px; background: #ffcccc; border-left: 5px solid red; margin-bottom: 15px;">';
+					$message          .= '<strong>' . esc_attr__( 'Your subscription is not active', 'subscriptions-for-woocommerce' ) . '.</strong> ' . esc_attr__( 'Please renew or purchase a subscription to access this course', 'subscriptions-for-woocommerce' ) . ':<br>';
 					$subscription_link = home_url( "/my-account/show-subscription/$subcription_id/" );
-					$message .= ' <a target="__blank" href="' . esc_url( $subscription_link ) . '" style="display: block; margin-top: 5px; font-weight: bold;">' . esc_html( '#' . $subcription_id ) . '</a>';
-					$message .= '</div>';
+					$message          .= ' <a target="__blank" href="' . esc_url( $subscription_link ) . '" style="display: block; margin-top: 5px; font-weight: bold;">' . esc_html( '#' . $subcription_id ) . '</a>';
+					$message          .= '</div>';
 				} elseif ( is_array( $courses ) && ! in_array( $current_course_id, $courses ) ) {
-					$message = '<div class="lp-warning wps-sfw-learnpress-message" style="padding: 10px; background: #ffcccc; border-left: 5px solid red; margin-bottom: 15px;">';
+					$message  = '<div class="lp-warning wps-sfw-learnpress-message" style="padding: 10px; background: #ffcccc; border-left: 5px solid red; margin-bottom: 15px;">';
 					$message .= '<strong>' . esc_attr__( 'You have not purchased the attached course subscription yet', 'subscriptions-for-woocommerce' ) . '.</strong> ' . esc_attr__( 'Please purchase one of the following subscriptions to access this course', 'subscriptions-for-woocommerce' ) . ':<br>';
 					foreach ( $attached_product_ids as $product_id ) {
 						$product_link = get_permalink( $product_id );
 						$product_name = get_the_title( $product_id );
-						$message .= ' <a target="__blank" href="' . esc_url( $product_link ) . '" style="display: block; margin-top: 5px; font-weight: bold;">' . esc_html( $product_name ) . '</a>';
+						$message     .= ' <a target="__blank" href="' . esc_url( $product_link ) . '" style="display: block; margin-top: 5px; font-weight: bold;">' . esc_html( $product_name ) . '</a>';
 					}
 					$message .= '</div>';
 				} else {
@@ -2400,12 +2400,12 @@ class Subscriptions_For_Woocommerce_Public {
 				}
 			}
 		} else {
-			$message = '<div class="lp-warning wps-sfw-learnpress-message" style="padding: 10px; background: #ffcccc; border-left: 5px solid red; margin-bottom: 15px;">';
+			$message  = '<div class="lp-warning wps-sfw-learnpress-message" style="padding: 10px; background: #ffcccc; border-left: 5px solid red; margin-bottom: 15px;">';
 			$message .= '<strong>' . esc_attr__( 'You have not purchased the subscription yet', 'subscriptions-for-woocommerce' ) . '.</strong> ' . esc_attr__( 'Please purchase one of the following subscriptions to access this course', 'subscriptions-for-woocommerce' ) . ':<br>';
 			foreach ( $attached_product_ids as $product_id ) {
 				$product_link = get_permalink( $product_id );
 				$product_name = get_the_title( $product_id );
-				$message .= ' <a target="__blank" href="' . esc_url( $product_link ) . '" style="display: block; margin-top: 5px; font-weight: bold;">' . esc_html( $product_name ) . '</a>';
+				$message     .= ' <a target="__blank" href="' . esc_url( $product_link ) . '" style="display: block; margin-top: 5px; font-weight: bold;">' . esc_html( $product_name ) . '</a>';
 			}
 			$message .= '</div>';
 		}
@@ -2413,8 +2413,8 @@ class Subscriptions_For_Woocommerce_Public {
 			// Assuming you have the object.
 			$view = new LP_Model_User_Can_View_Course_Item();
 			// Override properties.
-			$view->flag = null;
-			$view->key = '';
+			$view->flag    = null;
+			$view->key     = '';
 			$view->message = $message;
 		}
 		return $view;
@@ -2464,8 +2464,8 @@ class Subscriptions_For_Woocommerce_Public {
 		$button_text  = $btn_text_opt ? $btn_text_opt : __( 'Create Subscription Box', 'subscriptions-for-woocommerce' );
 
 		// ---- Plan/pricing meta ----.
-		$wps_sfw_subscription_box_number   = wps_sfw_get_meta_data( $product_id, 'wps_sfw_subscription_number', true );
-		$wps_sfw_subscription_box_number   = $wps_sfw_subscription_box_number ? $wps_sfw_subscription_box_number : 1;
+		$wps_sfw_subscription_box_number = wps_sfw_get_meta_data( $product_id, 'wps_sfw_subscription_number', true );
+		$wps_sfw_subscription_box_number = $wps_sfw_subscription_box_number ? $wps_sfw_subscription_box_number : 1;
 
 		$wps_sfw_subscription_box_interval = wps_sfw_get_meta_data( $product_id, 'wps_sfw_subscription_interval', true );
 		$wps_sfw_subscription_box_interval = $wps_sfw_subscription_box_interval ? $wps_sfw_subscription_box_interval : 'day';
@@ -2477,8 +2477,8 @@ class Subscriptions_For_Woocommerce_Public {
 
 		// PRO gating (if managed by Pro, price is 0).
 		$wps_sfw_manage_subscription_box_price = wps_sfw_get_meta_data( $product_id, 'wps_sfw_manage_subscription_box_price', true );
-		$is_pro = false;
-		$is_pro = apply_filters( 'wsp_sfw_check_pro_plugin', $is_pro );
+		$is_pro                                = false;
+		$is_pro                                = apply_filters( 'wsp_sfw_check_pro_plugin', $is_pro );
 		if ( 'on' === $wps_sfw_manage_subscription_box_price && $is_pro ) {
 			$wps_sfw_subscription_box_price = 0;
 		}
@@ -2486,7 +2486,7 @@ class Subscriptions_For_Woocommerce_Public {
 		// ---- Helper: normalize category identifiers to term IDs ----.
 		$resolve_term_ids = function ( $maybe_terms ) {
 			static $cache = array();
-			$out = array();
+			$out          = array();
 
 			foreach ( (array) $maybe_terms as $val ) {
 				if ( '' === $val || null === $val ) {
@@ -2576,7 +2576,7 @@ class Subscriptions_For_Woocommerce_Public {
 			if ( ! $first_nonempty ) {
 				return;
 			}
-			$label = ! empty( $first_nonempty['label'] ) ? $first_nonempty['label'] : __( 'Step 1', 'subscriptions-for-woocommerce' );
+			$label        = ! empty( $first_nonempty['label'] ) ? $first_nonempty['label'] : __( 'Step 1', 'subscriptions-for-woocommerce' );
 			$render_steps = array(
 				'step1' => array(
 					'type'         => isset( $first_nonempty['type'] ) ? $first_nonempty['type'] : 'specific_products',
@@ -2627,7 +2627,7 @@ class Subscriptions_For_Woocommerce_Public {
 					echo '<p>' . esc_html__( 'No categories configured for this step.', 'subscriptions-for-woocommerce' ) . '</p>';
 					return;
 				}
-				$q = new WP_Query(
+				$q   = new WP_Query(
 					array(
 						'post_type'      => 'product',
 						'posts_per_page' => -1,
@@ -2668,9 +2668,9 @@ class Subscriptions_For_Woocommerce_Public {
 				$step_index  = 1;
 
 				foreach ( $render_steps as $step_key => $step ) :
-					$type         = isset( $step['type'] ) ? $step['type'] : 'specific_products';
+					$type = isset( $step['type'] ) ? $step['type'] : 'specific_products';
 					/* translators: %d: step number */
-				$label        = isset( $step['label'] ) && '' !== $step['label'] ? $step['label'] : sprintf( __( 'Step %d', 'subscriptions-for-woocommerce' ), $step_index );
+					$label        = isset( $step['label'] ) && '' !== $step['label'] ? $step['label'] : sprintf( __( 'Step %d', 'subscriptions-for-woocommerce' ), $step_index );
 					$product_ids  = isset( $step['product_ids'] ) ? (array) $step['product_ids'] : array();
 					$category_ids = isset( $step['category_ids'] ) ? (array) $step['category_ids'] : array();
 					$min_num      = ( $is_pro && isset( $step['min_num'] ) ) ? absint( $step['min_num'] ) : 0;
@@ -2699,7 +2699,7 @@ class Subscriptions_For_Woocommerce_Public {
 						}
 						echo '</div>';
 
-						$step_index++;
+						++$step_index;
 						endforeach;
 				?>
 
@@ -2750,8 +2750,8 @@ class Subscriptions_For_Woocommerce_Public {
 			return;
 		}
 
-		$order_items = $order->get_items();
-		$temp = 0;
+		$order_items  = $order->get_items();
+		$temp         = 0;
 		$product_type = $product->get_type();
 
 		// Check if the cart item is a subscription_box.
@@ -2772,7 +2772,7 @@ class Subscriptions_For_Woocommerce_Public {
 					wc_add_order_item_meta( $order_item_id, '_product_id', $items_value['product_id'], true ); // ID of the product.
 				}
 			}
-			$temp++;
+			++$temp;
 		}
 	}
 
@@ -2819,7 +2819,7 @@ class Subscriptions_For_Woocommerce_Public {
 			wp_send_json( 'Invalid total amount.' );
 		}
 
-		$cart = WC()->cart->get_cart();
+		$cart             = WC()->cart->get_cart();
 		$has_subscription = false;
 		$has_other_items  = false;
 
@@ -2856,8 +2856,8 @@ class Subscriptions_For_Woocommerce_Public {
 		$server_total = (float) $validated_products['total'] + $base_price;
 
 		$wps_sfw_manage_subscription_box_price = wps_sfw_get_meta_data( $subscription_product_id, 'wps_sfw_manage_subscription_box_price', true );
-		$is_pro = false;
-		$is_pro = apply_filters( 'wsp_sfw_check_pro_plugin', $is_pro );
+		$is_pro                                = false;
+		$is_pro                                = apply_filters( 'wsp_sfw_check_pro_plugin', $is_pro );
 		if ( 'on' === $wps_sfw_manage_subscription_box_price && $is_pro ) {
 
 			$server_total = $server_total - $base_price;
@@ -2882,9 +2882,9 @@ class Subscriptions_For_Woocommerce_Public {
 		}
 
 		$cart_item_data = array(
-			'is_subscription_main'           => true,
-			'wps_sfw_subscription_box_price' => wc_format_decimal( $final_total ),
-			'wps_sfw_attached_products'      => $validated_products['attached_products'],
+			'is_subscription_main'                 => true,
+			'wps_sfw_subscription_box_price'       => wc_format_decimal( $final_total ),
+			'wps_sfw_attached_products'            => $validated_products['attached_products'],
 
 			'wps_sfw_subscription_number'          => wps_sfw_get_meta_data( $subscription_product_id, 'wps_sfw_subscription_number', true ),
 			'wps_sfw_subscription_interval'        => wps_sfw_get_meta_data( $subscription_product_id, 'wps_sfw_subscription_interval', true ),
@@ -2902,8 +2902,8 @@ class Subscriptions_For_Woocommerce_Public {
 
 		wp_send_json(
 			array(
-				'message' => 'Subscription added to cart!',
-				'total' => $final_total,
+				'message'  => 'Subscription added to cart!',
+				'total'    => $final_total,
 				'products' => $validated_products['attached_products'],
 			)
 		);
@@ -2933,9 +2933,9 @@ class Subscriptions_For_Woocommerce_Public {
 		$subscription_main_ids = array();
 		foreach ( $cart->get_cart() as $cart_item_key => $cart_item ) {
 			if ( isset( $cart_item['is_subscription_main'] ) && $cart_item['is_subscription_main'] ) {
-				$main_product_id = $cart_item['data']->get_id();
+				$main_product_id                           = $cart_item['data']->get_id();
 				$subscription_main_ids[ $main_product_id ] = true;
-				$total = (float) $cart_item['wps_sfw_subscription_box_price'];
+				$total                                     = (float) $cart_item['wps_sfw_subscription_box_price'];
 				$cart_item['data']->set_price( $total );
 			}
 		}
@@ -2961,7 +2961,7 @@ class Subscriptions_For_Woocommerce_Public {
 		 * @return array
 		 */
 	public function wps_subscription_box_meta_on_cart( $data = array(), $cart_item = array() ) {
-		
+
 		// Retrieve subscription box data from cart item meta.
 		$subscription_box_data = isset( $cart_item['is_subscription_main'] ) ? $cart_item['is_subscription_main'] : '';
 
@@ -2970,10 +2970,10 @@ class Subscriptions_For_Woocommerce_Public {
 			return $data;
 		}
 
-		$price = null;
-		$subscription_number = isset( $cart_item['wps_sfw_subscription_number'] ) ? $cart_item['wps_sfw_subscription_number'] : '';
+		$price                      = null;
+		$subscription_number        = isset( $cart_item['wps_sfw_subscription_number'] ) ? $cart_item['wps_sfw_subscription_number'] : '';
 		$subscription_expiry_number = isset( $cart_item['wps_sfw_subscription_expiry_number'] ) ? $cart_item['wps_sfw_subscription_expiry_number'] : '';
-		$subscription_interval = isset( $cart_item['wps_sfw_subscription_interval'] ) ? $cart_item['wps_sfw_subscription_interval'] : '';
+		$subscription_interval      = isset( $cart_item['wps_sfw_subscription_interval'] ) ? $cart_item['wps_sfw_subscription_interval'] : '';
 
 		$product_id = isset( $cart_item['product_id'] ) ? $cart_item['product_id'] : '';
 
@@ -2990,22 +2990,22 @@ class Subscriptions_For_Woocommerce_Public {
 
 		// Generate subscription interval price string.
 		$subscription_price_html = '<span class="wps_subscription_box_interval">' . sprintf( esc_html( ' / %s ' ), wps_sfw_get_time_interval_for_price( $subscription_number, $subscription_interval ) ) . '</span>';
-		$price = apply_filters( 'wps_sfw_show_sync_interval', $subscription_price_html, $cart_item );
+		$price                   = apply_filters( 'wps_sfw_show_sync_interval', $subscription_price_html, $cart_item );
 
 		if ( ! is_checkout() ) {
 			$cart_price = $cart_item['data']->get_price();
-			$wps_price = wps_sfw_get_time_interval_for_price( $subscription_number, $subscription_interval );
+			$wps_price  = wps_sfw_get_time_interval_for_price( $subscription_number, $subscription_interval );
 
 			/* translators: %s: subscription interval */
-			$wps_sfw_price_html =  sprintf( esc_html( ' / %s ' ), $wps_price );
-			$price = apply_filters( 'wps_sfw_show_sync_interval', $wps_sfw_price_html, '' );
+			$wps_sfw_price_html = sprintf( esc_html( ' / %s ' ), $wps_price );
+			$price              = apply_filters( 'wps_sfw_show_sync_interval', $wps_sfw_price_html, '' );
 		}
 
 		// Expiry interval logic.
 		if ( ! empty( $subscription_expiry_number ) ) {
 			$subscription_expiry_interval = isset( $cart_item['wps_sfw_subscription_expiry_interval'] ) ? $cart_item['wps_sfw_subscription_expiry_interval'] : '';
-			$expiry_price_html = wps_sfw_get_time_interval( $subscription_expiry_number, $subscription_expiry_interval );
-			$expiry_price_html = sprintf(
+			$expiry_price_html            = wps_sfw_get_time_interval( $subscription_expiry_number, $subscription_expiry_interval );
+			$expiry_price_html            = sprintf(
 				/* translators: %s: subscription expiry interval */
 				esc_html__( ' For %s ', 'subscriptions-for-woocommerce' ),
 				$expiry_price_html
@@ -3066,12 +3066,12 @@ class Subscriptions_For_Woocommerce_Public {
 			wp_send_json_error( array( 'message' => 'Cart item not found' ) );
 		}
 
-		$cart_item = $cart[ $cart_key ];
+		$cart_item         = $cart[ $cart_key ];
 		$attached_products = isset( $cart_item['wps_sfw_attached_products'] ) ? $cart_item['wps_sfw_attached_products'] : array();
 
 		wp_send_json_success(
 			array(
-				'cart_item' => $cart_item,
+				'cart_item'         => $cart_item,
 				'attached_products' => $attached_products,
 			)
 		);
@@ -3164,11 +3164,11 @@ class Subscriptions_For_Woocommerce_Public {
 
 		// Define the subscription box product type (Modify this as per your setup).
 		$subscription_box_type = 'subscription_box';
-		$is_subscription_box = $product->get_type() === $subscription_box_type;
+		$is_subscription_box   = $product->get_type() === $subscription_box_type;
 
-		$cart = WC()->cart->get_cart();
+		$cart                      = WC()->cart->get_cart();
 		$cart_has_subscription_box = false;
-		$cart_has_other_products = false;
+		$cart_has_other_products   = false;
 
 		// Check existing cart items.
 		foreach ( $cart as $cart_item ) {
@@ -3246,7 +3246,7 @@ class Subscriptions_For_Woocommerce_Public {
 			return;
 		}
 		$product_type = $product->get_type();
-		$product_id = $product->get_id();
+		$product_id   = $product->get_id();
 		if ( 'subscription_box' == $product_type ) {
 			$wps_sfw_subscription_box_number = wps_sfw_get_meta_data( $product_id, 'wps_sfw_subscription_number', true );
 			if ( empty( $wps_sfw_subscription_box_number ) ) {
@@ -3256,7 +3256,7 @@ class Subscriptions_For_Woocommerce_Public {
 			if ( empty( $wps_sfw_subscription_box_interval ) ) {
 				$wps_sfw_subscription_box_interval = 'day';
 			}
-			$wps_sfw_subscription_box_expiry_number = wps_sfw_get_meta_data( $product_id, 'wps_sfw_subscription_expiry_number', true );
+			$wps_sfw_subscription_box_expiry_number   = wps_sfw_get_meta_data( $product_id, 'wps_sfw_subscription_expiry_number', true );
 			$wps_sfw_subscription_box_expiry_interval = wps_sfw_get_meta_data( $product_id, 'wps_sfw_subscription_expiry_interval', true );
 
 			?>
@@ -3418,8 +3418,8 @@ class Subscriptions_For_Woocommerce_Public {
 
 		$exp_num = (int) wps_sfw_get_meta_data( $variation_id, 'wps_sfw_subscription_expiry_number', true );
 		if ( $exp_num ) {
-			$exp_int      = wps_sfw_get_meta_data( $variation_id, 'wps_sfw_subscription_expiry_interval', true );
-			$exp_html     = wps_sfw_get_time_interval( $exp_num, $exp_int );
+			$exp_int  = wps_sfw_get_meta_data( $variation_id, 'wps_sfw_subscription_expiry_interval', true );
+			$exp_html = wps_sfw_get_time_interval( $exp_num, $exp_int );
 			/* translators: %s: expiry interval (e.g. "6 months") */
 			$data['wps_subscription_expiry_html'] = sprintf(
 				'<span class="wps_sfw_expiry_interval"> %s</span>',
@@ -3512,12 +3512,12 @@ class Subscriptions_For_Woocommerce_Public {
 					if ( $parent_order_id ) {
 						$parent_order = wc_get_order( $parent_order_id );
 
-						$order = wc_get_order( $order_id );
-						$total = $order->get_total();
-						$shipping = $order->get_total_shipping();
-						$tax = $order->get_total_tax();
-						$buyer_email = $order->get_billing_email();
-						$total_fee = 0;
+						$order           = wc_get_order( $order_id );
+						$total           = $order->get_total();
+						$shipping        = $order->get_total_shipping();
+						$tax             = $order->get_total_tax();
+						$buyer_email     = $order->get_billing_email();
+						$total_fee       = 0;
 						$order_fee_items = $order->get_fees();
 						if ( ! is_array( $order_fee_items ) ) {
 							return $total_fee;
@@ -3529,15 +3529,15 @@ class Subscriptions_For_Woocommerce_Public {
 						$purchase_amount = $total - $shipping - $tax - $total_fee;
 
 						$wpam_refkey = $parent_order->get_meta( '_wpam_refkey' );
-						$wpam_id = $parent_order->get_meta( '_wpam_id' );
+						$wpam_id     = $parent_order->get_meta( '_wpam_id' );
 						if ( ! empty( $wpam_id ) ) {
 							$wpam_refkey = $wpam_id;
 						}
-						$args = array();
+						$args           = array();
 						$args['txn_id'] = $order_id;
 						$args['amount'] = $purchase_amount;
 						$args['aff_id'] = $wpam_refkey;
-						$args['email'] = $buyer_email;
+						$args['email']  = $buyer_email;
 						WPAM_Commission_Tracking::award_commission( $args );
 
 					}

@@ -477,7 +477,7 @@ class WPS_AI_Provider {
 				continue;
 			}
 
-			$role = 'assistant' === $message['role'] ? 'assistant' : 'user';
+			$role                 = 'assistant' === $message['role'] ? 'assistant' : 'user';
 			$anthropic_messages[] = array(
 				'role'    => $role,
 				'content' => $message['content'],

@@ -3,10 +3,10 @@ Contributors: wpswings
 Donate link:  https://wpswings.com/
 Tags: subscriptions,subscription billing, subscription box, subscription membership, woocommerce subscriptions
 Requires at least: 6.7
-Tested up to: 7.1.2
+Tested up to: 7.2
 WC requires at least: 6.5
-WC tested up to: 11.1.2
-Stable tag: 2.1.2
+WC tested up to: 11.3.1
+Stable tag: 2.1.3
 Requires PHP: 7.4
 License: GNU General Public License v3.0 
 License URI: http://www.gnu.org/licenses/gpl-3.0.html 
@@ -316,6 +316,14 @@ Check out [**Subscriptions  for WooCommerce Knowledge Base**](https://support.wp
 
 
 == Changelog ==
+
+= 2.1.3 - Released on 03 Dec 2026 =
+* New - "Retry Renewal Payment" admin order action
+* New - One renewal at a time per subscription
+* New - Compatibility with WP 7.2 and WC 11.3.1
+* Fix - Security fixes: REST API authentication bypass, CSRF on cancellation, membership access-rule bypass
+* Fix - Stripe renewal fixes: Optimized Checkout Suite failures, detached-card retry loop, saved card not updating after manual payment
+* Fix - Raw HTML shown in cart item description with renewal date sync
 
 = 2.1.2 - Released on 19 Nov 2026 =
 * Fix: Renewal issue with Stripe Checkout Optimised Suite fixed
@@ -733,11 +741,14 @@ Check out [**Subscriptions  for WooCommerce Knowledge Base**](https://support.wp
 
 = 1.0.0 - Released on 9 April 2021 =
 
-
 * First version
-
 
 == Upgrade Notice ==
 
-= 2.1.2 - Released on 19 Nov 2026 =
-* Fix: Renewal issue with Stripe Checkout Optimised Suite fixed
+= 2.1.3 - Released on 03 Dec 2026 =
+* New - "Retry Renewal Payment" admin order action
+* New - One renewal at a time per subscription
+* New - Compatibility with WP 7.2 and WC 11.3.1
+* Fix - Security fixes: REST API authentication bypass, CSRF on cancellation, membership access-rule bypass
+* Fix - Stripe renewal fixes: Optimized Checkout Suite failures, detached-card retry loop, saved card not updating after manual payment
+* Fix - Raw HTML shown in cart item description with renewal date sync
