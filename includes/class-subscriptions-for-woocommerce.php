@@ -234,6 +234,13 @@ class Subscriptions_For_Woocommerce {
 		$wps_sfw_wcs_migrator->init();
 
 		/**
+		 * Include the Pro upgrade triggers.
+		 */
+		require_once plugin_dir_path( __DIR__ ) . 'includes/class-wps-sfw-upgrade-triggers.php';
+		$wps_sfw_upgrade_triggers = new WPS_SFW_Upgrade_Triggers();
+		$wps_sfw_upgrade_triggers->init();
+
+		/**
 		 * Membership layer — core utilities (data model constants, schema version,
 		 * product→plan map builder, slug uniqueness utility).
 		 */
