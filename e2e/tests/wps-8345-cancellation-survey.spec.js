@@ -17,6 +17,7 @@ const OPTIONS = [
 	'wps_sfw_cancel_survey_show_other',
 	'wps_sfw_cancel_survey_require_reason',
 	'wps_sfw_onboarding_data_skipped',
+	'wps_sfw_multistep_done',
 ];
 
 const SETTINGS_URL = '/wp-admin/admin.php?page=subscriptions_for_woocommerce_menu&sfw_tab=subscriptions-for-woocommerce-general';
@@ -52,8 +53,10 @@ test.describe( 'WPS-8345 cancellation survey', () => {
 		for ( const name of OPTIONS ) {
 			saved[ name ] = getOption( name );
 		}
-		// Keep the onboarding popup from covering the settings page.
+		// Keep the onboarding popup from covering the settings page, and skip the
+		// first-run setup wizard that replaces the settings tabs on a fresh install.
 		setOption( 'wps_sfw_onboarding_data_skipped', Math.floor( Date.now() / 1000 ) );
+		setOption( 'wps_sfw_multistep_done', 'yes' );
 		seed = wpFixture( 'wps-8345-seed.php', [ 'seed', '9' ] );
 	} );
 
