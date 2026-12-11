@@ -1,0 +1,36 @@
+.wps-sfw-reason-list__items {
+	margin: 0 0 8px;
+	padding: 0;
+	list-style: none;
+}
+
+.wps-sfw-reason-list__item {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	margin: 0 0 6px;
+}
+
+.wps-sfw-reason-list__input {
+	flex: 1 1 auto;
+	min-width: 0;
+}
+
+.wps-sfw-reason-list__item .button {
+	flex: 0 0 auto;
+	min-width: 32px;
+}
+
+.wps-sfw-cancel-reasons-report__filter {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-end;
+	gap: 12px;
+	margin-bottom: 16px;
+}
+
+.wps-sfw-cancel-reasons-report__filter label {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+}

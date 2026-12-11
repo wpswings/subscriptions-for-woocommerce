@@ -220,6 +220,13 @@ class Subscriptions_For_Woocommerce {
 		require_once plugin_dir_path( __DIR__ ) . 'includes/class-subscriptions-for-woocommerce-scheduler.php';
 
 		/**
+		 * Include the cancellation survey.
+		 */
+		require_once plugin_dir_path( __DIR__ ) . 'includes/class-wps-sfw-cancellation-survey.php';
+		$wps_sfw_cancellation_survey = new WPS_SFW_Cancellation_Survey();
+		$wps_sfw_cancellation_survey->init();
+
+		/**
 		 * Membership layer — core utilities (data model constants, schema version,
 		 * product→plan map builder, slug uniqueness utility).
 		 */
@@ -1749,6 +1756,7 @@ class Subscriptions_For_Woocommerce {
 			'role'         => true,
 			'aria-checked' => true,
 			'aria-hidden'  => true,
+			'aria-label'   => true,
 			'data-*'       => true,
 		);
 
@@ -1969,6 +1977,14 @@ class Subscriptions_For_Woocommerce {
 				break;
 
 			default:
+				/**
+				 * Render the control for a custom settings field type.
+				 *
+				 * @since 3.0.0
+				 * @param string $control       Control markup.
+				 * @param array  $sfw_component Field config.
+				 */
+				$markup .= apply_filters( 'wps_sfw_render_custom_field_control', '', $sfw_component );
 				break;
 		}
 
