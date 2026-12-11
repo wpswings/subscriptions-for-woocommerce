@@ -212,8 +212,28 @@ class WPS_AI_Health_Widget {
 			'cancelled_previous_month'    => isset( $counts['cancelled_previous_month'] ) ? (int) $counts['cancelled_previous_month'] : 0,
 			'new_mrr_current_month'       => isset( $counts['new_mrr_current_month'] ) ? (float) $counts['new_mrr_current_month'] : 0,
 			'new_mrr_previous_month'      => isset( $counts['new_mrr_previous_month'] ) ? (float) $counts['new_mrr_previous_month'] : 0,
-			'plan_mix'                    => isset( $counts['plan_mix'] ) ? $counts['plan_mix'] : array(),
+			'plan_mix'                    => $this->get_shared_plan_mix( isset( $counts['plan_mix'] ) ? $counts['plan_mix'] : array() ),
 		);
+	}
+
+	/**
+	 * Plan mix for the AI provider, with product names replaced by "Plan 1", "Plan 2"…
+	 * when sharing product names is turned off.
+	 *
+	 * @param array $plan_mix Plan mix.
+	 * @return array
+	 */
+	private function get_shared_plan_mix( $plan_mix ) {
+		if ( self::shares_product_names() ) {
+			return $plan_mix;
+		}
+
+		foreach ( array_values( (array) $plan_mix ) as $index => $plan ) {
+			/* translators: %d: plan position */
+			$plan_mix[ $index ]['name'] = sprintf( __( 'Plan %d', 'subscriptions-for-woocommerce' ), $index + 1 );
+		}
+
+		return $plan_mix;
 	}
 
 	/**
@@ -496,6 +516,26 @@ class WPS_AI_Health_Widget {
 				),
 			),
 		);
+	}
+
+	/**
+	 * Whether product names are included in the data sent to the AI provider.
+	 *
+	 * @since 3.0.0
+	 * @return bool
+	 */
+	public static function shares_product_names() {
+		return '0' !== (string) get_option( 'wps_ai_share_product_names', '1' );
+	}
+
+	/**
+	 * Exactly the aggregated data that is sent to the AI provider.
+	 *
+	 * @since 3.0.0
+	 * @return array
+	 */
+	public function get_shared_data() {
+		return $this->get_ai_prompt_data( $this->get_subscription_counts() );
 	}
 
 	/**

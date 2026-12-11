@@ -171,9 +171,52 @@ $model_options     = array(
 	</section>
 
 
+	<?php
+	$wps_ai_share_names    = WPS_AI_Health_Widget::shares_product_names();
+	$wps_ai_provider_label = isset( $providers[ $provider ] ) ? ( is_array( $providers[ $provider ] ) && isset( $providers[ $provider ]['label'] ) ? $providers[ $provider ]['label'] : $providers[ $provider ] ) : __( 'your AI provider', 'subscriptions-for-woocommerce' );
+	$wps_ai_shared_data    = ( new WPS_AI_Health_Widget() )->get_shared_data();
+	?>
+	<section class="wps-sfw-settings-section wps-ai-settings-section" id="wps-ai-data-disclosure">
+		<div class="wps-sfw-settings-section__head">
+			<div class="wps-sfw-settings-section__eyebrow"><?php esc_html_e( 'Privacy', 'subscriptions-for-woocommerce' ); ?></div>
+			<h3><?php esc_html_e( 'Data shared with your AI provider', 'subscriptions-for-woocommerce' ); ?></h3>
+			<p class="wps-ai-disclosure__intro">
+				<?php
+				/* translators: %s: AI provider name */
+				echo esc_html( sprintf( __( 'When AI Insights are generated (at most once a day, or when you click Regenerate), the plugin sends aggregated subscription metrics to %s using your own API key.', 'subscriptions-for-woocommerce' ), is_string( $wps_ai_provider_label ) ? $wps_ai_provider_label : __( 'your AI provider', 'subscriptions-for-woocommerce' ) ) );
+				?>
+			</p>
+		</div>
+		<div class="wps-sfw-settings-section__body">
+			<ul class="wps-ai-disclosure__list">
+				<li><?php esc_html_e( 'Sent: subscription counts by status, new / cancelled / renewed subscriptions, failed payments, upcoming billings and expiring subscriptions.', 'subscriptions-for-woocommerce' ); ?></li>
+				<li><?php esc_html_e( 'Sent: revenue totals in your store currency (MRR, average order value, renewal revenue, new MRR).', 'subscriptions-for-woocommerce' ); ?></li>
+				<li><?php esc_html_e( 'Sent: your top 3 plans with their active count and MRR, with product names only if the option below is on.', 'subscriptions-for-woocommerce' ); ?></li>
+				<li><?php esc_html_e( 'Never sent: customer names, email addresses, postal addresses, order IDs, payment details or API keys of other services.', 'subscriptions-for-woocommerce' ); ?></li>
+			</ul>
+			<div class="wps-sfw-setting-field">
+				<div class="wps-sfw-setting-field__label">
+					<label class="wps-sfw-setting-label" for="wps_ai_share_product_names"><?php esc_html_e( 'Include product names', 'subscriptions-for-woocommerce' ); ?></label>
+					<span class="wps-sfw-setting-subtext"><?php esc_html_e( 'Turn off to send your plans as "Plan 1", "Plan 2"… instead of their product names.', 'subscriptions-for-woocommerce' ); ?></span>
+				</div>
+				<div class="wps-sfw-setting-field__control">
+					<label class="wps-sfw-toggle" for="wps_ai_share_product_names">
+						<input class="wps-sfw-toggle__input" name="wps_ai_share_product_names" id="wps_ai_share_product_names" type="checkbox" value="1" role="switch" <?php checked( $wps_ai_share_names ); ?>>
+						<span class="wps-sfw-toggle__track" aria-hidden="true"><span class="wps-sfw-toggle__thumb"></span></span>
+						<span class="wps-sfw-toggle__text"><?php echo esc_html( $wps_ai_share_names ? __( 'Enabled', 'subscriptions-for-woocommerce' ) : __( 'Disabled', 'subscriptions-for-woocommerce' ) ); ?></span>
+					</label>
+				</div>
+			</div>
+			<details class="wps-ai-disclosure__preview">
+				<summary><?php esc_html_e( 'Preview the exact data sent', 'subscriptions-for-woocommerce' ); ?></summary>
+				<pre class="wps-ai-disclosure__json"><?php echo esc_html( wp_json_encode( $wps_ai_shared_data, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES ) ); ?></pre>
+			</details>
+		</div>
+	</section>
+
 	<div class="wps-ai-privacy-note">
 		<strong><?php esc_html_e( 'Privacy note:', 'subscriptions-for-woocommerce' ); ?></strong>
-		<?php esc_html_e( 'AI analysis data is anonymised before being sent to the AI provider. No customer names, email addresses, or payment details are transmitted.', 'subscriptions-for-woocommerce' ); ?>
+		<?php esc_html_e( 'Only aggregated subscription metrics are sent to the AI provider. No customer names, email addresses, or payment details are transmitted.', 'subscriptions-for-woocommerce' ); ?>
 	</div>
 
 	<div class="wps-sfw-settings-actions">
