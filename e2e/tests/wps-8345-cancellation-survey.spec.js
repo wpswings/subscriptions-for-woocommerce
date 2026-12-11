@@ -232,7 +232,9 @@ test.describe( 'WPS-8345 cancellation survey', () => {
 		test( 'shortcode dashboard opens the survey too', async ( { page } ) => {
 			const id = seed.subscription_ids[ 6 ];
 
-			await page.goto( `${ seed.page_url }?wps-show-subscription=${ id }` );
+			const url = new URL( seed.page_url );
+			url.searchParams.set( 'wps-show-subscription', String( id ) );
+			await page.goto( url.toString() );
 			await page.locator( 'a.wps_sfw_cancel_subscription' ).click();
 
 			const popup = page.locator( '#wps-sfw-cancel-survey' );

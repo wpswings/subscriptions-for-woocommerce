@@ -1,7 +1,8 @@
 /**
  * WP-CLI helpers for e2e tests that need to seed data or read it back.
  *
- * WP_CLI – command used to run WP-CLI against the test site (default: `wp`).
+ * WP_CLI  – command used to run WP-CLI against the test site (default: `wp`).
+ * WP_ROOT – WordPress path passed as --path when set (as in the CI workflow).
  */
 const { execFileSync } = require( 'child_process' );
 const path             = require( 'path' );
@@ -13,8 +14,9 @@ const path             = require( 'path' );
  * @return {string}
  */
 function wp( args ) {
-	const bin = process.env.WP_CLI || 'wp';
-	return execFileSync( bin, args, { encoding: 'utf8', stdio: [ 'ignore', 'pipe', 'pipe' ] } ).trim();
+	const bin  = process.env.WP_CLI || 'wp';
+	const root = process.env.WP_ROOT ? [ `--path=${ process.env.WP_ROOT }` ] : [];
+	return execFileSync( bin, [ ...root, ...args ], { encoding: 'utf8', stdio: [ 'ignore', 'pipe', 'pipe' ] } ).trim();
 }
 
 /**
