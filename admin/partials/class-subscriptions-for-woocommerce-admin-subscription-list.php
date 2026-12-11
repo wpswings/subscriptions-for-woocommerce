@@ -338,7 +338,7 @@ class Subscriptions_For_Woocommerce_Admin_Subscription_List extends WP_List_Tabl
 			if ( $is_hpos ) {
 				$parent_order_table = $wpdb->prefix . 'wc_orders';
 				$valid_parent_join .= " LEFT JOIN {$parent_order_table} AS parent_order_lookup ON parent_order_lookup.id = meta_parent_order.meta_value ";
-				$valid_parent_where = " AND ( meta_parent_order.meta_value = 'manual' OR ( meta_parent_order.meta_value <> '' AND parent_order_lookup.id IS NOT NULL ) ) ";
+				$valid_parent_where = " AND ( meta_parent_order.meta_value = 'manual' OR ( meta_parent_order.meta_value <> '' AND parent_order_lookup.id IS NOT NULL AND parent_order_lookup.status <> 'trash' ) ) ";
 			} else {
 				$parent_order_table = $wpdb->posts;
 				$valid_parent_join .= " LEFT JOIN {$parent_order_table} AS parent_order_lookup ON parent_order_lookup.ID = meta_parent_order.meta_value ";
