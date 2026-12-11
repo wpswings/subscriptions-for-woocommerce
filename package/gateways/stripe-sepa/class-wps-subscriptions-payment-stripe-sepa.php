@@ -19,6 +19,8 @@
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
+
+require_once SUBSCRIPTIONS_FOR_WOOCOMMERCE_DIR_PATH . 'package/gateways/stripe/class-wps-sfw-stripe-sca.php';
 use Automattic\WooCommerce\Utilities\OrderUtil;
 
 // WooCommerce Stripe Gateway 10.3.0 removed the legacy WC_Gateway_Stripe_Sepa class; SEPA now runs through
@@ -187,15 +189,7 @@ if ( ! class_exists( 'Wps_Subscriptions_Payment_Stripe_Sepa' ) && class_exists( 
 						if ( $is_authentication_required ) {
 							do_action( 'wc_gateway_stripe_process_payment_authentication_required', $renewal_order, $response );
 
-							$error_message = __( 'This transaction requires authentication.', 'subscriptions-for-woocommerce' );
-							$renewal_order->add_order_note( $error_message );
-
-							$charge = end( $response->error->payment_intent->charges->data );
-							$id     = $charge->id;
-							$renewal_order->set_transaction_id( $id );
-							/* translators: %s is the charge Id */
-							$renewal_order->update_status( 'failed', sprintf( __( 'Stripe charge awaiting authentication by user: %s.', 'subscriptions-for-woocommerce' ), $id ) );
-							$renewal_order->save();
+							WPS_SFW_Stripe_SCA::handle_authentication_required( $renewal_order, $response, $subscription_id );
 						} else {
 							do_action( 'wc_gateway_stripe_process_payment', $response, $renewal_order );
 
