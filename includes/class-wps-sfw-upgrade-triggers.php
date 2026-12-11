@@ -26,6 +26,9 @@ class WPS_SFW_Upgrade_Triggers {
 	const ACTIVE_COUNT_CACHE = 'wps_sfw_active_subscriber_count';
 	const MILESTONE_NONCE    = 'wps_sfw_dismiss_milestone';
 
+	const GATEWAYS_DISMISSED = 'wps_sfw_pro_gateway_prompts_dismissed';
+	const GATEWAY_NONCE      = 'wps_sfw_dismiss_pro_gateway';
+
 	/**
 	 * Register hooks.
 	 *
@@ -45,6 +48,11 @@ class WPS_SFW_Upgrade_Triggers {
 		// Active subscriber milestones.
 		add_action( 'admin_init', array( $this, 'maybe_dismiss_milestone' ) );
 		add_action( 'admin_notices', array( $this, 'render_milestone_notice' ) );
+
+		// Pro-only payment gateways.
+		add_action( 'updated_option', array( $this, 'watch_gateway_enabled' ), 10, 3 );
+		add_action( 'admin_init', array( $this, 'maybe_dismiss_gateway_prompt' ) );
+		add_action( 'admin_notices', array( $this, 'render_gateway_prompts' ) );
 	}
 
 	/**
@@ -318,5 +326,161 @@ class WPS_SFW_Upgrade_Triggers {
 			</p>
 		</div>
 		<?php
+	}
+
+	/**
+	 * Whether a payment gateway only takes subscription payments with Pro.
+	 *
+	 * @param string $gateway_id Gateway ID.
+	 * @return bool
+	 */
+	public static function is_pro_only_gateway( $gateway_id ) {
+		$gateway_id = (string) $gateway_id;
+
+		// Anything the free plugin already supports is never Pro-only.
+		$supported = (array) apply_filters( 'wps_sfw_supported_payment_gateway_for_woocommerce', array( 'stripe', 'stripe_sepa', 'stripe_sepa_debit' ), $gateway_id );
+		if ( in_array( $gateway_id, $supported, true ) ) {
+			return false;
+		}
+
+		$exact    = array( 'authnet', 'braintree_credit_card', 'braintree_paypal', 'eway', 'payhere', 'woocommerce_payments' );
+		$prefixes = array( 'mollie_wc_gateway_', 'multisafepay_', 'ppcp', 'woocommerce_payments_', 'stripe_' );
+
+		$pro_only = in_array( $gateway_id, $exact, true );
+		foreach ( $prefixes as $prefix ) {
+			if ( 0 === strpos( $gateway_id, $prefix ) ) {
+				$pro_only = true;
+			}
+		}
+
+		/**
+		 * Filter whether a gateway needs Pro for subscription payments.
+		 *
+		 * @since 3.0.0
+		 * @param bool   $pro_only   Pro-only.
+		 * @param string $gateway_id Gateway ID.
+		 */
+		return (bool) apply_filters( 'wps_sfw_is_pro_only_gateway', $pro_only, $gateway_id );
+	}
+
+	/**
+	 * When a Pro-only gateway gets enabled, show its prompt again even if it was dismissed.
+	 *
+	 * @param string $option    Option name.
+	 * @param mixed  $old_value Old value.
+	 * @param mixed  $value     New value.
+	 * @return void
+	 */
+	public function watch_gateway_enabled( $option, $old_value, $value ) {
+		if ( ! preg_match( '/^woocommerce_(.+)_settings$/', $option, $match ) || ! self::is_pro_only_gateway( $match[1] ) ) {
+			return;
+		}
+
+		$was_enabled = is_array( $old_value ) && isset( $old_value['enabled'] ) && 'yes' === $old_value['enabled'];
+		$is_enabled  = is_array( $value ) && isset( $value['enabled'] ) && 'yes' === $value['enabled'];
+
+		if ( $is_enabled && ! $was_enabled ) {
+			$dismissed = (array) get_option( self::GATEWAYS_DISMISSED, array() );
+			update_option( self::GATEWAYS_DISMISSED, array_values( array_diff( $dismissed, array( $match[1] ) ) ), false );
+		}
+	}
+
+	/**
+	 * Handle "Dismiss" on a gateway prompt.
+	 *
+	 * @return void
+	 */
+	public function maybe_dismiss_gateway_prompt() {
+		if ( ! isset( $_GET['wps_sfw_dismiss_pro_gateway'], $_GET['_wpnonce'] ) || ! current_user_can( 'manage_woocommerce' ) ) {
+			return;
+		}
+
+		if ( ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_GET['_wpnonce'] ) ), self::GATEWAY_NONCE ) ) {
+			return;
+		}
+
+		$dismissed   = (array) get_option( self::GATEWAYS_DISMISSED, array() );
+		$dismissed[] = sanitize_key( wp_unslash( $_GET['wps_sfw_dismiss_pro_gateway'] ) );
+		update_option( self::GATEWAYS_DISMISSED, array_values( array_unique( $dismissed ) ), false );
+
+		wp_safe_redirect( remove_query_arg( array( 'wps_sfw_dismiss_pro_gateway', '_wpnonce' ) ) );
+		exit;
+	}
+
+	/**
+	 * Gateways to prompt for on the current screen: the gateway's own settings
+	 * screen, or (for enabled gateways) the dashboard and the plugin's screens.
+	 * WooCommerce hides third-party notices on its React Payments list, so the
+	 * prompt is not shown there.
+	 *
+	 * @return WC_Payment_Gateway[]
+	 */
+	private function gateways_to_prompt() {
+		if ( ! function_exists( 'WC' ) || ! WC()->payment_gateways() ) {
+			return array();
+		}
+
+		// phpcs:disable WordPress.Security.NonceVerification.Recommended -- read-only screen detection.
+		$page    = isset( $_GET['page'] ) ? sanitize_key( wp_unslash( $_GET['page'] ) ) : '';
+		$tab     = isset( $_GET['tab'] ) ? sanitize_key( wp_unslash( $_GET['tab'] ) ) : '';
+		$section = isset( $_GET['section'] ) ? sanitize_key( wp_unslash( $_GET['section'] ) ) : '';
+		// phpcs:enable WordPress.Security.NonceVerification.Recommended
+
+		$on_gateway_screen = 'wc-settings' === $page && 'checkout' === $tab && '' !== $section;
+		if ( ! $on_gateway_screen && ! $this->is_milestone_screen() ) {
+			return array();
+		}
+
+		$dismissed = (array) get_option( self::GATEWAYS_DISMISSED, array() );
+		$prompt    = array();
+
+		foreach ( WC()->payment_gateways()->payment_gateways() as $gateway ) {
+			if ( ! self::is_pro_only_gateway( $gateway->id ) || in_array( $gateway->id, $dismissed, true ) ) {
+				continue;
+			}
+
+			if ( $on_gateway_screen ? sanitize_key( $gateway->id ) === $section : 'yes' === $gateway->enabled ) {
+				$prompt[] = $gateway;
+			}
+		}
+
+		return $prompt;
+	}
+
+	/**
+	 * Print the Pro-only gateway prompts.
+	 *
+	 * @return void
+	 */
+	public function render_gateway_prompts() {
+		if ( ! current_user_can( 'manage_woocommerce' ) ) {
+			return;
+		}
+
+		foreach ( $this->gateways_to_prompt() as $gateway ) {
+			$title   = wp_strip_all_tags( $gateway->get_method_title() ? $gateway->get_method_title() : $gateway->get_title() );
+			$dismiss = wp_nonce_url( add_query_arg( 'wps_sfw_dismiss_pro_gateway', $gateway->id ), self::GATEWAY_NONCE );
+			?>
+			<div class="notice notice-info wps-sfw-pro-gateway-notice" data-gateway="<?php echo esc_attr( $gateway->id ); ?>">
+				<p><strong>
+					<?php
+					/* translators: %s: payment gateway name */
+					echo esc_html( sprintf( __( '%s needs Subscriptions for WooCommerce Pro for subscriptions', 'subscriptions-for-woocommerce' ), $title ) );
+					?>
+				</strong></p>
+				<p>
+					<?php
+					/* translators: %s: payment gateway name */
+					echo esc_html( sprintf( __( 'In the free version, customers buying a subscription will not see %s at checkout. Pro adds automatic renewals for it.', 'subscriptions-for-woocommerce' ), $title ) );
+					?>
+				</p>
+				<p class="wps-sfw-pro-gateway-notice__refund"><?php echo esc_html( self::refund_line() ); ?></p>
+				<p>
+					<a class="button button-primary wps-sfw-pro-gateway-notice__cta" href="<?php echo esc_url( self::upgrade_url( 'pro-gateway-' . sanitize_key( $gateway->id ) ) ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Upgrade to Pro', 'subscriptions-for-woocommerce' ); ?></a>
+					<a class="wps-sfw-pro-gateway-notice__dismiss" href="<?php echo esc_url( $dismiss ); ?>"><?php esc_html_e( 'Dismiss', 'subscriptions-for-woocommerce' ); ?></a>
+				</p>
+			</div>
+			<?php
+		}
 	}
 }
