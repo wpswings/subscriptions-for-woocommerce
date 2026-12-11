@@ -1382,6 +1382,15 @@ class Subscriptions_For_Woocommerce_Public {
 			wps_sfw_update_meta_data( $wps_subscription_id, 'wps_subscription_cancelled_by', 'by_user' );
 			wps_sfw_update_meta_data( $wps_subscription_id, 'wps_subscription_cancelled_date', time() );
 
+			/**
+			 * Fires after a customer has cancelled a subscription from My Account.
+			 *
+			 * @since 3.0.0
+			 * @param int $wps_subscription_id Subscription ID.
+			 * @param int $user_id             Customer ID.
+			 */
+			do_action( 'wps_sfw_after_customer_cancel_subscription', $wps_subscription_id, $user_id );
+
 			wc_add_notice( __( 'Subscription Cancelled Successfully', 'subscriptions-for-woocommerce' ), 'success' );
 			$redirect_url = wc_get_endpoint_url( 'show-subscription', $wps_subscription_id, wc_get_page_permalink( 'myaccount' ) );
 			wp_safe_redirect( $redirect_url );
