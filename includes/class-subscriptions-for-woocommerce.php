@@ -241,6 +241,11 @@ class Subscriptions_For_Woocommerce {
 		$wps_sfw_upgrade_triggers->init();
 
 		/**
+		 * Include the compatibility matrix.
+		 */
+		require_once plugin_dir_path( __DIR__ ) . 'includes/class-wps-sfw-compatibility.php';
+
+		/**
 		 * Membership layer — core utilities (data model constants, schema version,
 		 * product→plan map builder, slug uniqueness utility).
 		 */

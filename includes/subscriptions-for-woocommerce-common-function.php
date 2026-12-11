@@ -913,6 +913,9 @@ if ( ! function_exists( 'wps_sfw_check_valid_order' ) ) {
 				$valid = false;
 			} elseif ( ! $order ) {
 				$valid = false;
+			} elseif ( 'trash' === $order->get_status() ) {
+				// With HPOS the placeholder post is not trashed, so check the order itself.
+				$valid = false;
 			}
 		}
 

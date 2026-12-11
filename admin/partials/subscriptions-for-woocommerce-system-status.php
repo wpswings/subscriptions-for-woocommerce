@@ -19,7 +19,46 @@ global $sfw_wps_sfw_obj;
 $sfw_default_status = $sfw_wps_sfw_obj->wps_sfw_plug_system_status();
 $sfw_wordpress_details = is_array( $sfw_default_status['wp'] ) && ! empty( $sfw_default_status['wp'] ) ? $sfw_default_status['wp'] : array();
 $sfw_php_details = is_array( $sfw_default_status['php'] ) && ! empty( $sfw_default_status['php'] ) ? $sfw_default_status['php'] : array();
+$sfw_compatibility = class_exists( 'WPS_SFW_Compatibility' ) ? WPS_SFW_Compatibility::get_matrix() : array();
+$sfw_status_label  = array(
+	'ok'      => __( 'Compatible', 'subscriptions-for-woocommerce' ),
+	'warning' => __( 'Newer than tested', 'subscriptions-for-woocommerce' ),
+	'error'   => __( 'Not supported', 'subscriptions-for-woocommerce' ),
+);
 ?>
+<?php if ( $sfw_compatibility ) : ?>
+<div class="wps-sfw-data-card wps-sfw-compatibility">
+	<div class="wps-sfw-data-card__head">
+		<div class="wps-sfw-data-card__eyebrow"><?php esc_html_e( 'Compatibility', 'subscriptions-for-woocommerce' ); ?></div>
+		<h3><?php esc_html_e( 'Compatibility Matrix', 'subscriptions-for-woocommerce' ); ?></h3>
+		<p><?php esc_html_e( 'How this store compares with the versions and WooCommerce features the plugin supports.', 'subscriptions-for-woocommerce' ); ?></p>
+	</div>
+	<div class="table-responsive mdc-data-table wps-sfw-data-card__table">
+		<div class="mdc-data-table__table-container">
+			<table class="wps-sfw-table mdc-data-table__table wps-table" id="wps-sfw-compatibility">
+				<thead>
+					<tr>
+						<th class="mdc-data-table__header-cell"><?php esc_html_e( 'Check', 'subscriptions-for-woocommerce' ); ?></th>
+						<th class="mdc-data-table__header-cell"><?php esc_html_e( 'This store', 'subscriptions-for-woocommerce' ); ?></th>
+						<th class="mdc-data-table__header-cell"><?php esc_html_e( 'Supported', 'subscriptions-for-woocommerce' ); ?></th>
+						<th class="mdc-data-table__header-cell"><?php esc_html_e( 'Status', 'subscriptions-for-woocommerce' ); ?></th>
+					</tr>
+				</thead>
+				<tbody class="mdc-data-table__content">
+					<?php foreach ( $sfw_compatibility as $sfw_key => $sfw_row ) : ?>
+						<tr class="mdc-data-table__row" data-check="<?php echo esc_attr( $sfw_key ); ?>" data-status="<?php echo esc_attr( $sfw_row['status'] ); ?>">
+							<td class="mdc-data-table__cell"><?php echo esc_html( $sfw_row['label'] ); ?></td>
+							<td class="mdc-data-table__cell"><?php echo esc_html( $sfw_row['current'] ); ?></td>
+							<td class="mdc-data-table__cell"><?php echo esc_html( $sfw_row['expected'] ); ?></td>
+							<td class="mdc-data-table__cell"><?php echo esc_html( isset( $sfw_status_label[ $sfw_row['status'] ] ) ? $sfw_status_label[ $sfw_row['status'] ] : $sfw_row['status'] ); ?></td>
+						</tr>
+					<?php endforeach; ?>
+				</tbody>
+			</table>
+		</div>
+	</div>
+</div>
+<?php endif; ?>
 <div class="wps-sfw-status-grid">
 	<div class="wps-sfw-data-card">
 		<div class="wps-sfw-data-card__head">
