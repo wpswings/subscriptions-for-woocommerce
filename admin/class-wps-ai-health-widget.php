@@ -499,6 +499,22 @@ class WPS_AI_Health_Widget {
 	}
 
 	/**
+	 * Active subscription count and normalized MRR, as shown in the widget.
+	 *
+	 * @since 3.0.0
+	 * @return array { active_count: int, active_mrr: float, currency: string }
+	 */
+	public function get_mrr_summary() {
+		$counts = $this->get_subscription_counts();
+
+		return array(
+			'active_count' => isset( $counts['statuses']['active'] ) ? (int) $counts['statuses']['active'] : 0,
+			'active_mrr'   => (float) $counts['active_mrr'],
+			'currency'     => $counts['currency'],
+		);
+	}
+
+	/**
 	 * Get subscription counts for the dashboard.
 	 *
 	 * @return array
