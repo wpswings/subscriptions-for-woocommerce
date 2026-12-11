@@ -227,6 +227,13 @@ class Subscriptions_For_Woocommerce {
 		$wps_sfw_cancellation_survey->init();
 
 		/**
+		 * Include the WooCommerce Subscriptions importer.
+		 */
+		require_once plugin_dir_path( __DIR__ ) . 'includes/class-wps-sfw-wcs-migrator.php';
+		$wps_sfw_wcs_migrator = new WPS_SFW_WCS_Migrator();
+		$wps_sfw_wcs_migrator->init();
+
+		/**
 		 * Membership layer — core utilities (data model constants, schema version,
 		 * product→plan map builder, slug uniqueness utility).
 		 */
