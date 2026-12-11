@@ -122,7 +122,7 @@ class Subscriptions_For_Woocommerce {
 			$this->version = SUBSCRIPTIONS_FOR_WOOCOMMERCE_VERSION;
 		} else {
 
-			$this->version = '2.1.3';
+			$this->version = '3.0.0';
 		}
 
 		$this->plugin_name = 'subscriptions-for-woocommerce';

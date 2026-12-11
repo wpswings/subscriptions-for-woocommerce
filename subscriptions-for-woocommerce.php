@@ -15,7 +15,7 @@
  * Plugin Name:       Subscriptions For WooCommerce
  * Plugin URI:        https://wordpress.org/plugins/subscriptions-for-woocommerce/
  * Description:       <code><strong>Subscriptions for WooCommerce</strong></code> allow collecting repeated payments through subscriptions orders on the eCommerce store for both admin and users. <a target="_blank" href="https://wpswings.com/woocommerce-plugins/?utm_source=wpswings-subs-shop&utm_medium=subs-org-backend&utm_campaign=shop-page">Elevate your e-commerce store by exploring more on WP Swings</a>
- * Version:           2.1.3
+ * Version:           3.0.0
  * Author:            WP Swings
  * Author URI:        https://wpswings.com/?utm_source=wpswings-subs-official&utm_medium=subs-org-backend&utm_campaign=official
  * Text Domain:       subscriptions-for-woocommerce
@@ -178,7 +178,7 @@ if ( $activated ) {
 	 */
 	function define_subscriptions_for_woocommerce_constants() {
 
-		subscriptions_for_woocommerce_constants( 'SUBSCRIPTIONS_FOR_WOOCOMMERCE_VERSION', '2.1.3' );
+		subscriptions_for_woocommerce_constants( 'SUBSCRIPTIONS_FOR_WOOCOMMERCE_VERSION', '3.0.0' );
 		subscriptions_for_woocommerce_constants( 'SUBSCRIPTIONS_FOR_WOOCOMMERCE_DIR_PATH', plugin_dir_path( __FILE__ ) );
 		subscriptions_for_woocommerce_constants( 'SUBSCRIPTIONS_FOR_WOOCOMMERCE_DIR_URL', plugin_dir_url( __FILE__ ) );
 		subscriptions_for_woocommerce_constants( 'SUBSCRIPTIONS_FOR_WOOCOMMERCE_SERVER_URL', 'https://wpswings.com' );
@@ -592,6 +592,28 @@ if ( $activated ) {
 	add_action( 'init', 'wps_sfw_enable_paypal_standard' );
 
 	/**
+	 * Get the HPOS order type for an ID, or '' when the ID is not an HPOS order.
+	 *
+	 * Skips the wc_orders lookup for IDs that already resolve to a non-order post
+	 * (products, variations, etc.), and runs OrderUtil::get_order_type() at most once.
+	 *
+	 * @param int $id .
+	 * @return string
+	 */
+	if ( ! function_exists( 'wps_sfw_get_hpos_order_type' ) ) {
+		function wps_sfw_get_hpos_order_type( $id ) {
+			if ( ! OrderUtil::custom_orders_table_usage_is_enabled() ) {
+				return '';
+			}
+			$post_type = get_post_type( $id );
+			if ( $post_type && 'shop_order_placehold' !== $post_type && ! in_array( $post_type, wc_get_order_types(), true ) ) {
+				return '';
+			}
+			return (string) OrderUtil::get_order_type( $id );
+		}
+	}
+
+	/**
 	 *
 	 * Get the data from the order table if hpos enabled otherwise default working.
 	 *
@@ -601,7 +623,9 @@ if ( $activated ) {
 	 */
 	function wps_sfw_get_meta_data( $id, $key, $v ) {
 
-		if ( 'shop_order' === OrderUtil::get_order_type( $id ) && OrderUtil::custom_orders_table_usage_is_enabled() ) {
+		$order_type = wps_sfw_get_hpos_order_type( $id );
+
+		if ( 'shop_order' === $order_type ) {
 
 			// HPOS usage is enabled.
 
@@ -611,7 +635,7 @@ if ( $activated ) {
 
 			return $meta_val;
 
-		} elseif ( 'wps_subscriptions' === OrderUtil::get_order_type( $id ) && OrderUtil::custom_orders_table_usage_is_enabled() ) {
+		} elseif ( 'wps_subscriptions' === $order_type ) {
 			// HPOS usage is enabled.
 			$order    = new WPS_Subscription( $id );
 			$meta_val = $order->get_meta( $key );
@@ -634,7 +658,9 @@ if ( $activated ) {
 	 */
 	function wps_sfw_update_meta_data( $id, $key, $value ) {
 
-		if ( 'shop_order' === OrderUtil::get_order_type( $id ) && OrderUtil::custom_orders_table_usage_is_enabled() ) {
+		$order_type = wps_sfw_get_hpos_order_type( $id );
+
+		if ( 'shop_order' === $order_type ) {
 
 			// HPOS usage is enabled.
 			$order = wc_get_order( $id );
@@ -642,7 +668,7 @@ if ( $activated ) {
 			$order->update_meta_data( $key, $value );
 			$order->save();
 
-		} elseif ( 'wps_subscriptions' === OrderUtil::get_order_type( $id ) && OrderUtil::custom_orders_table_usage_is_enabled() ) {
+		} elseif ( 'wps_subscriptions' === $order_type ) {
 			// HPOS usage is enabled.
 			$order = new WPS_Subscription( $id );
 
