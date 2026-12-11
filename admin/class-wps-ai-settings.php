@@ -81,6 +81,13 @@ class WPS_AI_Settings {
 
 		$main_enabled = isset( $_POST['wps_ai_main_enabled'] ) ? '1' : '0';
 
+		// Product names in AI data; cached insights may mention them, so clear them on change.
+		$share_names = isset( $_POST['wps_ai_share_product_names'] ) ? '1' : '0';
+		if ( (string) get_option( 'wps_ai_share_product_names', '1' ) !== $share_names ) {
+			update_option( 'wps_ai_share_product_names', $share_names );
+			delete_transient( WPS_AI_Health_Widget::TRANSIENT_KEY );
+		}
+
 		$provider = sanitize_key( $this->get_posted_text( 'wps_ai_provider' ) );
 		$provider = in_array( $provider, array_keys( wps_ai_provider()->get_supported_providers() ), true ) ? $provider : '';
 

@@ -99,5 +99,6 @@ foreach ( $groups as $group ) {
 
 	<div class="wps-ai-health-footer">
 		<span><?php esc_html_e( 'Cached until regenerated. Only aggregated KPIs are sent to your AI provider.', 'subscriptions-for-woocommerce' ); ?></span>
+		<a class="wps-ai-health-disclosure-link" href="<?php echo esc_url( admin_url( 'admin.php?page=subscriptions_for_woocommerce_menu&sfw_tab=wps-subscriptions-ai-settings#wps-ai-data-disclosure' ) ); ?>"><?php esc_html_e( 'See exactly what is shared', 'subscriptions-for-woocommerce' ); ?></a>
 	</div>
 </div>
