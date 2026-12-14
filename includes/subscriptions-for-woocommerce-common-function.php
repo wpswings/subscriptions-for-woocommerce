@@ -384,6 +384,26 @@ if ( ! function_exists( 'wps_sfw_email_subscriptions_all_details' ) ) {
 	}
 }
 
+if ( ! function_exists( 'wps_sfw_allow_multiple_quantity' ) ) {
+	/**
+	 * Whether customers may buy more than one of a subscription product (moved from Pro).
+	 * Uses Pro's option key, so the setting carries over.
+	 *
+	 * @name wps_sfw_allow_multiple_quantity
+	 * @since 3.0.0
+	 * @return bool
+	 */
+	function wps_sfw_allow_multiple_quantity() {
+		/**
+		 * Filter whether multiple quantities of a subscription product are allowed.
+		 *
+		 * @since 3.0.0
+		 * @param bool $allowed Allowed.
+		 */
+		return (bool) apply_filters( 'wps_sfw_allow_multiple_quantity', 'on' === get_option( 'wsp_allow_multiple_quantity_subscription', '' ) );
+	}
+}
+
 if ( ! function_exists( 'wps_sfw_check_plugin_enable' ) ) {
 	/**
 	 * This function is used to check plugin is enable.
