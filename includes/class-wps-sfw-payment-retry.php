@@ -154,6 +154,16 @@ class WPS_SFW_Payment_Retry {
 			if ( $order ) {
 				$order->add_order_note( $hard ? __( 'Renewal payment failed and will not be retried automatically: the payment method needs to be updated.', 'subscriptions-for-woocommerce' ) : __( 'Renewal payment failed. All automatic retries have been used.', 'subscriptions-for-woocommerce' ) );
 			}
+			if ( ! $hard ) {
+				/**
+				 * Fires when a renewal payment still fails after all automatic retries.
+				 *
+				 * @since 3.0.0
+				 * @param int $order_id        Renewal order ID.
+				 * @param int $subscription_id Subscription ID.
+				 */
+				do_action( 'wps_sfw_payment_retries_exhausted', $order_id, absint( wps_sfw_get_meta_data( $order_id, 'wps_sfw_subscription', true ) ) );
+			}
 			return;
 		}
 
