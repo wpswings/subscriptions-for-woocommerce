@@ -29,6 +29,11 @@ class WPS_SFW_Upgrade_Triggers {
 	const GATEWAYS_DISMISSED = 'wps_sfw_pro_gateway_prompts_dismissed';
 	const GATEWAY_NONCE      = 'wps_sfw_dismiss_pro_gateway';
 
+	const RETRIES_EXHAUSTED  = 'wps_sfw_retries_exhausted_at';
+	const RETRIES_DISMISSED  = 'wps_sfw_retries_notice_dismissed';
+	const FAILED_COUNT_CACHE = 'wps_sfw_failed_renewals_this_month';
+	const RETRIES_NONCE      = 'wps_sfw_dismiss_retries_notice';
+
 	/**
 	 * Register hooks.
 	 *
@@ -53,6 +58,11 @@ class WPS_SFW_Upgrade_Triggers {
 		add_action( 'updated_option', array( $this, 'watch_gateway_enabled' ), 10, 3 );
 		add_action( 'admin_init', array( $this, 'maybe_dismiss_gateway_prompt' ) );
 		add_action( 'admin_notices', array( $this, 'render_gateway_prompts' ) );
+
+		// Retries used up.
+		add_action( 'wps_sfw_payment_retries_exhausted', array( $this, 'record_retries_exhausted' ) );
+		add_action( 'admin_init', array( $this, 'maybe_dismiss_retries_notice' ) );
+		add_action( 'admin_notices', array( $this, 'render_retries_notice' ) );
 	}
 
 	/**
@@ -482,5 +492,152 @@ class WPS_SFW_Upgrade_Triggers {
 			</div>
 			<?php
 		}
+	}
+
+	/**
+	 * Remember that a renewal ran out of automatic retries.
+	 *
+	 * @return void
+	 */
+	public function record_retries_exhausted() {
+		update_option( self::RETRIES_EXHAUSTED, time(), false );
+		delete_transient( self::FAILED_COUNT_CACHE );
+	}
+
+	/**
+	 * Renewal payments that failed this month (cached for an hour).
+	 *
+	 * Counts renewal orders created this month that are failed now or had a
+	 * failure recorded, so a renewal recovered later still counts as a failure.
+	 *
+	 * @return int
+	 */
+	public static function failed_renewals_this_month() {
+		$cached = get_transient( self::FAILED_COUNT_CACHE );
+		if ( false !== $cached ) {
+			return (int) $cached;
+		}
+
+		$base = array(
+			'type'         => 'shop_order',
+			'limit'        => -1,
+			'return'       => 'ids',
+			'date_created' => '>=' . strtotime( gmdate( 'Y-m-01 00:00:00', current_time( 'timestamp' ) ) ),
+		);
+		$failed   = wc_get_orders(
+			array_merge(
+				$base,
+				array(
+					'status'     => array( 'wc-failed' ),
+					'meta_query' => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query
+						array(
+							'key'   => 'wps_sfw_renewal_order',
+							'value' => 'yes',
+						),
+					),
+				)
+			)
+		);
+		$recorded = wc_get_orders(
+			array_merge(
+				$base,
+				array(
+					'status'     => array_keys( wc_get_order_statuses() ),
+					'meta_query' => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query
+						array(
+							'key'   => 'wps_sfw_renewal_order',
+							'value' => 'yes',
+						),
+						array(
+							'key'     => 'wps_wsp_last_failure_type',
+							'compare' => 'EXISTS',
+						),
+					),
+				)
+			)
+		);
+		$count = count( array_unique( array_merge( (array) $failed, (array) $recorded ) ) );
+
+		set_transient( self::FAILED_COUNT_CACHE, $count, HOUR_IN_SECONDS );
+		return $count;
+	}
+
+	/**
+	 * Whether the "retries used up" notice is due.
+	 *
+	 * Shown after retries run out; once dismissed it only comes back for retries
+	 * used up in a later month.
+	 *
+	 * @return bool
+	 */
+	public static function retries_notice_due() {
+		$exhausted = absint( get_option( self::RETRIES_EXHAUSTED, 0 ) );
+		if ( ! $exhausted ) {
+			return false;
+		}
+		return gmdate( 'Y-m', $exhausted ) !== (string) get_option( self::RETRIES_DISMISSED, '' );
+	}
+
+	/**
+	 * Handle the "Dismiss" link on the retries notice.
+	 *
+	 * @return void
+	 */
+	public function maybe_dismiss_retries_notice() {
+		if ( ! isset( $_GET['wps_sfw_dismiss_retries_notice'], $_GET['_wpnonce'] ) || ! current_user_can( 'manage_woocommerce' ) ) {
+			return;
+		}
+
+		if ( ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_GET['_wpnonce'] ) ), self::RETRIES_NONCE ) ) {
+			return;
+		}
+
+		update_option( self::RETRIES_DISMISSED, gmdate( 'Y-m', absint( get_option( self::RETRIES_EXHAUSTED, time() ) ) ), false );
+
+		wp_safe_redirect( remove_query_arg( array( 'wps_sfw_dismiss_retries_notice', '_wpnonce' ) ) );
+		exit;
+	}
+
+	/**
+	 * Show "Pro dunning recovers more renewals" after retries are used up.
+	 *
+	 * @return void
+	 */
+	public function render_retries_notice() {
+		if ( ! current_user_can( 'manage_woocommerce' ) || ! $this->is_milestone_screen() || ! self::retries_notice_due() ) {
+			return;
+		}
+
+		$count   = self::failed_renewals_this_month();
+		$dismiss = wp_nonce_url( add_query_arg( 'wps_sfw_dismiss_retries_notice', 1 ), self::RETRIES_NONCE );
+		$orders  = admin_url( 'admin.php?page=wc-orders&status=wc-failed' );
+		?>
+		<div class="notice notice-warning wps-sfw-retries-notice" data-failed="<?php echo esc_attr( $count ); ?>">
+			<p class="wps-sfw-retries-notice__title"><strong><?php esc_html_e( 'Pro dunning recovers more renewals', 'subscriptions-for-woocommerce' ); ?></strong></p>
+			<p class="wps-sfw-retries-notice__count">
+				<?php
+				echo esc_html(
+					sprintf(
+						/* translators: %d: number of failed renewal payments this month */
+						_n( 'A renewal payment still failed after all 3 automatic retries. %d renewal payment has failed this month.', 'A renewal payment still failed after all 3 automatic retries. %d renewal payments have failed this month.', $count, 'subscriptions-for-woocommerce' ),
+						$count
+					)
+				);
+				?>
+				<a href="<?php echo esc_url( $orders ); ?>"><?php esc_html_e( 'View failed orders', 'subscriptions-for-woocommerce' ); ?></a>
+			</p>
+			<p><?php esc_html_e( 'Subscriptions for WooCommerce Pro adds:', 'subscriptions-for-woocommerce' ); ?></p>
+			<ul class="wps-sfw-retries-notice__features">
+				<li><?php esc_html_e( 'Your own retry schedule and number of attempts', 'subscriptions-for-woocommerce' ); ?></li>
+				<li><?php esc_html_e( 'A grace period that keeps customers active while payment is retried', 'subscriptions-for-woocommerce' ); ?></li>
+				<li><?php esc_html_e( 'Win-back emails with a come-back offer after cancellation', 'subscriptions-for-woocommerce' ); ?></li>
+			</ul>
+			<p class="wps-sfw-retries-notice__refund"><?php echo esc_html( self::refund_line() ); ?></p>
+			<p>
+				<a class="button button-primary wps-sfw-retries-notice__cta" href="<?php echo esc_url( self::upgrade_url( 'retries-used-up' ) ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Upgrade to Pro', 'subscriptions-for-woocommerce' ); ?></a>
+				<a class="wps-sfw-retries-notice__dismiss" href="<?php echo esc_url( $dismiss ); ?>"><?php esc_html_e( 'Dismiss', 'subscriptions-for-woocommerce' ); ?></a>
+			</p>
+		</div>
+		<?php
 	}
 }
