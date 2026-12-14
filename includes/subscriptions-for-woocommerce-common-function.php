@@ -384,6 +384,27 @@ if ( ! function_exists( 'wps_sfw_email_subscriptions_all_details' ) ) {
 	}
 }
 
+if ( ! function_exists( 'wps_sfw_renewal_reminder_days' ) ) {
+	/**
+	 * Days before a renewal to send the reminder email (moved from Pro, default 7).
+	 * Uses Pro's option key, so a saved value carries over.
+	 *
+	 * @name wps_sfw_renewal_reminder_days
+	 * @since 3.0.0
+	 * @return int
+	 */
+	function wps_sfw_renewal_reminder_days() {
+		$days = absint( get_option( 'wsp_send_before_recurring_reminder', '' ) );
+		/**
+		 * Filter the days before renewal to send the reminder.
+		 *
+		 * @since 3.0.0
+		 * @param int $days Days.
+		 */
+		return max( 1, (int) apply_filters( 'wps_sfw_renewal_reminder_days', $days ? $days : 7 ) );
+	}
+}
+
 if ( ! function_exists( 'wps_sfw_allow_multiple_quantity' ) ) {
 	/**
 	 * Whether customers may buy more than one of a subscription product (moved from Pro).
