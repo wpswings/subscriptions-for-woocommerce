@@ -1371,6 +1371,10 @@ class Subscriptions_For_Woocommerce {
 		$emails['wps_sfw_onhold_active_subscription'] =
 			new Subscriptions_For_Woocommerce_Onhold_Active_Subscription_Email();
 
+		// Renewal payment failed (moved from Pro, same email ID). An older Pro registers its own copy under this ID afterwards.
+		require_once $emails_dir . 'class-subscriptions-for-woocommerce-payment-failed-email.php';
+		$emails['wps_wsp_payment_failed_retry'] = new Subscriptions_For_Woocommerce_Payment_Failed_Email();
+
 		// Membership emails (Day 10 stubs — triggers wired on Day 10).
 		$emails['wps_membership_activated'] = require_once $emails_dir . 'class-wps-membership-activated-email.php';
 		$emails['wps_membership_onhold']    = require_once $emails_dir . 'class-wps-membership-onhold-email.php';
