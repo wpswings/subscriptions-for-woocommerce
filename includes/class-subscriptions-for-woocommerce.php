@@ -241,6 +241,13 @@ class Subscriptions_For_Woocommerce {
 		$wps_sfw_upgrade_triggers->init();
 
 		/**
+		 * Include the automatic retry of failed renewal payments (moved from Pro).
+		 */
+		require_once plugin_dir_path( __DIR__ ) . 'includes/class-wps-sfw-payment-retry.php';
+		$wps_sfw_payment_retry = new WPS_SFW_Payment_Retry();
+		$wps_sfw_payment_retry->init();
+
+		/**
 		 * Include the compatibility matrix.
 		 */
 		require_once plugin_dir_path( __DIR__ ) . 'includes/class-wps-sfw-compatibility.php';
