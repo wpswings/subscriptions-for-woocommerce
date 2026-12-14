@@ -442,24 +442,6 @@ if ( ! defined( 'ABSPATH' ) ) {
         
     <div class="wps-form-group wps_pro_settings_tag">
         <div class="wps-form-group__label">
-            <label for="" class="wps-form-label">Ability to allow the customer to add multiple quantity subscription in cart.</label>
-        </div>
-        <div class="wps-form-group__control">
-            <div>
-                <div class="mdc-switch">
-                    <div class="mdc-switch__track"></div>
-                    <div class="mdc-switch__thumb-underlay mdc-ripple-upgraded mdc-ripple-upgraded--unbounded" style="--mdc-ripple-fg-size: 28px; --mdc-ripple-fg-scale: 1.7142857142857142; --mdc-ripple-left: 10px; --mdc-ripple-top: 10px;">
-                        <div class="mdc-switch__thumb"></div>
-                        <input name="wsp_allow_multiple_quantity_subscription" type="checkbox" id="wsp_allow_multiple_quantity_subscription" value="on" class="mdc-switch__native-control wsp-radio-switch-class" role="switch" aria-checked="false">
-                    </div>
-                    <label for="checkbox-1"></label>
-                </div>
-            </div>
-        </div>
-    </div>
-        
-    <div class="wps-form-group wps_pro_settings_tag">
-        <div class="wps-form-group__label">
             <label for="" class="wps-form-label">Ability to allow the customer to add multiple subscriptions in cart</label>
         </div>
         <div class="wps-form-group__control">

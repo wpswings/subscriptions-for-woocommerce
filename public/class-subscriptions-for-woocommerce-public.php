@@ -1544,7 +1544,8 @@ class Subscriptions_For_Woocommerce_Public {
 	public function wps_sfw_hide_quantity_fields_for_subscription( $return, $product ) {
 
 		if ( wps_sfw_check_plugin_enable() && wps_sfw_check_product_is_subscription( $product ) ) {
-			$return = true;
+			// One per subscription product, unless the store allows multiple quantities.
+			$return = ! wps_sfw_allow_multiple_quantity();
 		}
 		return apply_filters( 'wps_sfw_show_quantity_fields_for_susbcriptions', $return, $product );
 	}

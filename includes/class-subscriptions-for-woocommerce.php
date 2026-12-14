@@ -248,6 +248,13 @@ class Subscriptions_For_Woocommerce {
 		$wps_sfw_payment_retry->init();
 
 		/**
+		 * Include the multiple quantity setting (moved from Pro).
+		 */
+		require_once plugin_dir_path( __DIR__ ) . 'includes/class-wps-sfw-multiple-quantity.php';
+		$wps_sfw_multiple_quantity = new WPS_SFW_Multiple_Quantity();
+		$wps_sfw_multiple_quantity->init();
+
+		/**
 		 * Include the compatibility matrix.
 		 */
 		require_once plugin_dir_path( __DIR__ ) . 'includes/class-wps-sfw-compatibility.php';
