@@ -43,6 +43,7 @@ class WPS_SFW_Payment_Retry {
 	 */
 	public function init() {
 		add_action( 'wps_sfw_recurring_payment_failed', array( $this, 'record_failure' ), 20, 2 );
+		add_action( 'wps_sfw_recurring_payment_failed', array( $this, 'send_failed_payment_email' ), 30, 2 );
 		add_action( self::CRON_HOOK, array( $this, 'process_due_retries' ) );
 		add_action( 'init', array( $this, 'maybe_schedule' ), 30 );
 		add_filter( 'wps_sfw_general_settings_array', array( $this, 'add_settings_field' ), 98 );
@@ -161,6 +162,30 @@ class WPS_SFW_Payment_Retry {
 		if ( $order ) {
 			/* translators: 1: retry number, 2: retry date */
 			$order->add_order_note( sprintf( __( 'Renewal payment failed. Automatic retry %1$d of 3 scheduled for %2$s.', 'subscriptions-for-woocommerce' ), $done + 1, wps_sfw_get_the_wordpress_date_format( $next ) ) );
+		}
+	}
+
+	/**
+	 * Tell the customer their renewal payment failed (after the retry date is set, so the email can show it).
+	 * Pro sends this email from its own failure handler, so nothing is sent here while Pro handles failures.
+	 *
+	 * @param int                $order_id Renewal order ID.
+	 * @param WP_Error|Throwable $error    Gateway error.
+	 * @return void
+	 */
+	public function send_failed_payment_email( $order_id, $error = null ) {
+		if ( empty( $order_id ) || self::pro_handles() || 'yes' !== wps_sfw_get_meta_data( $order_id, 'wps_sfw_renewal_order', true ) ) {
+			return;
+		}
+		if ( '' === (string) wps_sfw_get_meta_data( $order_id, self::META_TYPE, true ) && is_wp_error( $error ) ) {
+			// Retry is off, so the failure was not recorded yet: store the reason for the email.
+			wps_sfw_update_meta_data( $order_id, self::META_REASON, $error->get_error_message() );
+			wps_sfw_update_meta_data( $order_id, self::META_CODE, (string) $error->get_error_code() );
+			wps_sfw_update_meta_data( $order_id, self::META_TYPE, self::is_hard_failure( $error->get_error_code() ) ? 'hard' : 'soft' );
+		}
+		$mailer = WC()->mailer()->get_emails();
+		if ( isset( $mailer['wps_wsp_payment_failed_retry'] ) ) {
+			$mailer['wps_wsp_payment_failed_retry']->trigger( $order_id );
 		}
 	}
 
