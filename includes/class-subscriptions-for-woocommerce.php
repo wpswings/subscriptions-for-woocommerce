@@ -255,6 +255,13 @@ class Subscriptions_For_Woocommerce {
 		$wps_sfw_multiple_quantity->init();
 
 		/**
+		 * Include the pre-renewal reminder email (moved from Pro).
+		 */
+		require_once plugin_dir_path( __DIR__ ) . 'includes/class-wps-sfw-renewal-reminder.php';
+		$wps_sfw_renewal_reminder = new WPS_SFW_Renewal_Reminder();
+		$wps_sfw_renewal_reminder->init();
+
+		/**
 		 * Include the compatibility matrix.
 		 */
 		require_once plugin_dir_path( __DIR__ ) . 'includes/class-wps-sfw-compatibility.php';
@@ -1381,6 +1388,10 @@ class Subscriptions_For_Woocommerce {
 		// Renewal payment failed (moved from Pro, same email ID). An older Pro registers its own copy under this ID afterwards.
 		require_once $emails_dir . 'class-subscriptions-for-woocommerce-payment-failed-email.php';
 		$emails['wps_wsp_payment_failed_retry'] = new Subscriptions_For_Woocommerce_Payment_Failed_Email();
+
+		// Pre-renewal reminder (moved from Pro, same email ID). An older Pro registers its own copy under this ID afterwards.
+		require_once $emails_dir . 'class-subscriptions-for-woocommerce-renewal-reminder-email.php';
+		$emails['wps_wsp_recurring_reminder'] = new Subscriptions_For_Woocommerce_Renewal_Reminder_Email();
 
 		// Membership emails (Day 10 stubs — triggers wired on Day 10).
 		$emails['wps_membership_activated'] = require_once $emails_dir . 'class-wps-membership-activated-email.php';

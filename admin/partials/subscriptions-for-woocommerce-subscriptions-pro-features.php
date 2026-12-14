@@ -227,27 +227,6 @@ if ( ! defined( 'ABSPATH' ) ) {
             </div>
         </div>
     </div>
-                                <div class="wps-form-group wps-wsp-number wps_pro_settings_tag">
-        <div class="wps-form-group__label">
-            <label for="wsp_send_before_recurring_reminder" class="wps-form-label">Enter the number of days before which you want to send the recurring payment reminder.</label>
-        </div>
-        <div class="wps-form-group__control">
-            <label class="mdc-text-field mdc-text-field--outlined">
-                <span class="mdc-notched-outline mdc-notched-outline--no-label">
-                    <span class="mdc-notched-outline__leading"></span>
-                    <span class="mdc-notched-outline__notch">
-                                                                </span>
-                    <span class="mdc-notched-outline__trailing"></span>
-                </span>
-                <input class="mdc-text-field__input wsp-number-class" name="wsp_send_before_recurring_reminder" id="wsp_send_before_recurring_reminder" type="number" value="1" placeholder="Enter the number of days before which you want to send the recurring payment reminder." min="1">
-            </label>
-            <div class="mdc-text-field-helper-line">
-                <div class="mdc-text-field-helper-text--persistent wps-helper-text" id="" aria-hidden="true">Enter the number of days before which you want to send the recurring payment reminder.</div>
-            </div>
-        </div>
-    </div>
-                                    
-            
                 <h3>Variable Subscriptions Upgrade/Downgrade</h3>
             
         
