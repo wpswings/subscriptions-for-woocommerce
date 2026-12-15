@@ -97,8 +97,8 @@ $page_intro_map   = array(
 	),
 	'subscriptions-for-woocommerce-subscriptions-free-vs-pro'  => array(
 		'eyebrow'     => esc_html__( 'Compare', 'subscriptions-for-woocommerce' ),
-		'title'       => esc_html__( 'Free Vs Pro', 'subscriptions-for-woocommerce' ),
-		'description' => esc_html__( 'Compare the free and pro layers to understand which subscription workflows and management tools are included.', 'subscriptions-for-woocommerce' ),
+		'title'       => esc_html__( 'ORG vs Pro', 'subscriptions-for-woocommerce' ),
+		'description' => esc_html__( 'See every feature of the free plugin (ORG) and what Pro adds, side by side.', 'subscriptions-for-woocommerce' ),
 	),
 	'subscriptions-for-woocommerce-system-status'              => array(
 		'eyebrow'     => esc_html__( 'Diagnostics', 'subscriptions-for-woocommerce' ),
