@@ -267,6 +267,11 @@ class Subscriptions_For_Woocommerce {
 		require_once plugin_dir_path( __DIR__ ) . 'includes/class-wps-sfw-compatibility.php';
 
 		/**
+		 * Include the ORG vs Pro feature comparison data.
+		 */
+		require_once plugin_dir_path( __DIR__ ) . 'includes/class-wps-sfw-org-vs-pro.php';
+
+		/**
 		 * Membership layer — core utilities (data model constants, schema version,
 		 * product→plan map builder, slug uniqueness utility).
 		 */
@@ -1516,7 +1521,7 @@ class Subscriptions_For_Woocommerce {
 		}
 		if ( function_exists( 'is_plugin_active' ) && ! is_plugin_active( 'woocommerce-subscriptions-pro/woocommerce-subscriptions-pro.php' ) ) {
 			$sfw_default_tabs['subscriptions-for-woocommerce-subscriptions-free-vs-pro'] = array(
-				'title'     => esc_html__( 'Free Vs Pro', 'subscriptions-for-woocommerce' ),
+				'title'     => esc_html__( 'ORG vs Pro', 'subscriptions-for-woocommerce' ),
 				'name'      => 'subscriptions-for-woocommerce-subscriptions-free-vs-pro',
 				'file_path' => SUBSCRIPTIONS_FOR_WOOCOMMERCE_DIR_PATH,
 			);
