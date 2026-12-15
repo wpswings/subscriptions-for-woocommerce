@@ -1,9 +1,11 @@
 .wpsMsfWrapper {
   min-height: 100%;
 }
+
 .wpsTypography {
   text-align: center;
 }
+
 .wpsStepper {
   background: linear-gradient(180deg, #fefcff 0%, #f7f1ff 100%);
   border: 1px solid #ece3fb;
@@ -13,6 +15,7 @@
   margin: 0 auto 20px;
   padding: 18px 12px;
 }
+
 .wpsStepper .MuiStepLabel-label {
   color: #8c82a3;
   font-family: "Nunito Sans", sans-serif;
@@ -20,17 +23,21 @@
   font-weight: 700;
   letter-spacing: 0.02em;
 }
+
 .wpsStepper .MuiStepIcon-root {
   color: #ded4f0;
 }
+
 .wpsStepper .MuiStepIcon-root.MuiStepIcon-active,
 .wpsStepper .MuiStepIcon-root.MuiStepIcon-completed {
   color: #2f1d51;
 }
+
 .wpsStepper .MuiStepLabel-label.MuiStepLabel-active,
 .wpsStepper .MuiStepLabel-label.MuiStepLabel-completed {
   color: #2f1d51;
 }
+
 .wpsMsf {
   background: #fff;
   border: 1px solid #ece3fb;
@@ -39,6 +46,7 @@
   margin: 0 auto 16px;
   padding: 26px;
 }
+
 .wpsMsf input[type=date],
 .wpsMsf input[type=datetime-local],
 .wpsMsf input[type=datetime],
@@ -60,6 +68,7 @@
   min-height: 1.1876em;
   padding: 18.5px 14px;
 }
+
 .wps-title {
   color: #2b1e46;
   font-family: "Nunito Sans", sans-serif;
@@ -68,10 +77,12 @@
   line-height: 1.25;
   margin: 0 0 22px;
 }
+
 .wpsHeadingWrap {
   padding: 10px 0 22px;
   text-align: left;
 }
+
 .wpsHeadingWrap h2 {
   color: #25183f;
   font-family: "Nunito Sans", sans-serif;
@@ -80,6 +91,7 @@
   line-height: 1.2;
   margin: 0 0 10px;
 }
+
 .wpsHeadingWrap h3,
 .wpsHeadingWrap p {
   color: #7f7591;
@@ -88,6 +100,7 @@
   font-weight: 600;
   margin: 0;
 }
+
 .wpsMsf .wpsFormLabel,
 .wpsMsf .wpsFormRadio,
 .wpsMsf .MuiFormControlLabel-label {
@@ -96,45 +109,55 @@
   font-size: 14px;
   line-height: 1.7;
 }
+
 .wpsMsf .fieldsetWrapper {
   margin-bottom: 18px;
 }
+
 .wpsMsf .MuiOutlinedInput-root,
 .wpsMsf textarea,
 .wpsMsf .MuiInputBase-root.MuiOutlinedInput-root {
   background: #fff;
   border-radius: 16px;
 }
+
 .wpsMsf .MuiOutlinedInput-notchedOutline {
   border-color: #e8dff7;
 }
+
 .wpsMsf .MuiOutlinedInput-root:hover .MuiOutlinedInput-notchedOutline,
 .wpsMsf .MuiOutlinedInput-root.Mui-focused .MuiOutlinedInput-notchedOutline {
   border-color: #2f1d51;
 }
+
 .wpsMsf .MuiInputLabel-outlined,
 .wpsMsf .MuiFormHelperText-root,
 .wpsMsf .MuiListSubheader-root {
   font-family: "Nunito Sans", sans-serif;
 }
+
 .wpsMsf .MuiInputLabel-outlined {
   color: #8b81a1;
 }
+
 .wpsMsf .MuiFormHelperText-root {
   color: #9a8fb1;
   line-height: 1.6;
   margin: 8px 2px 0;
 }
+
 .wpsMsf .MuiCheckbox-colorPrimary.Mui-checked,
 .wpsMsf .MuiCheckbox-colorPrimary.MuiCheckbox-indeterminate,
 .wpsMsf .MuiButton-containedPrimary,
 .wpsMsf .MuiRadio-colorPrimary.Mui-checked {
   color: #2f1d51;
 }
+
 .wpsMsf .MuiButton-containedPrimary {
   background: #2f1d51;
   color: #fff;
 }
+
 .wpsMsf .MuiButton-contained {
   border-radius: 14px;
   box-shadow: none;
@@ -145,10 +168,12 @@
   padding: 12px 18px;
   text-transform: none;
 }
+
 .wpsMsf .MuiButton-contained:not(.MuiButton-containedPrimary) {
   background: #f3ecff;
   color: #2f1d51;
 }
+
 .wpsButtonWrap {
   align-items: center;
   border-top: 1px solid #efe7fa;
@@ -157,6 +182,7 @@
   margin-top: 10px;
   padding-top: 22px;
 }
+
 form.wpsMsf textarea {
   border: 1px solid #e8dff7 !important;
   color: #2c3338;
@@ -165,19 +191,34 @@ form.wpsMsf textarea {
   padding: 14px 16px;
   width: 100%;
 }
+
 form.wpsMsf textarea:focus {
   border: 1px solid #2f1d51 !important;
   outline: none;
 }
+
 form.wpsMsf textarea::-moz-placeholder {
   color: #8f86a3;
 }
+
 form.wpsMsf textarea:-ms-input-placeholder {
   color: #8f86a3;
 }
+
 form.wpsMsf textarea::placeholder {
   color: #8f86a3;
 }
+
+.wpsMsf input[type=text]::-moz-placeholder, .wpsMsf input[type=email]::-moz-placeholder, .wpsMsf input[type=number]::-moz-placeholder, .wpsMsf input[type=password]::-moz-placeholder, .wpsMsf textarea::-moz-placeholder {
+  color: #aa9fc2;
+  opacity: 1;
+}
+
+.wpsMsf input[type=text]:-ms-input-placeholder, .wpsMsf input[type=email]:-ms-input-placeholder, .wpsMsf input[type=number]:-ms-input-placeholder, .wpsMsf input[type=password]:-ms-input-placeholder, .wpsMsf textarea:-ms-input-placeholder {
+  color: #aa9fc2;
+  opacity: 1;
+}
+
 .wpsMsf input[type=text]::placeholder,
 .wpsMsf input[type=email]::placeholder,
 .wpsMsf input[type=number]::placeholder,
@@ -186,11 +227,13 @@ form.wpsMsf textarea::placeholder {
   color: #aa9fc2;
   opacity: 1;
 }
+
 .wpsCircularProgress {
   display: block !important;
   margin: 0 auto 30px;
   text-align: center;
 }
+
 .wpsMsfWrapper h2,
 .wpsMsfWrapper h3,
 .wps-title,
@@ -199,13 +242,44 @@ form.wpsMsf textarea::placeholder {
   font-size: 20px;
   line-height: 1.25;
 }
+
 @media screen and (max-width:991px) {
   span.MuiTypography-root.MuiStepLabel-label {
       display: none;
   }
+
   .wpsMsf {
       padding: 18px;
   }
 }
 
-/*# sourceMappingURL=style-index.css.map*/
+/* Key settings, review and finish (WPS-8953). */
+.wpsKeySetting {
+  border-bottom: 1px solid #ece3fb;
+  padding: 10px 0;
+}
+.wpsKeySetting:last-child {
+  border-bottom: 0;
+}
+.wpsKeySettingHelp {
+  color: #6b6480;
+  margin-left: 48px !important;
+}
+.wpsSetupSummary,
+.wpsSetupNext {
+  list-style: none;
+  margin: 0 0 20px;
+  padding: 0;
+}
+.wpsSetupSummary li,
+.wpsSetupNext li {
+  border-bottom: 1px solid #ece3fb;
+  padding: 8px 0;
+}
+.wpsSetupNext a {
+  font-weight: 600;
+}
+.wpsSetupComplete .wpsSetupDashboard {
+  margin-top: 8px;
+}
+

@@ -5,6 +5,8 @@ import Stepper from './component/Stepper';
 import FirstStep from './component/FirstStep';
 import SecondStep from './component/SecondStep';
 import ThirdStep from './component/ThirdStep';
+import KeySettings from './component/KeySettings';
+import SetupComplete from './component/SetupComplete';
 import FinalStep from './component/FinalStep';
 import Context from './store/store';
 import axios from 'axios';
@@ -33,7 +35,13 @@ function App(props) {
         EnableWpsPaypalTestmode:false,
         WpsPaypalClientId:'',
         WpsPaypalClientSecret:'',
+        CancelByCustomer:true,
+        RetryFailed:true,
+        MultipleQuantity:false,
+        ReminderEmail:false,
+        ReminderDays:'7',
     };
+    const [links, setLinks] = useState({});
     const [state, setState] = useState({
         ...defaultFormState,
         ...( frontend_ajax_object.multistep_defaults || {} ),
@@ -50,7 +58,7 @@ function App(props) {
     }
     const classes = useStyles();
     const [activeStep, setActiveStep] = useState(0);
-    const steps = [ __( 'General Settings', 'subscriptions-for-woocommerce' ), __( 'Create Subscription', 'subscriptions-for-woocommerce' ), __( 'Subscription Payment Gateway Configuration', 'subscriptions-for-woocommerce' ), __( 'Final Step', 'subscriptions-for-woocommerce' )];
+    const steps = [ __( 'General Settings', 'subscriptions-for-woocommerce' ), __( 'Key Settings', 'subscriptions-for-woocommerce' ), __( 'Create Subscription', 'subscriptions-for-woocommerce' ), __( 'Subscription Payment Gateway Configuration', 'subscriptions-for-woocommerce' ), __( 'Final Step', 'subscriptions-for-woocommerce' )];
 
     
     const onFormFieldHandler = (event) => {
@@ -62,25 +70,22 @@ function App(props) {
             case 0:
                 return (<FirstStep />);
             case 1:
-                return (<SecondStep/>);
+                return (<KeySettings />);
             case 2:
-                return <ThirdStep />;
+                return (<SecondStep/>);
             case 3:
-            return <FinalStep />;
+                return <ThirdStep />;
             case 4:
-                return (
-                    <>
-                        <h2 className="wps-title">{__( 'Setup complete', 'subscriptions-for-woocommerce' )}</h2>
-                        <p className="wpsFormLabel">{__( 'Your subscription setup has been saved. Redirecting you to the plugin dashboard now.', 'subscriptions-for-woocommerce' )}</p>
-                    </>
-                );
+                return <FinalStep />;
+            case 5:
+                return <SetupComplete links={ links } />;
             default:
                 return __( 'Unknown stepIndex', 'subscriptions-for-woocommerce' );
         }
     }
     const handleNext = () => {
         
-        if( activeStep == 1 ){
+        if( activeStep == 2 ){
 
             if( state['SubscriptionNumber'] < 0 || state['ProductPrice'] < 0){
             
@@ -112,14 +117,11 @@ function App(props) {
         axios.post(frontend_ajax_object.ajaxurl, qs.stringify(user) )
             .then(res => {
                 setLoading(false);
-                
+                setLinks( ( res.data && res.data.links ) || {} );
                 handleNext();
-                setTimeout(() => {
-                window.location.href = frontend_ajax_object.redirect_url; 
-                    return null;
-                }, 1200);
             }).catch(error=>{
-
+                setLoading(false);
+                alert( __( 'The setup could not be saved. Please try again.', 'subscriptions-for-woocommerce' ) );
         })
         
     }
