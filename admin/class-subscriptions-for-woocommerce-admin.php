@@ -296,7 +296,8 @@ class Subscriptions_For_Woocommerce_Admin {
 							'EnableWpsPaypalTestmode' => 'yes' === ( get_option( 'woocommerce_wps_paypal_settings', array() )['testmode'] ?? 'no' ),
 							'WpsPaypalClientId'       => get_option( 'woocommerce_wps_paypal_settings', array() )['client_id'] ?? '',
 							'WpsPaypalClientSecret'   => get_option( 'woocommerce_wps_paypal_settings', array() )['client_secret'] ?? '',
-						),
+						) + ( class_exists( 'WPS_SFW_Setup_Wizard' ) ? WPS_SFW_Setup_Wizard::defaults() : array() ),
+						'key_settings_available'        => class_exists( 'WPS_SFW_Setup_Wizard' ) ? WPS_SFW_Setup_Wizard::available() : array(),
 					)
 				);
 				return;
@@ -1255,9 +1256,19 @@ class Subscriptions_For_Woocommerce_Admin {
 
 			update_option( 'woocommerce_wps_paypal_settings', $wps_paypal_settings );
 		}
+		// Key settings step (fields that were not posted are left alone).
+		if ( class_exists( 'WPS_SFW_Setup_Wizard' ) ) {
+			WPS_SFW_Setup_Wizard::save_key_settings( wp_unslash( $_POST ) ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- each field is validated in save_key_settings().
+		}
+
 		update_option( 'wps_sfw_multistep_done', 'yes' );
 
-		wp_send_json( 'yes' );
+		wp_send_json(
+			array(
+				'saved' => 'yes',
+				'links' => class_exists( 'WPS_SFW_Setup_Wizard' ) ? WPS_SFW_Setup_Wizard::summary_links() : array(),
+			)
+		);
 	}
 
 	/**

@@ -262,6 +262,13 @@ class Subscriptions_For_Woocommerce {
 		$wps_sfw_renewal_reminder->init();
 
 		/**
+		 * Include the setup wizard helpers (key settings step, summary, run setup again).
+		 */
+		require_once plugin_dir_path( __DIR__ ) . 'includes/class-wps-sfw-setup-wizard.php';
+		$wps_sfw_setup_wizard = new WPS_SFW_Setup_Wizard();
+		$wps_sfw_setup_wizard->init();
+
+		/**
 		 * Include the compatibility matrix.
 		 */
 		require_once plugin_dir_path( __DIR__ ) . 'includes/class-wps-sfw-compatibility.php';
